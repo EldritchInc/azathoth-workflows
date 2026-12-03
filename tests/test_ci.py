@@ -17,6 +17,7 @@ GATES = (
     "python -m ruff format --check .",
     "python -m mypy tests .github/scripts",
     "python -m pytest",
+    "python .github/scripts/check_workflows.py",
 )
 """What every gate runs, in order."""
 
@@ -59,6 +60,15 @@ def test_make_check_runs_the_same_gates() -> None:
     check = makefile.split("\ncheck:\n", 1)[1].split("\n\n", 1)[0]
 
     assert [line.strip() for line in check.splitlines()] == list(GATES)
+
+
+def test_ci_checks_each_listed_tool_against_azathoth_tools() -> None:
+    quality = job("quality")
+    checkout = quality.index("repository: EldritchInc/azathoth-tools")
+
+    assert "path: azathoth-tools" in quality
+    assert checkout > quality.index("run: python -m pytest")
+    assert "run: python .github/scripts/check_workflows.py --tools azathoth-tools" in quality
 
 
 def test_a_pull_request_checks_that_each_of_its_commits_is_signed_off() -> None:

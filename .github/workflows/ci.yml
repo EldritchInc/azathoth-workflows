@@ -43,6 +43,17 @@ jobs:
       - name: Test
         run: python -m pytest
 
+      # Last, so no other gate reads it: each tool a workflow lists is
+      # checked against azathoth-tools' own trust.
+      - name: Check out azathoth-tools
+        uses: actions/checkout@v4
+        with:
+          repository: EldritchInc/azathoth-tools
+          path: azathoth-tools
+
+      - name: Check every workflow's trust
+        run: python .github/scripts/check_workflows.py --tools azathoth-tools
+
   # Each commit a pull request brings must be signed off by its author,
   # certifying the Developer Certificate of Origin, as in Azathoth itself. A
   # merge commit and Dependabot's are not checked.
