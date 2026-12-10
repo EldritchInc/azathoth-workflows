@@ -9,7 +9,7 @@ kept, nothing loops or retries, and no key is anywhere in its folder.
 import json
 import re
 from pathlib import Path
-from typing import Final
+from typing import Any, Final
 
 from azathoth.prompting import CitationPolicy, ContextPromptStrategySpec, FixedModelSelection
 from azathoth.workflows import (
@@ -284,3 +284,76 @@ def test_git_ignores_a_real_env_file_and_keeps_the_example() -> None:
     assert ".env" in ignored
     assert ".env.*" in ignored
     assert "!.env.example" in ignored
+
+
+# Its README
+
+
+def readme() -> str:
+    """Return what the workflow's README says."""
+
+    return (FOLDER / "README.md").read_text(encoding="utf-8")
+
+
+def example() -> dict[str, Any]:
+    """Return the result of the run its README shows."""
+
+    found: dict[str, Any] = json.loads(
+        (FOLDER / "examples" / "aapl.json").read_text(encoding="utf-8")
+    )
+
+    return found
+
+
+def test_its_readme_names_the_models_and_the_tools_it_pins() -> None:
+    _, drafter = prompt("draft")
+    _, judge = prompt("judge")
+
+    for model in (drafter.model_selection, judge.model_selection):
+        assert isinstance(model, FixedModelSelection)
+        assert f"`{model.identifier}`" in readme()
+
+    for _, specification in tool_steps():
+        assert f"`{specification.requirement.name}`" in readme()
+
+
+def test_its_readme_runs_the_workflow_it_documents_on_public_input() -> None:
+    command = (
+        f"azathoth workflow run {workflow().metadata.id} --input '\"AAPL\"' --sensitivity public"
+    )
+
+    assert command in readme()
+    assert "azathoth workflow import workflows/miskatonic/workflow.json" in readme()
+
+
+def test_its_readme_asks_for_a_credit_limit_and_names_both_keys() -> None:
+    assert "credit limit" in readme()
+    assert "$5" in readme()
+    assert "`PIPEWORX_API_KEY`" in readme()
+    assert "`OPENROUTER_API_KEY`" in readme()
+
+
+def test_its_readme_shows_the_brief_its_example_run_published() -> None:
+    run = example()
+    value = run["value"]
+
+    assert f"Run `{run['run_id']}`" in readme()
+    assert f"```markdown\n{value['brief']}```\n" in readme()
+
+
+def test_its_example_published_and_rejected_what_it_counts() -> None:
+    value = example()["value"]
+    counts = value["counts"]
+
+    assert counts["published"] == len(value["published"])
+    assert counts["rejected"] == len(value["rejected"])
+    assert counts["claims"] == counts["published"] + counts["rejected"]
+
+
+def test_its_readme_says_receipts_and_claims_nothing_more() -> None:
+    said = readme().lower()
+
+    for word in ("immutable", "tamper-proof", "compliant", "compliance"):
+        assert word not in said, word
+
+    assert said.count("tamper-evident") == said.count("not tamper-evident")
