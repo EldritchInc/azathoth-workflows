@@ -62,12 +62,18 @@ def test_make_check_runs_the_same_gates() -> None:
     assert [line.strip() for line in check.splitlines()] == list(GATES)
 
 
-def test_ci_checks_each_listed_tool_against_azathoth_tools() -> None:
+def test_ci_checks_out_azathoth_tools_for_the_tests_after_the_gates_that_read_code() -> None:
     quality = job("quality")
     checkout = quality.index("repository: EldritchInc/azathoth-tools")
 
     assert "path: azathoth-tools" in quality
-    assert checkout > quality.index("run: python -m pytest")
+    assert quality.index("run: python -m mypy tests .github/scripts") < checkout
+    assert checkout < quality.index("run: python -m pytest")
+
+
+def test_ci_checks_each_listed_tool_against_azathoth_tools() -> None:
+    quality = job("quality")
+
     assert "run: python .github/scripts/check_workflows.py --tools azathoth-tools" in quality
 
 

@@ -13,6 +13,8 @@ addopts = [
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+# Where CI checks out azathoth-tools, whose code its own gates check.
+extend-exclude = ["azathoth-tools"]
 
 [tool.ruff.lint]
 select = [

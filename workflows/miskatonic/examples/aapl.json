@@ -1,0 +1,281 @@
+{
+  "run_id": "a9008910-6be9-425f-bcbc-406effaba0e8",
+  "value": {
+    "brief": "# Apple Inc. (AAPL): fiscal 2026 annual figures and recent filing activity\n\n- Apple Inc. reported annual revenue of 478,834,000,000 USD for the fiscal year 2026 period ending 2026-09-26. [1][2][3][4][5][6]\n- Apple's net income for the same annual period ending 2026-09-26 was 132,175,000,000 USD, measured as net income attributable to the parent. [7][8][9][10][11]\n- The revenue figure comes from a 10-K filed on 2026-11-03 under accession 0000320193-26-000026. [12][13][14]\n- The revenue figure is supported by the SEC alone, and no independent corroboration has been performed. [15]\n- Apple's diluted earnings per share for the period ending 2026-09-26 were 8.98 USD per share. [16][17][18]\n- Apple's net cash provided by operating activities for the period ending 2026-09-26 was 145,097,000,000 USD. [19][20][21]\n- Apple's cash and cash equivalents at carrying value were 36,305,000,000 USD for the period ending 2026-09-26. [22][23][24]\n- The changes source records 19 total changes for Apple over a 30-day window starting 2026-11-10. [25][26][27]\n\n## Sources\n\n1. `revenue` s50: \"Apple Inc.\", sha256:abfb9ed81adb\n2. `revenue` s111: \"478834000000\", sha256:abfb9ed81adb\n3. `revenue` s57: \"USD\", sha256:abfb9ed81adb\n4. `revenue` s62: \"2026-09-26\", sha256:abfb9ed81adb\n5. `revenue` s66: \"annual\", sha256:abfb9ed81adb\n6. `revenue` s64: \"2026\", sha256:abfb9ed81adb\n7. `net_income` s108: \"132175000000\", sha256:b9ab7a204095\n8. `net_income` s54: \"USD\", sha256:b9ab7a204095\n9. `net_income` s59: \"2026-09-26\", sha256:b9ab7a204095\n10. `net_income` s63: \"annual\", sha256:b9ab7a204095\n11. `net_income` s57: \"Net income attributable to the PARENT — after non-controlling interests are removed.\", sha256:b9ab7a204095\n12. `revenue` s75: \"10-K\", sha256:abfb9ed81adb\n13. `revenue` s73: \"2026-11-03\", sha256:abfb9ed81adb\n14. `revenue` s71: \"0000320193-26-000026\", sha256:abfb9ed81adb\n15. `revenue` s9: \"Supported by sec alone. No independent corroboration has been performed.\", sha256:abfb9ed81adb\n16. `profile` s54: \"8.98\", sha256:60140f5dd50d\n17. `profile` s53: \"USD/shares\", sha256:60140f5dd50d\n18. `profile` s52: \"2026-09-26\", sha256:60140f5dd50d\n19. `profile` s64: \"145097000000\", sha256:60140f5dd50d\n20. `profile` s63: \"USD\", sha256:60140f5dd50d\n21. `profile` s62: \"2026-09-26\", sha256:60140f5dd50d\n22. `profile` s49: \"36305000000\", sha256:60140f5dd50d\n23. `profile` s48: \"USD\", sha256:60140f5dd50d\n24. `profile` s47: \"2026-09-26\", sha256:60140f5dd50d\n25. `changes` s122: \"19\", sha256:6732d43d569f\n26. `changes` s115: \"30d\", sha256:6732d43d569f\n27. `changes` s116: \"2026-11-10\", sha256:6732d43d569f\n",
+    "published": [
+      {
+        "id": "c1",
+        "text": "Apple Inc. reported annual revenue of 478,834,000,000 USD for the fiscal year 2026 period ending 2026-09-26.",
+        "sources": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "id": "c2",
+        "text": "Apple's net income for the same annual period ending 2026-09-26 was 132,175,000,000 USD, measured as net income attributable to the parent.",
+        "sources": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "id": "c3",
+        "text": "The revenue figure comes from a 10-K filed on 2026-11-03 under accession 0000320193-26-000026.",
+        "sources": [
+          12,
+          13,
+          14
+        ]
+      },
+      {
+        "id": "c4",
+        "text": "The revenue figure is supported by the SEC alone, and no independent corroboration has been performed.",
+        "sources": [
+          15
+        ]
+      },
+      {
+        "id": "c5",
+        "text": "Apple's diluted earnings per share for the period ending 2026-09-26 were 8.98 USD per share.",
+        "sources": [
+          16,
+          17,
+          18
+        ]
+      },
+      {
+        "id": "c6",
+        "text": "Apple's net cash provided by operating activities for the period ending 2026-09-26 was 145,097,000,000 USD.",
+        "sources": [
+          19,
+          20,
+          21
+        ]
+      },
+      {
+        "id": "c7",
+        "text": "Apple's cash and cash equivalents at carrying value were 36,305,000,000 USD for the period ending 2026-09-26.",
+        "sources": [
+          22,
+          23,
+          24
+        ]
+      },
+      {
+        "id": "c8",
+        "text": "The changes source records 19 total changes for Apple over a 30-day window starting 2026-11-10.",
+        "sources": [
+          25,
+          26,
+          27
+        ]
+      }
+    ],
+    "rejected": [],
+    "sources": [
+      {
+        "number": 1,
+        "source": "revenue",
+        "segment": "s50",
+        "quote": "Apple Inc.",
+        "digest": "abfb9ed81adb69fab932b547976e0529adad18b6fdbd2c5dd893ebdefe654a6e"
+      },
+      {
+        "number": 2,
+        "source": "revenue",
+        "segment": "s111",
+        "quote": "478834000000",
+        "digest": "abfb9ed81adb69fab932b547976e0529adad18b6fdbd2c5dd893ebdefe654a6e"
+      },
+      {
+        "number": 3,
+        "source": "revenue",
+        "segment": "s57",
+        "quote": "USD",
+        "digest": "abfb9ed81adb69fab932b547976e0529adad18b6fdbd2c5dd893ebdefe654a6e"
+      },
+      {
+        "number": 4,
+        "source": "revenue",
+        "segment": "s62",
+        "quote": "2026-09-26",
+        "digest": "abfb9ed81adb69fab932b547976e0529adad18b6fdbd2c5dd893ebdefe654a6e"
+      },
+      {
+        "number": 5,
+        "source": "revenue",
+        "segment": "s66",
+        "quote": "annual",
+        "digest": "abfb9ed81adb69fab932b547976e0529adad18b6fdbd2c5dd893ebdefe654a6e"
+      },
+      {
+        "number": 6,
+        "source": "revenue",
+        "segment": "s64",
+        "quote": "2026",
+        "digest": "abfb9ed81adb69fab932b547976e0529adad18b6fdbd2c5dd893ebdefe654a6e"
+      },
+      {
+        "number": 7,
+        "source": "net_income",
+        "segment": "s108",
+        "quote": "132175000000",
+        "digest": "b9ab7a204095fa9c95f8b0fd70f992c5bcabe7e24c92063b7b11063fb50fb331"
+      },
+      {
+        "number": 8,
+        "source": "net_income",
+        "segment": "s54",
+        "quote": "USD",
+        "digest": "b9ab7a204095fa9c95f8b0fd70f992c5bcabe7e24c92063b7b11063fb50fb331"
+      },
+      {
+        "number": 9,
+        "source": "net_income",
+        "segment": "s59",
+        "quote": "2026-09-26",
+        "digest": "b9ab7a204095fa9c95f8b0fd70f992c5bcabe7e24c92063b7b11063fb50fb331"
+      },
+      {
+        "number": 10,
+        "source": "net_income",
+        "segment": "s63",
+        "quote": "annual",
+        "digest": "b9ab7a204095fa9c95f8b0fd70f992c5bcabe7e24c92063b7b11063fb50fb331"
+      },
+      {
+        "number": 11,
+        "source": "net_income",
+        "segment": "s57",
+        "quote": "Net income attributable to the PARENT — after non-controlling interests are removed.",
+        "digest": "b9ab7a204095fa9c95f8b0fd70f992c5bcabe7e24c92063b7b11063fb50fb331"
+      },
+      {
+        "number": 12,
+        "source": "revenue",
+        "segment": "s75",
+        "quote": "10-K",
+        "digest": "abfb9ed81adb69fab932b547976e0529adad18b6fdbd2c5dd893ebdefe654a6e"
+      },
+      {
+        "number": 13,
+        "source": "revenue",
+        "segment": "s73",
+        "quote": "2026-11-03",
+        "digest": "abfb9ed81adb69fab932b547976e0529adad18b6fdbd2c5dd893ebdefe654a6e"
+      },
+      {
+        "number": 14,
+        "source": "revenue",
+        "segment": "s71",
+        "quote": "0000320193-26-000026",
+        "digest": "abfb9ed81adb69fab932b547976e0529adad18b6fdbd2c5dd893ebdefe654a6e"
+      },
+      {
+        "number": 15,
+        "source": "revenue",
+        "segment": "s9",
+        "quote": "Supported by sec alone. No independent corroboration has been performed.",
+        "digest": "abfb9ed81adb69fab932b547976e0529adad18b6fdbd2c5dd893ebdefe654a6e"
+      },
+      {
+        "number": 16,
+        "source": "profile",
+        "segment": "s54",
+        "quote": "8.98",
+        "digest": "60140f5dd50dcc5aea702f05f48d219ccd2653dda9a305560fead237a83d73be"
+      },
+      {
+        "number": 17,
+        "source": "profile",
+        "segment": "s53",
+        "quote": "USD/shares",
+        "digest": "60140f5dd50dcc5aea702f05f48d219ccd2653dda9a305560fead237a83d73be"
+      },
+      {
+        "number": 18,
+        "source": "profile",
+        "segment": "s52",
+        "quote": "2026-09-26",
+        "digest": "60140f5dd50dcc5aea702f05f48d219ccd2653dda9a305560fead237a83d73be"
+      },
+      {
+        "number": 19,
+        "source": "profile",
+        "segment": "s64",
+        "quote": "145097000000",
+        "digest": "60140f5dd50dcc5aea702f05f48d219ccd2653dda9a305560fead237a83d73be"
+      },
+      {
+        "number": 20,
+        "source": "profile",
+        "segment": "s63",
+        "quote": "USD",
+        "digest": "60140f5dd50dcc5aea702f05f48d219ccd2653dda9a305560fead237a83d73be"
+      },
+      {
+        "number": 21,
+        "source": "profile",
+        "segment": "s62",
+        "quote": "2026-09-26",
+        "digest": "60140f5dd50dcc5aea702f05f48d219ccd2653dda9a305560fead237a83d73be"
+      },
+      {
+        "number": 22,
+        "source": "profile",
+        "segment": "s49",
+        "quote": "36305000000",
+        "digest": "60140f5dd50dcc5aea702f05f48d219ccd2653dda9a305560fead237a83d73be"
+      },
+      {
+        "number": 23,
+        "source": "profile",
+        "segment": "s48",
+        "quote": "USD",
+        "digest": "60140f5dd50dcc5aea702f05f48d219ccd2653dda9a305560fead237a83d73be"
+      },
+      {
+        "number": 24,
+        "source": "profile",
+        "segment": "s47",
+        "quote": "2026-09-26",
+        "digest": "60140f5dd50dcc5aea702f05f48d219ccd2653dda9a305560fead237a83d73be"
+      },
+      {
+        "number": 25,
+        "source": "changes",
+        "segment": "s122",
+        "quote": "19",
+        "digest": "6732d43d569fd303ef6bb1cfcccf603be721238bb0df30cff0ef2212dd5b4342"
+      },
+      {
+        "number": 26,
+        "source": "changes",
+        "segment": "s115",
+        "quote": "30d",
+        "digest": "6732d43d569fd303ef6bb1cfcccf603be721238bb0df30cff0ef2212dd5b4342"
+      },
+      {
+        "number": 27,
+        "source": "changes",
+        "segment": "s116",
+        "quote": "2026-11-10",
+        "digest": "6732d43d569fd303ef6bb1cfcccf603be721238bb0df30cff0ef2212dd5b4342"
+      }
+    ],
+    "counts": {
+      "claims": 8,
+      "published": 8,
+      "rejected": 0,
+      "unmatched_verdicts": 0
+    }
+  }
+}

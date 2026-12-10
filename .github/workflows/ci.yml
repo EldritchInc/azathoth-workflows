@@ -40,16 +40,18 @@ jobs:
       - name: Type check
         run: python -m mypy tests .github/scripts
 
-      - name: Test
-        run: python -m pytest
-
-      # Last, so no other gate reads it: each tool a workflow lists is
-      # checked against azathoth-tools' own trust.
+      # After the gates that read this repository's code, so none of them
+      # reads azathoth-tools': the tests run each workflow on the tools it
+      # pins, and each tool a workflow lists is checked against that tool's
+      # own trust.
       - name: Check out azathoth-tools
         uses: actions/checkout@v4
         with:
           repository: EldritchInc/azathoth-tools
           path: azathoth-tools
+
+      - name: Test
+        run: python -m pytest
 
       - name: Check every workflow's trust
         run: python .github/scripts/check_workflows.py --tools azathoth-tools
