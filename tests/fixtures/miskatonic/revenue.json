@@ -1,0 +1,284 @@
+{
+  "url": "https://gateway.pipeworx.io/pipeworx-catalog/mcp",
+  "tool": "company_facts",
+  "arguments": {
+    "company": "AAPL",
+    "attribute": "revenue",
+    "period": {
+      "latest": true,
+      "type": "annual"
+    }
+  },
+  "called_at": "2026-12-09T15:22:35+00:00",
+  "pinned_digest": "d959b96d871cd55e40dcbc8faf3f77533339c106da546dc51a7ca85a4656a8cb",
+  "served_digest": "d959b96d871cd55e40dcbc8faf3f77533339c106da546dc51a7ca85a4656a8cb",
+  "result": {
+    "is_error": false,
+    "structured_content": {
+      "contract_version": "facts.v3",
+      "derivation_version": "facts-derivation.2026-10-16.1",
+      "request": {
+        "company": "AAPL",
+        "attribute": "revenue",
+        "period": {
+          "type": "annual",
+          "fiscal_year": 2026,
+          "fiscal_quarter": null,
+          "latest": true
+        },
+        "restatement": "as_amended",
+        "basis": "consolidated"
+      },
+      "entity": {
+        "canonical_id": "sec-cik:0000320193",
+        "cik": 320193,
+        "cik_padded": "0000320193",
+        "ticker": "AAPL",
+        "name": "Apple Inc.",
+        "matched_by": "ticker",
+        "resolved_from": "AAPL"
+      },
+      "fact": {
+        "attribute": "revenue",
+        "label": "Total revenue",
+        "value": 478834000000,
+        "unit": "USD",
+        "currency": "USD",
+        "period": {
+          "type": "annual",
+          "fiscal_year": 2026,
+          "fiscal_quarter": null,
+          "start": "2025-09-28",
+          "end": "2026-09-26",
+          "duration_days": 363
+        },
+        "reported": true,
+        "derivation": "as_reported",
+        "statement": "income_statement",
+        "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "measure": "Revenue from contracts with customers, excluding taxes collected from customers (ASC 606). NARROWER than Revenues for a filer that reports both — it omits non-contract revenue.",
+        "accounting_basis": "consolidated",
+        "consolidation": "consolidated_undimensioned",
+        "restatement": {
+          "policy": "as_amended",
+          "from_amendment": false,
+          "superseded": []
+        },
+        "source": {
+          "accession": "0000320193-26-000026",
+          "form": "10-K",
+          "filed": "2026-11-03",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm",
+          "taxonomy": "us-gaap",
+          "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD"
+        },
+        "source_selection": {
+          "registry_version": "authority.2026-10-16.1",
+          "contract_version": "facts.v3",
+          "rule_id": "select.sec.revenue",
+          "selected": {
+            "publisher_id": "sec",
+            "origin": "primary",
+            "taxonomy": "us-gaap",
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "measure": "Revenue from contracts with customers, excluding taxes collected from customers (ASC 606). NARROWER than Revenues for a filer that reports both — it omits non-contract revenue.",
+            "outcome": "selected",
+            "reason_code": "selected",
+            "reason": "U.S. Securities and Exchange Commission is the primary publisher for revenue on US filers in FY2026."
+          },
+          "considered": [
+            {
+              "publisher_id": "sec",
+              "origin": "primary",
+              "taxonomy": "us-gaap",
+              "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+              "measure": "Revenue from contracts with customers, excluding taxes collected from customers (ASC 606). NARROWER than Revenues for a filer that reports both — it omits non-contract revenue.",
+              "outcome": "selected",
+              "reason_code": "selected",
+              "reason": "U.S. Securities and Exchange Commission is the primary publisher for revenue on US filers in FY2026."
+            },
+            {
+              "publisher_id": "fmp",
+              "origin": "redistributor",
+              "redistributes": "sec",
+              "outcome": "rejected",
+              "reason_code": "not_eligible_for_attribute",
+              "reason": "Financial Modeling Prep serves revenue but is not wired into the facts path, so it cannot be called for it."
+            },
+            {
+              "publisher_id": "alphavantage",
+              "origin": "redistributor",
+              "redistributes": "sec",
+              "outcome": "rejected",
+              "reason_code": "not_eligible_for_attribute",
+              "reason": "Alpha Vantage serves revenue but is not wired into the facts path, so it cannot be called for it."
+            }
+          ]
+        }
+      },
+      "retrieved_at": "2026-12-09T15:22:39.651Z",
+      "corroboration": {
+        "independent_roots": [
+          "sec"
+        ],
+        "status": "single_source",
+        "note": "Supported by sec alone. No independent corroboration has been performed. Note that two facts sharing an accession are one piece of evidence regardless of which tool returned them."
+      },
+      "coverage": {
+        "attributes": [
+          "revenue",
+          "net_income",
+          "cash",
+          "gross_profit",
+          "operating_income",
+          "eps_diluted",
+          "capex",
+          "operating_cash_flow",
+          "long_term_debt",
+          "shares_outstanding"
+        ],
+        "period_types": [
+          "annual",
+          "quarterly"
+        ],
+        "restatement_policies": [
+          "as_amended",
+          "as_originally_reported"
+        ],
+        "basis": [
+          "consolidated"
+        ],
+        "taxonomies": [
+          "us-gaap",
+          "dei"
+        ],
+        "units": [
+          "USD",
+          "USD/shares",
+          "shares"
+        ],
+        "derivations": [
+          {
+            "derivation": "as_reported",
+            "reported": true,
+            "note": "This exact figure appears in a filing for this exact period."
+          },
+          {
+            "derivation": "fy_minus_9m",
+            "reported": false,
+            "note": "Discrete Q4 = the full fiscal year minus the nine-month year-to-date figure. No filer files a discrete fourth quarter; it arrives inside the 10-K as a year."
+          },
+          {
+            "derivation": "ytd_9m_minus_6m",
+            "reported": false,
+            "note": "Discrete Q3 = nine-month year-to-date minus six-month year-to-date. Used where the filer tags only cumulative figures, which is the norm for cash-flow lines."
+          },
+          {
+            "derivation": "ytd_6m_minus_3m",
+            "reported": false,
+            "note": "Discrete Q2 = six-month year-to-date minus three-month year-to-date. Same case as Q3."
+          }
+        ],
+        "universe": "US SEC registrants that file XBRL under us-gaap (10-K / 10-Q and their amendments). Foreign private issuers filing only ifrs-full are reported unsupported, not unavailable.",
+        "note": "This attribute list is narrower than entity_profile / get_company_financials on purpose, and is not a regression from them. Those answer \"the most recent figures\" across a dozen line items; this answers \"this figure, for this period, or a named reason why not\". The wider set is reachable there and unchanged."
+      },
+      "status": "ok",
+      "concepts_consulted": [
+        {
+          "tag": "Revenues",
+          "retrieved": true,
+          "matching_facts": 0
+        },
+        {
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "retrieved": true,
+          "matching_facts": 1
+        }
+      ],
+      "period_resolution": {
+        "mode": "latest",
+        "type_requested": "annual",
+        "resolved": {
+          "type": "annual",
+          "fiscal_year": 2026,
+          "fiscal_quarter": null,
+          "period_end": "2026-09-26"
+        },
+        "reported_in": {
+          "form": "10-K",
+          "filed": "2026-11-03",
+          "accession": "0000320193-26-000026"
+        },
+        "latest_periodic_filing": {
+          "form": "10-K",
+          "filed": "2026-11-03",
+          "accession": "0000320193-26-000026"
+        },
+        "earnings_release_check": "none_newer",
+        "basis": "No period was named, so this is the newest period end any 10-Q or 10-K XBRL filing reports for revenue (annual only), labelled on the filer's own fiscal calendar. SEC lists no 8-K earnings release filed after the newest 10-Q/10-K."
+      },
+      "source_documents": [
+        {
+          "tag": "Revenues",
+          "taxonomy": "us-gaap",
+          "publisher": "SEC EDGAR, XBRL financial facts",
+          "retrieved": true
+        },
+        {
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "taxonomy": "us-gaap",
+          "publisher": "SEC EDGAR, XBRL financial facts",
+          "retrieved": true
+        },
+        {
+          "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+          "taxonomy": "us-gaap",
+          "publisher": "SEC EDGAR, XBRL financial facts",
+          "retrieved": false
+        },
+        {
+          "tag": "SalesRevenueNet",
+          "taxonomy": "us-gaap",
+          "publisher": "SEC EDGAR, XBRL financial facts",
+          "retrieved": true
+        }
+      ],
+      "history": {
+        "snapshot_id": "1f349e02-fc57-4f94-a29f-d6d4537af1e5",
+        "recorded_at": "2026-12-09T15:22:41.338Z",
+        "as_of": null,
+        "coverage": "observed_answers_only",
+        "refresh_status": "refreshed"
+      },
+      "times": {
+        "period": {
+          "start": "2025-09-28",
+          "end": "2026-09-26"
+        },
+        "published_at": "2026-11-03",
+        "fetched_at": "2026-12-09T15:22:41.338Z",
+        "revision": "0000320193-26-000026",
+        "next_expected_at": null,
+        "publication_precision": "day"
+      },
+      "freshness": {
+        "status": "latest_available",
+        "data_age_seconds": 3165761,
+        "copy_age_seconds": 0,
+        "within_max_age": false,
+        "delivery": "live",
+        "reason": "source_has_published_nothing_newer",
+        "detail": "Published 3165761s ago, outside the 86400s max_age applied here — but it is the newest revision the source has published for this fact. Fetching it again will not change this: the SOURCE has not published anything newer."
+      },
+      "freshness_deadline": "2026-11-04T00:00:00.000Z",
+      "retention_deadline": null
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"contract_version\":\"facts.v3\",\"derivation_version\":\"facts-derivation.2026-10-16.1\",\"request\":{\"company\":\"AAPL\",\"attribute\":\"revenue\",\"period\":{\"type\":\"annual\",\"fiscal_year\":2026,\"fiscal_quarter\":null,\"latest\":true},\"restatement\":\"as_amended\",\"basis\":\"consolidated\"},\"entity\":{\"canonical_id\":\"sec-cik:0000320193\",\"cik\":320193,\"cik_padded\":\"0000320193\",\"ticker\":\"AAPL\",\"name\":\"Apple Inc.\",\"matched_by\":\"ticker\",\"resolved_from\":\"AAPL\"},\"fact\":{\"attribute\":\"revenue\",\"label\":\"Total revenue\",\"value\":478834000000,\"unit\":\"USD\",\"currency\":\"USD\",\"period\":{\"type\":\"annual\",\"fiscal_year\":2026,\"fiscal_quarter\":null,\"start\":\"2025-09-28\",\"end\":\"2026-09-26\",\"duration_days\":363},\"reported\":true,\"derivation\":\"as_reported\",\"statement\":\"income_statement\",\"concept\":\"RevenueFromContractWithCustomerExcludingAssessedTax\",\"measure\":\"Revenue from contracts with customers, excluding taxes collected from customers (ASC 606). NARROWER than Revenues for a filer that reports both — it omits non-contract revenue.\",\"accounting_basis\":\"consolidated\",\"consolidation\":\"consolidated_undimensioned\",\"restatement\":{\"policy\":\"as_amended\",\"from_amendment\":false,\"superseded\":[]},\"source\":{\"accession\":\"0000320193-26-000026\",\"form\":\"10-K\",\"filed\":\"2026-11-03\",\"filing_url\":\"https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm\",\"taxonomy\":\"us-gaap\",\"concept\":\"RevenueFromContractWithCustomerExcludingAssessedTax\",\"unit\":\"USD\"},\"source_selection\":{\"registry_version\":\"authority.2026-10-16.1\",\"contract_version\":\"facts.v3\",\"rule_id\":\"select.sec.revenue\",\"selected\":{\"publisher_id\":\"sec\",\"origin\":\"primary\",\"taxonomy\":\"us-gaap\",\"tag\":\"RevenueFromContractWithCustomerExcludingAssessedTax\",\"measure\":\"Revenue from contracts with customers, excluding taxes collected from customers (ASC 606). NARROWER than Revenues for a filer that reports both — it omits non-contract revenue.\",\"outcome\":\"selected\",\"reason_code\":\"selected\",\"reason\":\"U.S. Securities and Exchange Commission is the primary publisher for revenue on US filers in FY2026.\"},\"considered\":[{\"publisher_id\":\"sec\",\"origin\":\"primary\",\"taxonomy\":\"us-gaap\",\"tag\":\"RevenueFromContractWithCustomerExcludingAssessedTax\",\"measure\":\"Revenue from contracts with customers, excluding taxes collected from customers (ASC 606). NARROWER than Revenues for a filer that reports both — it omits non-contract revenue.\",\"outcome\":\"selected\",\"reason_code\":\"selected\",\"reason\":\"U.S. Securities and Exchange Commission is the primary publisher for revenue on US filers in FY2026.\"},{\"publisher_id\":\"fmp\",\"origin\":\"redistributor\",\"redistributes\":\"sec\",\"outcome\":\"rejected\",\"reason_code\":\"not_eligible_for_attribute\",\"reason\":\"Financial Modeling Prep serves revenue but is not wired into the facts path, so it cannot be called for it.\"},{\"publisher_id\":\"alphavantage\",\"origin\":\"redistributor\",\"redistributes\":\"sec\",\"outcome\":\"rejected\",\"reason_code\":\"not_eligible_for_attribute\",\"reason\":\"Alpha Vantage serves revenue but is not wired into the facts path, so it cannot be called for it.\"}]}},\"retrieved_at\":\"2026-12-09T15:22:39.651Z\",\"corroboration\":{\"independent_roots\":[\"sec\"],\"status\":\"single_source\",\"note\":\"Supported by sec alone. No independent corroboration has been performed. Note that two facts sharing an accession are one piece of evidence regardless of which tool returned them.\"},\"coverage\":{\"attributes\":[\"revenue\",\"net_income\",\"cash\",\"gross_profit\",\"operating_income\",\"eps_diluted\",\"capex\",\"operating_cash_flow\",\"long_term_debt\",\"shares_outstanding\"],\"period_types\":[\"annual\",\"quarterly\"],\"restatement_policies\":[\"as_amended\",\"as_originally_reported\"],\"basis\":[\"consolidated\"],\"taxonomies\":[\"us-gaap\",\"dei\"],\"units\":[\"USD\",\"USD/shares\",\"shares\"],\"derivations\":[{\"derivation\":\"as_reported\",\"reported\":true,\"note\":\"This exact figure appears in a filing for this exact period.\"},{\"derivation\":\"fy_minus_9m\",\"reported\":false,\"note\":\"Discrete Q4 = the full fiscal year minus the nine-month year-to-date figure. No filer files a discrete fourth quarter; it arrives inside the 10-K as a year.\"},{\"derivation\":\"ytd_9m_minus_6m\",\"reported\":false,\"note\":\"Discrete Q3 = nine-month year-to-date minus six-month year-to-date. Used where the filer tags only cumulative figures, which is the norm for cash-flow lines.\"},{\"derivation\":\"ytd_6m_minus_3m\",\"reported\":false,\"note\":\"Discrete Q2 = six-month year-to-date minus three-month year-to-date. Same case as Q3.\"}],\"universe\":\"US SEC registrants that file XBRL under us-gaap (10-K / 10-Q and their amendments). Foreign private issuers filing only ifrs-full are reported unsupported, not unavailable.\",\"note\":\"This attribute list is narrower than entity_profile / get_company_financials on purpose, and is not a regression from them. Those answer \\\"the most recent figures\\\" across a dozen line items; this answers \\\"this figure, for this period, or a named reason why not\\\". The wider set is reachable there and unchanged.\"},\"status\":\"ok\",\"concepts_consulted\":[{\"tag\":\"Revenues\",\"retrieved\":true,\"matching_facts\":0},{\"tag\":\"RevenueFromContractWithCustomerExcludingAssessedTax\",\"retrieved\":true,\"matching_facts\":1}],\"period_resolution\":{\"mode\":\"latest\",\"type_requested\":\"annual\",\"resolved\":{\"type\":\"annual\",\"fiscal_year\":2026,\"fiscal_quarter\":null,\"period_end\":\"2026-09-26\"},\"reported_in\":{\"form\":\"10-K\",\"filed\":\"2026-11-03\",\"accession\":\"0000320193-26-000026\"},\"latest_periodic_filing\":{\"form\":\"10-K\",\"filed\":\"2026-11-03\",\"accession\":\"0000320193-26-000026\"},\"earnings_release_check\":\"none_newer\",\"basis\":\"No period was named, so this is the newest period end any 10-Q or 10-K XBRL filing reports for revenue (annual only), labelled on the filer's own fiscal calendar. SEC lists no 8-K earnings release filed after the newest 10-Q/10-K.\"},\"source_documents\":[{\"tag\":\"Revenues\",\"taxonomy\":\"us-gaap\",\"publisher\":\"SEC EDGAR, XBRL financial facts\",\"retrieved\":true},{\"tag\":\"RevenueFromContractWithCustomerExcludingAssessedTax\",\"taxonomy\":\"us-gaap\",\"publisher\":\"SEC EDGAR, XBRL financial facts\",\"retrieved\":true},{\"tag\":\"RevenueFromContractWithCustomerIncludingAssessedTax\",\"taxonomy\":\"us-gaap\",\"publisher\":\"SEC EDGAR, XBRL financial facts\",\"retrieved\":false},{\"tag\":\"SalesRevenueNet\",\"taxonomy\":\"us-gaap\",\"publisher\":\"SEC EDGAR, XBRL financial facts\",\"retrieved\":true}],\"history\":{\"snapshot_id\":\"1f349e02-fc57-4f94-a29f-d6d4537af1e5\",\"recorded_at\":\"2026-12-09T15:22:41.338Z\",\"as_of\":null,\"coverage\":\"observed_answers_only\",\"refresh_status\":\"refreshed\"},\"times\":{\"period\":{\"start\":\"2025-09-28\",\"end\":\"2026-09-26\"},\"published_at\":\"2026-11-03\",\"fetched_at\":\"2026-12-09T15:22:41.338Z\",\"revision\":\"0000320193-26-000026\",\"next_expected_at\":null,\"publication_precision\":\"day\"},\"freshness\":{\"status\":\"latest_available\",\"data_age_seconds\":3165761,\"copy_age_seconds\":0,\"within_max_age\":false,\"delivery\":\"live\",\"reason\":\"source_has_published_nothing_newer\",\"detail\":\"Published 3165761s ago, outside the 86400s max_age applied here — but it is the newest revision the source has published for this fact. Fetching it again will not change this: the SOURCE has not published anything newer.\"},\"freshness_deadline\":\"2026-11-04T00:00:00.000Z\",\"retention_deadline\":null}"
+      }
+    ]
+  }
+}

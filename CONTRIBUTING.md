@@ -17,6 +17,14 @@ true.
 
 ## Development Environment
 
+The tests run each workflow on the tools it pins, so they need
+[azathoth-tools](https://github.com/EldritchInc/azathoth-tools) beside this
+repository, or wherever `AZATHOTH_TOOLS` names:
+
+```bash
+git clone https://github.com/EldritchInc/azathoth-tools ../azathoth-tools
+```
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate

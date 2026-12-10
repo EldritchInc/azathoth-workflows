@@ -32,6 +32,9 @@ htmlcov/
 # Local configuration
 config.json
 
+# azathoth-tools, where CI checks it out
+/azathoth-tools/
+
 # Secrets: a workflow's real keys, never its example
 .env
 .env.*
