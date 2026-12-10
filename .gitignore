@@ -32,6 +32,11 @@ htmlcov/
 # Local configuration
 config.json
 
+# Secrets: a workflow's real keys, never its example
+.env
+.env.*
+!.env.example
+
 # Temporary files
 *.swp
 *.swo

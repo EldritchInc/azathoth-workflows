@@ -1,0 +1,44 @@
+{
+  "tier": "official",
+  "digest": "sha256:f1294265892e324da6426dd36d1e804d466f698d9d752ef98e15ec899f7cfa8b",
+  "tools": [
+    {
+      "name": "pipeworx_company_facts",
+      "source": "azathoth-tools",
+      "tier": "official",
+      "digest": "sha256:20eaabaf635e48640b1b70199825c4436cc0ff1271b7ce1efba1fdfa2eef54ed"
+    },
+    {
+      "name": "pipeworx_entity_profile",
+      "source": "azathoth-tools",
+      "tier": "official",
+      "digest": "sha256:e25d6d7744c7b5fef712e2f4ceebd943c170e72e8217ad503d2cae18ff6baa1c"
+    },
+    {
+      "name": "pipeworx_recent_changes",
+      "source": "azathoth-tools",
+      "tier": "official",
+      "digest": "sha256:85633c390fd1e2172219b6632bdad630cafb2181ecf538293ae73468b86a0b72"
+    },
+    {
+      "name": "segment_json",
+      "source": "azathoth-tools",
+      "tier": "official",
+      "digest": "sha256:180b409081b3358b3c697b09b2b3c50209900181446b8ec5df7756d112998166"
+    },
+    {
+      "name": "publish_brief",
+      "source": "azathoth-tools",
+      "tier": "official",
+      "digest": "sha256:38776e4ddf2b3261443b476f7f7203ffeda7096008ee01e14ee3d523faef2132"
+    }
+  ],
+  "side_effects": [
+    "read",
+    "spend"
+  ],
+  "data_labels": [
+    "public"
+  ],
+  "reviewed_by": "OMontano"
+}

@@ -1,0 +1,599 @@
+{
+  "metadata": {
+    "id": "4d150000-0000-4000-8000-000000000001",
+    "name": "miskatonic",
+    "description": "Brief a US public company from what Pipeworx answers, given its ticker: every claim cites the segment it came from, Azathoth checks each citation, a judge on another model weighs each claim, and only claims both support are published.",
+    "version": "1.0.0"
+  },
+  "steps": [
+    {
+      "id": "4d150000-0000-4000-8000-000000000011",
+      "specification": {
+        "requirement": {
+          "name": "pipeworx_company_facts",
+          "version": "1.0.0",
+          "runtime": "mcp"
+        }
+      },
+      "depends_on": [],
+      "inputs": [
+        {
+          "name": "company",
+          "source": {
+            "event_type": "workflow.input.received",
+            "field_name": "input"
+          }
+        },
+        {
+          "name": "attribute",
+          "source": {
+            "value": "revenue"
+          }
+        },
+        {
+          "name": "period",
+          "source": {
+            "value": {
+              "latest": true,
+              "type": "annual"
+            }
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "revenue_answer",
+          "path": []
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Asking Pipeworx for the latest annual revenue"
+    },
+    {
+      "id": "4d150000-0000-4000-8000-000000000012",
+      "specification": {
+        "requirement": {
+          "name": "pipeworx_company_facts",
+          "version": "1.0.0",
+          "runtime": "mcp"
+        }
+      },
+      "depends_on": [],
+      "inputs": [
+        {
+          "name": "company",
+          "source": {
+            "event_type": "workflow.input.received",
+            "field_name": "input"
+          }
+        },
+        {
+          "name": "attribute",
+          "source": {
+            "value": "net_income"
+          }
+        },
+        {
+          "name": "period",
+          "source": {
+            "value": {
+              "latest": true,
+              "type": "annual"
+            }
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "net_income_answer",
+          "path": []
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Asking Pipeworx for the latest annual net income"
+    },
+    {
+      "id": "4d150000-0000-4000-8000-000000000013",
+      "specification": {
+        "requirement": {
+          "name": "pipeworx_entity_profile",
+          "version": "1.0.0",
+          "runtime": "mcp"
+        }
+      },
+      "depends_on": [],
+      "inputs": [
+        {
+          "name": "type",
+          "source": {
+            "value": "company"
+          }
+        },
+        {
+          "name": "value",
+          "source": {
+            "event_type": "workflow.input.received",
+            "field_name": "input"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "profile_answer",
+          "path": [
+            "text"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Asking Pipeworx for the company's profile"
+    },
+    {
+      "id": "4d150000-0000-4000-8000-000000000014",
+      "specification": {
+        "requirement": {
+          "name": "pipeworx_recent_changes",
+          "version": "1.0.0",
+          "runtime": "mcp"
+        }
+      },
+      "depends_on": [],
+      "inputs": [
+        {
+          "name": "type",
+          "source": {
+            "value": "company"
+          }
+        },
+        {
+          "name": "value",
+          "source": {
+            "event_type": "workflow.input.received",
+            "field_name": "input"
+          }
+        },
+        {
+          "name": "since",
+          "source": {
+            "value": "30d"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "changes_answer",
+          "path": [
+            "text"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Asking Pipeworx what changed in the last 30 days"
+    },
+    {
+      "id": "4d150000-0000-4000-8000-000000000021",
+      "specification": {
+        "requirement": {
+          "name": "segment_json",
+          "version": "1.1.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [
+        "4d150000-0000-4000-8000-000000000011"
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000011",
+            "name": "revenue_answer"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "revenue",
+          "path": [
+            "extraction"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Dividing the revenue answer into segments"
+    },
+    {
+      "id": "4d150000-0000-4000-8000-000000000022",
+      "specification": {
+        "requirement": {
+          "name": "segment_json",
+          "version": "1.1.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [
+        "4d150000-0000-4000-8000-000000000012"
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000012",
+            "name": "net_income_answer"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "net_income",
+          "path": [
+            "extraction"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Dividing the net income answer into segments"
+    },
+    {
+      "id": "4d150000-0000-4000-8000-000000000023",
+      "specification": {
+        "requirement": {
+          "name": "segment_json",
+          "version": "1.1.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [
+        "4d150000-0000-4000-8000-000000000013"
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000013",
+            "name": "profile_answer"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "profile",
+          "path": [
+            "extraction"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Dividing the profile answer into segments"
+    },
+    {
+      "id": "4d150000-0000-4000-8000-000000000024",
+      "specification": {
+        "requirement": {
+          "name": "segment_json",
+          "version": "1.1.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [
+        "4d150000-0000-4000-8000-000000000014"
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000014",
+            "name": "changes_answer"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "changes",
+          "path": [
+            "extraction"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Dividing the changes answer into segments"
+    },
+    {
+      "id": "4d150000-0000-4000-8000-000000000031",
+      "specification": {
+        "metadata": {
+          "id": "4d150000-0000-4000-8000-000000000095",
+          "name": "draft",
+          "description": "Draft a briefing of five to eight claims, citing the segment behind every claim.",
+          "version": "1.0.0"
+        },
+        "template": {
+          "text": "You are drafting a short briefing on a US public company, for a reader who will check every word of it against its sources.\n\nHere are four sources about the company, each divided into segments. Each segment begins with its ID in brackets, then a path and a value. `revenue` and `net_income` are the company's latest annual figures as filed with the SEC, `profile` is a profile gathered from several public sources, and `changes` is what changed in the last 30 days.\n\n{revenue}\n\n{net_income}\n\n{profile}\n\n{changes}\n\nWrite a briefing of five to eight claims. Each claim is one plain sentence a reader can check, drawn only from these sources: no outside knowledge, no estimates, and no judgment the sources do not make. Back every claim with at least one citation: an object of exactly three keys, \"source\", the name of the source (revenue, net_income, profile or changes), \"segment\", the ID of the segment that says it, and \"quote\", the words of that segment that say it, copied exactly. Quote the value, not the path before it. Where a figure depends on its unit, its period or the company it belongs to, cite the segments that say those too. Leave out anything you cannot cite.\n\nReply with one JSON object and nothing else, in this shape:\n{{\"title\": \"...\", \"claims\": [{{\"id\": \"c1\", \"text\": \"...\", \"citations\": [{{\"source\": \"...\", \"segment\": \"...\", \"quote\": \"...\"}}]}}]}}",
+          "bindings": [
+            {
+              "variable_name": "revenue",
+              "input_name": "revenue"
+            },
+            {
+              "variable_name": "net_income",
+              "input_name": "net_income"
+            },
+            {
+              "variable_name": "profile",
+              "input_name": "profile"
+            },
+            {
+              "variable_name": "changes",
+              "input_name": "changes"
+            }
+          ]
+        },
+        "model_selection": {
+          "provider": "openrouter",
+          "model": "anthropic/claude-sonnet-5.5"
+        },
+        "output_format": "json",
+        "citations": {
+          "on_unverified": "keep"
+        }
+      },
+      "depends_on": [
+        "4d150000-0000-4000-8000-000000000021",
+        "4d150000-0000-4000-8000-000000000022",
+        "4d150000-0000-4000-8000-000000000023",
+        "4d150000-0000-4000-8000-000000000024"
+      ],
+      "inputs": [
+        {
+          "name": "revenue",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000021",
+            "name": "revenue"
+          }
+        },
+        {
+          "name": "net_income",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000022",
+            "name": "net_income"
+          }
+        },
+        {
+          "name": "profile",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000023",
+            "name": "profile"
+          }
+        },
+        {
+          "name": "changes",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000024",
+            "name": "changes"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "draft",
+          "path": []
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Drafting the briefing, citing every claim"
+    },
+    {
+      "id": "4d150000-0000-4000-8000-000000000032",
+      "specification": {
+        "metadata": {
+          "id": "4d150000-0000-4000-8000-000000000096",
+          "name": "judge",
+          "description": "Judge whether each claim of the draft is supported by what it cites.",
+          "version": "1.0.0"
+        },
+        "template": {
+          "text": "You are the judge of a drafted briefing on a US public company. You did not write it. Your job is to find the claims its sources do not support.\n\nHere are the four sources it was drafted from, each divided into segments. Each segment begins with its ID in brackets.\n\n{revenue}\n\n{net_income}\n\n{profile}\n\n{changes}\n\nHere is the draft. Azathoth has already checked each citation in it: a citation whose \"status\" is \"verified\" or \"verified_normalized\" quotes words that really are in the segment it names; any other status means they are not.\n\n{draft}\n\nFor each claim, read every segment it cites, and the segments around them that describe the same record: its company, its period, its unit, its recipient or its publisher. A claim is supported only if what it cites says what the claim says, about the company the briefing is about, for the period the claim names, in the unit the claim uses. A verified quote is not enough: a quote can be real and the claim still wrong, such as a figure from a record about another company, another period or another unit. Say unsupported of any claim that says more than what it cites, and give your reason in one sentence, naming the segment that shows it.\n\nGive exactly one verdict for every claim in the draft, by its id, either supported or unsupported. Reply with one JSON object and nothing else, in this shape:\n{{\"verdicts\": [{{\"claim\": \"c1\", \"verdict\": \"supported\", \"reason\": \"...\"}}]}}",
+          "bindings": [
+            {
+              "variable_name": "revenue",
+              "input_name": "revenue"
+            },
+            {
+              "variable_name": "net_income",
+              "input_name": "net_income"
+            },
+            {
+              "variable_name": "profile",
+              "input_name": "profile"
+            },
+            {
+              "variable_name": "changes",
+              "input_name": "changes"
+            },
+            {
+              "variable_name": "draft",
+              "input_name": "draft"
+            }
+          ]
+        },
+        "model_selection": {
+          "provider": "openrouter",
+          "model": "google/gemini-4-argon"
+        },
+        "output_format": "json"
+      },
+      "depends_on": [
+        "4d150000-0000-4000-8000-000000000021",
+        "4d150000-0000-4000-8000-000000000022",
+        "4d150000-0000-4000-8000-000000000023",
+        "4d150000-0000-4000-8000-000000000024",
+        "4d150000-0000-4000-8000-000000000031"
+      ],
+      "inputs": [
+        {
+          "name": "revenue",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000021",
+            "name": "revenue"
+          }
+        },
+        {
+          "name": "net_income",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000022",
+            "name": "net_income"
+          }
+        },
+        {
+          "name": "profile",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000023",
+            "name": "profile"
+          }
+        },
+        {
+          "name": "changes",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000024",
+            "name": "changes"
+          }
+        },
+        {
+          "name": "draft",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000031",
+            "name": "draft"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "verdicts",
+          "path": [
+            "verdicts"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Judging each claim against its sources"
+    },
+    {
+      "id": "4d150000-0000-4000-8000-000000000041",
+      "specification": {
+        "requirement": {
+          "name": "publish_brief",
+          "version": "1.0.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [
+        "4d150000-0000-4000-8000-000000000031",
+        "4d150000-0000-4000-8000-000000000032"
+      ],
+      "inputs": [
+        {
+          "name": "draft",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000031",
+            "name": "draft"
+          }
+        },
+        {
+          "name": "verdicts",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000032",
+            "name": "verdicts"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "briefing",
+          "path": []
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Publishing only the claims both checks support"
+    }
+  ],
+  "result": {
+    "name": "briefing"
+  }
+}

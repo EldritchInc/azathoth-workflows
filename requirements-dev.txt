@@ -1,3 +1,4 @@
+azathoth-ai[mcp]>=1.7.3
 mypy
 pytest
 ruff
