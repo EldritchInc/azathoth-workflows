@@ -1,9 +1,10 @@
 """Tests that miskatonic is the workflow its README and trust.json say it is.
 
 Each test reads the workflow document as Azathoth reads it, and checks one
-thing it promises: the tools it calls are the ones its trust names, its
-drafter and its judge are different models, every citation is checked and
-kept, nothing loops or retries, and no key is anywhere in its folder.
+thing it promises: the request it takes, the tools it calls are the ones its
+trust names, its drafter and its judge are different models, every citation
+is checked and kept, nothing loops or retries, and no key is anywhere in its
+folder.
 """
 
 import json
@@ -14,6 +15,7 @@ from typing import Any, Final
 from azathoth.prompting import CitationPolicy, ContextPromptStrategySpec, FixedModelSelection
 from azathoth.workflows import (
     ToolStepSpecification,
+    WorkflowConstantValue,
     WorkflowContextReference,
     WorkflowSpecification,
     WorkflowStepSpecification,
@@ -25,9 +27,16 @@ ROOT: Final = Path(__file__).parents[1]
 
 FOLDER: Final = ROOT / "workflows" / "miskatonic"
 
-SOURCES: Final = ("revenue", "net_income", "profile", "changes")
+SOURCES: Final = ("revenue", "net_income", "profile", "changes", "cpi")
 
-PIPEWORX: Final = ("pipeworx_company_facts", "pipeworx_entity_profile", "pipeworx_recent_changes")
+PIPEWORX: Final = (
+    "pipeworx_company_facts",
+    "pipeworx_entity_profile",
+    "pipeworx_recent_changes",
+    "pipeworx_fred_get_series",
+)
+
+REQUEST: Final = WorkflowContextReference(event_type="workflow.input.received", field_name="input")
 
 
 def workflow() -> WorkflowSpecification:
@@ -90,7 +99,47 @@ def producer(
 
 def test_it_is_the_workflow_its_folder_is_named_for() -> None:
     assert workflow().metadata.name == "miskatonic"
-    assert workflow().metadata.version == "1.0.0"
+    assert workflow().metadata.version == "1.1.0"
+
+
+def test_it_takes_a_company_and_a_question_and_says_so() -> None:
+    assert workflow().input_schema == {
+        "type": "object",
+        "properties": {
+            "company": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The company's ticker, such as AAPL, or its CIK.",
+            },
+            "question": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What to answer about it, from its filings, profile, recent "
+                "changes and US consumer prices.",
+            },
+        },
+        "required": ["company", "question"],
+        "additionalProperties": False,
+    }
+
+
+def test_it_reads_the_company_and_the_question_from_the_request_with_json_select() -> None:
+    drafter, _ = prompt("draft")
+
+    for field in ("company", "question"):
+        read = producer(drafter, field)
+        specification = read.specification
+
+        assert isinstance(specification, ToolStepSpecification)
+        assert (specification.requirement.name, specification.requirement.version) == (
+            "json_select",
+            "1.0.0",
+        )
+        assert {binding.name: binding.source for binding in read.inputs} == {
+            "value": REQUEST,
+            "path": WorkflowConstantValue(value=[field]),
+        }
+        assert [(output.name, output.path) for output in read.outputs] == [(field, ("value",))]
 
 
 def test_its_trust_names_exactly_the_tools_its_steps_call() -> None:
@@ -110,26 +159,34 @@ def test_it_calls_pipeworx_over_mcp_and_its_own_tools_as_processes() -> None:
         assert requirement.runtime == runtime, requirement.name
 
 
-def test_it_asks_pipeworx_four_things_about_the_company_it_is_given() -> None:
+def test_it_asks_pipeworx_four_things_about_the_company_and_one_about_prices() -> None:
     asked = [
         (specification.requirement.name, step)
         for step, specification in tool_steps()
         if specification.requirement.name in PIPEWORX
     ]
+    drafter, _ = prompt("draft")
+    company = producer(drafter, "company")
 
     assert [name for name, _ in asked] == [
         "pipeworx_company_facts",
         "pipeworx_company_facts",
         "pipeworx_entity_profile",
         "pipeworx_recent_changes",
+        "pipeworx_fred_get_series",
     ]
 
-    for name, step in asked:
+    for name, step in asked[:4]:
         given = [binding for binding in step.inputs if binding.name in ("company", "value")]
 
-        assert [binding.source for binding in given] == [
-            WorkflowContextReference(event_type="workflow.input.received", field_name="input")
-        ], name
+        assert [producer(step, binding.name).id for binding in given] == [company.id], name
+
+    _, prices = asked[4]
+
+    assert {binding.name: binding.source for binding in prices.inputs} == {
+        "series_id": WorkflowConstantValue(value="CPIAUCSL"),
+        "limit": WorkflowConstantValue(value=15),
+    }
 
 
 def test_every_pipeworx_answer_is_divided_by_segment_json_for_citing() -> None:
@@ -162,7 +219,7 @@ def test_the_drafter_and_the_judge_are_pinned_to_models_of_different_families() 
     _, judge = prompt("judge")
 
     assert drafter.model_selection == FixedModelSelection(
-        provider="openrouter", model="anthropic/claude-sonnet-5.5"
+        provider="openrouter", model="anthropic/claude-haiku-5.5"
     )
     assert judge.model_selection == FixedModelSelection(
         provider="openrouter", model="google/gemini-4-argon"
@@ -176,16 +233,16 @@ def test_every_citation_the_drafter_makes_is_checked_and_kept_whatever_it_finds(
     assert drafter.output_format.value == "json"
 
 
-def test_the_drafter_and_the_judge_see_the_same_four_sources() -> None:
+def test_the_drafter_and_the_judge_see_the_same_request_and_five_sources() -> None:
     drafter_step, drafter = prompt("draft")
     judge_step, judge = prompt("judge")
 
     for step, specification in ((drafter_step, drafter), (judge_step, judge)):
         bound = {binding.variable_name for binding in specification.template.bindings}
 
-        assert set(SOURCES) <= bound
+        assert {"company", "question", *SOURCES} <= bound
 
-        for source in SOURCES:
+        for source in ("company", "question", *SOURCES):
             assert f"{{{source}}}" in specification.template.text
             assert producer(step, source).id == producer(drafter_step, source).id
 
@@ -201,6 +258,25 @@ def test_the_judge_reads_the_checked_draft_and_writes_only_verdicts() -> None:
     ]
     assert '"verdict": "supported"' in judge.template.text
     assert "A verified quote is not enough" in judge.template.text
+
+
+def test_the_judge_lines_up_sources_a_claim_joins_and_takes_null_as_missing() -> None:
+    _, judge = prompt("judge")
+    text = " ".join(judge.template.text.split())
+
+    assert "A claim that draws on two sources is supported only if each part is" in text
+    assert "a fiscal year ending in September is not a calendar year or a single month" in text
+    assert "A value of null is missing" in text
+    assert "a figure worked out from its sources rather than stated in them" in text
+
+
+def test_the_drafter_answers_the_question_and_leaves_out_what_it_cannot_cite() -> None:
+    _, drafter = prompt("draft")
+    text = " ".join(drafter.template.text.split())
+
+    assert "The question: {question}" in text
+    assert "A claim may draw on more than one source, and cites each" in text
+    assert "Leave out anything you cannot cite, even if the question asks for it" in text
 
 
 def test_publish_brief_has_the_last_word_and_its_output_is_the_result() -> None:
@@ -229,7 +305,7 @@ def test_no_step_retries_loops_or_maps() -> None:
     assert not called & {"loop_workflow", "map_workflow", "run_workflow"}
 
 
-def test_a_run_makes_four_pipeworx_calls_and_two_model_calls() -> None:
+def test_a_run_makes_five_pipeworx_calls_and_two_model_calls() -> None:
     called = [specification.requirement.name for _, specification in tool_steps()]
     prompts = [
         step
@@ -237,7 +313,7 @@ def test_a_run_makes_four_pipeworx_calls_and_two_model_calls() -> None:
         if isinstance(step.specification, ContextPromptStrategySpec)
     ]
 
-    assert sum(name in PIPEWORX for name in called) == 4
+    assert sum(name in PIPEWORX for name in called) == 5
     assert len(prompts) == 2
 
 
@@ -318,11 +394,11 @@ def test_its_readme_names_the_models_and_the_tools_it_pins() -> None:
 
 
 def test_its_readme_runs_the_workflow_it_documents_on_public_input() -> None:
-    command = (
-        f"azathoth workflow run {workflow().metadata.id} --input '\"AAPL\"' --sensitivity public"
-    )
+    command = f'azathoth workflow run {workflow().metadata.id} --input \'{{"company": "AAPL", '
+    said = " ".join(readme().split())
 
     assert command in readme()
+    assert "--sensitivity public" in said
     assert "azathoth workflow import workflows/miskatonic/workflow.json" in readme()
 
 

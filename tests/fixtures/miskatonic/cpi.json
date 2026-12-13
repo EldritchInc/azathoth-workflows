@@ -1,0 +1,100 @@
+{
+  "url": "https://gateway.pipeworx.io/fred/mcp",
+  "tool": "fred_get_series",
+  "arguments": {
+    "series_id": "CPIAUCSL",
+    "limit": 15
+  },
+  "called_at": "2026-12-11T19:03:27+00:00",
+  "pinned_digest": "eee4253227c9caf9f2b7b10552d66f3f88caba9ce8d0870c19e1bbd49b032861",
+  "served_digest": "eee4253227c9caf9f2b7b10552d66f3f88caba9ce8d0870c19e1bbd49b032861",
+  "result": {
+    "is_error": false,
+    "structured_content": {
+      "series_id": "CPIAUCSL",
+      "series_title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+      "series_name": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+      "source": "Federal Reserve Bank of St. Louis (FRED)",
+      "statement": "FRED CPIAUCSL (Consumer Price Index for All Urban Consumers: All Items in U.S. City Average): Index 1982-1984=100, Monthly, from the Federal Reserve Bank of St. Louis (FRED). 15 of 959 observation(s) returned newest first, 2025-09-01 to 2026-11-01; latest 337.196 on 2026-11-01.",
+      "units": "Index 1982-1984=100",
+      "frequency": "Monthly",
+      "last_updated": "2026-12-10 08:03:39-06",
+      "note": "Showing the 15 most recent of 959 observations (newest first); raise `limit` for more.",
+      "count": 959,
+      "returned": 15,
+      "truncated": true,
+      "observation_order": "newest_first",
+      "observation_start": "1947-01-01",
+      "observation_end": "2026-11-01",
+      "vintage_basis": "latest revised values as of 2026-12-10; earlier vintages differ after revisions. Pass as_of (YYYY-MM-DD) for the values as published on a past date, or call fred_revisions for one observation's history.",
+      "observations": [
+        {
+          "date": "2026-11-01",
+          "value": "337.196"
+        },
+        {
+          "date": "2026-10-01",
+          "value": "337.476"
+        },
+        {
+          "date": "2026-09-01",
+          "value": "336.298"
+        },
+        {
+          "date": "2026-08-01",
+          "value": "334.131"
+        },
+        {
+          "date": "2026-07-01",
+          "value": "332.813"
+        },
+        {
+          "date": "2026-06-01",
+          "value": "332.568"
+        },
+        {
+          "date": "2026-05-01",
+          "value": "333.979"
+        },
+        {
+          "date": "2026-04-01",
+          "value": "332.407"
+        },
+        {
+          "date": "2026-03-01",
+          "value": "330.293"
+        },
+        {
+          "date": "2026-02-01",
+          "value": "327.460"
+        },
+        {
+          "date": "2026-01-01",
+          "value": "326.588"
+        },
+        {
+          "date": "2025-12-01",
+          "value": "326.031"
+        },
+        {
+          "date": "2025-11-01",
+          "value": "325.063"
+        },
+        {
+          "date": "2025-10-01",
+          "value": null
+        },
+        {
+          "date": "2025-09-01",
+          "value": "324.245"
+        }
+      ]
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"series_id\":\"CPIAUCSL\",\"series_title\":\"Consumer Price Index for All Urban Consumers: All Items in U.S. City Average\",\"series_name\":\"Consumer Price Index for All Urban Consumers: All Items in U.S. City Average\",\"source\":\"Federal Reserve Bank of St. Louis (FRED)\",\"statement\":\"FRED CPIAUCSL (Consumer Price Index for All Urban Consumers: All Items in U.S. City Average): Index 1982-1984=100, Monthly, from the Federal Reserve Bank of St. Louis (FRED). 15 of 959 observation(s) returned newest first, 2025-09-01 to 2026-11-01; latest 337.196 on 2026-11-01.\",\"units\":\"Index 1982-1984=100\",\"frequency\":\"Monthly\",\"last_updated\":\"2026-12-10 08:03:39-06\",\"note\":\"Showing the 15 most recent of 959 observations (newest first); raise `limit` for more.\",\"count\":959,\"returned\":15,\"truncated\":true,\"observation_order\":\"newest_first\",\"observation_start\":\"1947-01-01\",\"observation_end\":\"2026-11-01\",\"vintage_basis\":\"latest revised values as of 2026-12-10; earlier vintages differ after revisions. Pass as_of (YYYY-MM-DD) for the values as published on a past date, or call fred_revisions for one observation's history.\",\"observations\":[{\"date\":\"2026-11-01\",\"value\":\"337.196\"},{\"date\":\"2026-10-01\",\"value\":\"337.476\"},{\"date\":\"2026-09-01\",\"value\":\"336.298\"},{\"date\":\"2026-08-01\",\"value\":\"334.131\"},{\"date\":\"2026-07-01\",\"value\":\"332.813\"},{\"date\":\"2026-06-01\",\"value\":\"332.568\"},{\"date\":\"2026-05-01\",\"value\":\"333.979\"},{\"date\":\"2026-04-01\",\"value\":\"332.407\"},{\"date\":\"2026-03-01\",\"value\":\"330.293\"},{\"date\":\"2026-02-01\",\"value\":\"327.460\"},{\"date\":\"2026-01-01\",\"value\":\"326.588\"},{\"date\":\"2025-12-01\",\"value\":\"326.031\"},{\"date\":\"2025-11-01\",\"value\":\"325.063\"},{\"date\":\"2025-10-01\",\"value\":null},{\"date\":\"2025-09-01\",\"value\":\"324.245\"}]}"
+      }
+    ]
+  }
+}

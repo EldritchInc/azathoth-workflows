@@ -1,0 +1,218 @@
+{
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "series_id": {
+        "type": "string",
+        "description": "FRED series ID (e.g., \"MORTGAGE30US\", \"HOUST\", \"CSUSHPISA\")"
+      },
+      "observation_start": {
+        "type": "string",
+        "description": "Start date in YYYY-MM-DD format (optional)"
+      },
+      "observation_end": {
+        "type": "string",
+        "description": "End date in YYYY-MM-DD format (optional)"
+      },
+      "start_date": {
+        "type": "string",
+        "description": "Alias of observation_start."
+      },
+      "end_date": {
+        "type": "string",
+        "description": "Alias of observation_end."
+      },
+      "frequency": {
+        "type": "string",
+        "description": "Frequency aggregation (optional). Codes: d, w, bw, m, q, sa, a, English words also accepted (daily/weekly/biweekly/monthly/quarterly/semiannual/annual)."
+      },
+      "units": {
+        "type": "string",
+        "description": "Data transformation (the response `units` then names the transformed unit and `series_units` keeps the series' own): lin (levels), chg (change), ch1 (change from year ago), pch (% change), pc1 (% change from year ago), pca (compounded annual rate of change), cch (continuously compounded rate of change), cca (continuously compounded annual rate of change), log (natural log). Default: lin"
+      },
+      "limit": {
+        "type": "number",
+        "description": "Max observations, newest first (1-100000, default 20)"
+      },
+      "sort_order": {
+        "type": "string",
+        "description": "Observation order: desc = newest first (default), asc = oldest first.",
+        "enum": [
+          "asc",
+          "desc"
+        ]
+      },
+      "as_of": {
+        "type": "string",
+        "description": "ALFRED vintage query: return the data as it was PUBLISHED on this date (YYYY-MM-DD), before any later revisions. Shorthand for realtime_start=realtime_end=as_of. Omit for the default: today's latest-revised values (unchanged from before this parameter existed)."
+      },
+      "realtime_start": {
+        "type": "string",
+        "description": "ALFRED vintage query: start of the realtime (publication) window, YYYY-MM-DD. Use with realtime_end for a custom vintage range; use `as_of` for the common single-date case. Omit for the default latest-revised behavior."
+      },
+      "realtime_end": {
+        "type": "string",
+        "description": "ALFRED vintage query: end of the realtime (publication) window, YYYY-MM-DD. See realtime_start."
+      },
+      "_apiKey": {
+        "type": "string",
+        "description": "FRED API key"
+      }
+    },
+    "required": [
+      "series_id",
+      "_apiKey"
+    ],
+    "examples": [
+      {
+        "series_id": "MORTGAGE30US"
+      },
+      {
+        "series_id": "HOUST",
+        "observation_start": "2020-01-01",
+        "observation_end": "2024-12-31",
+        "units": "pch"
+      },
+      {
+        "series_id": "DBAA"
+      },
+      {
+        "series_id": "RHORUSQ156N",
+        "observation_start": "2025-01-01"
+      },
+      {
+        "series_id": "UNRATE"
+      },
+      {
+        "series_id": "DEXUSEU"
+      },
+      {
+        "series_id": "GDPC1",
+        "as_of": "2024-01-15",
+        "limit": 1
+      },
+      {
+        "series_id": "CPIAUCNS",
+        "units": "pc1",
+        "sort_order": "desc",
+        "limit": 3
+      }
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "series_id": {
+        "type": "string",
+        "description": "The requested FRED series ID"
+      },
+      "count": {
+        "type": "number",
+        "description": "Total observations FRED holds for the requested window, NOT the number returned; compare with `returned`."
+      },
+      "returned": {
+        "type": "number",
+        "description": "How many observations are actually in `observations` (capped by `limit`, default 20)."
+      },
+      "truncated": {
+        "type": "boolean",
+        "description": "True when `returned` is less than `count`, raise `limit` to see the rest."
+      },
+      "observation_order": {
+        "type": "string",
+        "enum": [
+          "newest_first",
+          "oldest_first"
+        ],
+        "description": "Order of the `observations` array. Defaults to newest_first; pass sort_order:'asc' for oldest_first."
+      },
+      "observation_start": {
+        "type": "string",
+        "description": "First date this series actually covers, from FRED's series metadata."
+      },
+      "observation_end": {
+        "type": "string",
+        "description": "Last date this series actually covers, from FRED's series metadata."
+      },
+      "requested_start": {
+        "type": "string",
+        "description": "The observation_start the caller passed, echoed back. Absent when the caller passed none."
+      },
+      "requested_end": {
+        "type": "string",
+        "description": "The observation_end the caller passed, echoed back. Absent when the caller passed none."
+      },
+      "observations": {
+        "type": "array",
+        "description": "Array of date-value pairs",
+        "items": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": "string",
+              "description": "Observation date in YYYY-MM-DD format"
+            },
+            "value": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Numeric value or null if missing"
+            }
+          },
+          "required": [
+            "date",
+            "value"
+          ]
+        }
+      },
+      "note": {
+        "type": "string",
+        "description": "Present when the list was truncated or an empty request window was widened."
+      },
+      "series_title": {
+        "type": "string",
+        "description": "Series title from FRED metadata."
+      },
+      "units": {
+        "type": "string",
+        "description": "Unit of the returned values. The series' own unit when `units` was lin or omitted; otherwise the transformed unit (e.g. 'Percent change from year ago' for pc1)."
+      },
+      "units_requested": {
+        "type": "string",
+        "description": "The transformation code applied (lin, chg, ch1, pch, pc1, pca, cch, cca, log). Absent when the caller passed none."
+      },
+      "series_units": {
+        "type": "string",
+        "description": "The series' own level unit from FRED metadata. Present only when the values were transformed, since `units` then names the transformation."
+      },
+      "frequency": {
+        "type": "string",
+        "description": "Publication frequency of the series."
+      },
+      "vintage": {
+        "type": "object",
+        "description": "Present only when the caller passed as_of/realtime_start/realtime_end. The resolved vintage query.",
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "description": "The as_of date the caller passed, if any."
+          },
+          "realtime_start": {
+            "type": "string",
+            "description": "The realtime_start actually sent to FRED."
+          },
+          "realtime_end": {
+            "type": "string",
+            "description": "The realtime_end actually sent to FRED."
+          }
+        }
+      }
+    },
+    "required": [
+      "series_id",
+      "count",
+      "observations"
+    ]
+  }
+}

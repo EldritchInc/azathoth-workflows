@@ -1,7 +1,11 @@
 {
   "tier": "official",
-  "digest": "sha256:f1294265892e324da6426dd36d1e804d466f698d9d752ef98e15ec899f7cfa8b",
+  "digest": "sha256:6e84cd7ecaffa7c59914bae61640cc808ba55149eef28fc616ef36d96ee74d0d",
   "tools": [
+    {
+      "name": "json_select",
+      "source": "standard"
+    },
     {
       "name": "pipeworx_company_facts",
       "source": "azathoth-tools",
@@ -19,6 +23,12 @@
       "source": "azathoth-tools",
       "tier": "official",
       "digest": "sha256:85633c390fd1e2172219b6632bdad630cafb2181ecf538293ae73468b86a0b72"
+    },
+    {
+      "name": "pipeworx_fred_get_series",
+      "source": "azathoth-tools",
+      "tier": "official",
+      "digest": "sha256:c9e143d290c443801196b003e55bb0dd4ae8e30f62f50c50ee195f61f83ead51"
     },
     {
       "name": "segment_json",

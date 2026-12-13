@@ -1,31 +1,43 @@
 # miskatonic
 
-Brief a US public company from what [Pipeworx](https://pipeworx.io) says
-about it, and publish only what its sources hold up. Every claim cites the
-segment of Pipeworx's answer it came from, Azathoth checks every citation
-against the bytes Pipeworx sent, a judge on a different model weighs every
-claim, and only the claims both checks support reach the brief. The rest
-are listed, with who rejected each and why.
+Answer a question about a US public company from what
+[Pipeworx](https://pipeworx.io) says about it and about US consumer prices,
+and publish only what those sources hold up. Every claim cites the segment
+of Pipeworx's answer it came from, Azathoth checks every citation against
+the bytes Pipeworx sent, a judge on a different model weighs every claim,
+and only the claims both checks support reach the brief. The rest are
+listed, with who rejected each and why.
 
 It is named for Miskatonic University, and its library.
 
 ## What It Does
 
-Given a ticker, such as `"AAPL"`, it runs eleven steps:
+Given a company and a question, such as
+`{"company": "AAPL", "question": "How did Apple do in fiscal 2026?"}`, it
+runs fifteen steps:
 
-1. Four read-only calls to Pipeworx: the company's latest annual revenue
+1. Two `json_select` steps read the company and the question from the
+   request.
+2. Five read-only calls to Pipeworx: the company's latest annual revenue
    and net income from SEC filings (`pipeworx_company_facts`, twice), its
-   profile from several public sources (`pipeworx_entity_profile`), and
-   what changed in the last 30 days (`pipeworx_recent_changes`).
-2. Four `segment_json` steps, one per answer. Azathoth keeps each answer's
+   profile from several public sources (`pipeworx_entity_profile`), what
+   changed in the last 30 days (`pipeworx_recent_changes`), and the latest
+   15 months of the US consumer price index from FRED
+   (`pipeworx_fred_get_series`, for `CPIAUCSL`).
+3. Five `segment_json` steps, one per answer. Azathoth keeps each answer's
    exact bytes, and the segments made of them, in its content store.
-3. A drafter, `openrouter/anthropic/claude-sonnet-5.5`, writes five to
-   eight claims, each citing the segments it came from. Azathoth checks
-   every citation with no model involved, and records the checks.
-4. A judge, `openrouter/google/gemini-4-argon`, a model of another family,
+4. A drafter, `openrouter/anthropic/claude-haiku-5.5`, answers the
+   question in five to eight claims, each citing the segments it came
+   from, from one source or more. Azathoth checks every citation with no
+   model involved, and records the checks. The drafter is a small, cheap
+   model on purpose: the judge is the stronger one, and the checks are
+   there to catch what a cheap draft gets wrong.
+5. A judge, `openrouter/google/gemini-4-argon`, a model of another family,
    reads each claim against what it cites and says whether it is
-   supported, and why. It writes nothing of the brief.
-5. `publish_brief` keeps a claim only when every citation it makes
+   supported, and why: a claim joining two sources must line up their
+   periods and units, and a missing value is never a number. It writes
+   nothing of the brief.
+6. `publish_brief` keeps a claim only when every citation it makes
    verified and the judge said it is supported. No model decides this
    step.
 
@@ -54,12 +66,13 @@ sources and the digests of what they quote, and every rejected claim.
 ## What It Needs
 
 - Azathoth 1.7.3 or later, with its MCP extra:
-  `pip install "azathoth-ai[mcp]>=1.7.3"`.
-- The five tools it calls, from
+  `pip install "azathoth-ai[mcp]>=1.7.3"`, and its standard library, for
+  `json_select`.
+- Six tools from
   [azathoth-tools](https://github.com/EldritchInc/azathoth-tools), all
   official: `pipeworx_company_facts`, `pipeworx_entity_profile`,
-  `pipeworx_recent_changes`, `segment_json` and `publish_brief`.
-  [`trust.json`](trust.json) pins each by digest.
+  `pipeworx_recent_changes`, `pipeworx_fred_get_series`, `segment_json`
+  and `publish_brief`. [`trust.json`](trust.json) pins each by digest.
 - A Pipeworx API key in `PIPEWORX_API_KEY`, and an OpenRouter key in
   `OPENROUTER_API_KEY`, in the environment Azathoth runs in.
 
@@ -68,7 +81,7 @@ sources and the digests of what they quote, and every rejected claim.
 Give your OpenRouter key a credit limit first, in its settings on
 openrouter.ai: $5 covers many runs. Azathoth 1.7 does not cap what a run
 spends, so the key's limit is the cap. Keep an eye on your Pipeworx credits
-too: each run uses four calls.
+too: each run uses five calls.
 
 Put both keys in a `.env` copied from [`.env.example`](.env.example). Git
 ignores `.env`; never commit a real key. Load it into the shell Azathoth
@@ -84,23 +97,27 @@ cloned beside this repository, import the tools and the workflow, and check
 that OpenRouter serves both models:
 
 ```bash
-for tool in pipeworx_company_facts pipeworx_entity_profile pipeworx_recent_changes segment_json publish_brief; do
+azathoth tool install-standard
+for tool in pipeworx_company_facts pipeworx_entity_profile pipeworx_recent_changes pipeworx_fred_get_series segment_json publish_brief; do
   azathoth tool import ../azathoth-tools/tools/$tool/tool.json
 done
 azathoth workflow import workflows/miskatonic/workflow.json
-azathoth model show openrouter/anthropic/claude-sonnet-5.5
+azathoth model show openrouter/anthropic/claude-haiku-5.5
 azathoth model show openrouter/google/gemini-4-argon
 ```
 
 ## Running It
 
 ```bash
-azathoth workflow run 4d150000-0000-4000-8000-000000000001 --input '"AAPL"' --sensitivity public
+azathoth workflow run 4d150000-0000-4000-8000-000000000001 --input '{"company": "AAPL", "question": "How did Apple do in fiscal 2026, and how did US consumer prices move over that year?"}' --sensitivity public
 ```
 
-A ticker is public, and the workflow takes public data only, so the run
-says so: without `--sensitivity`, Azathoth treats a run's input as
-internal. Each step prints a line as it starts, and the last line is the
+The workflow declares its input as a JSON object of a `company` and a
+`question`. Azathoth checks every production invocation against that;
+`workflow run` is not checked, so give it both. A ticker and a question
+about public filings are public, and the workflow takes public data only,
+so the run says so: without `--sensitivity`, Azathoth treats a run's input
+as internal. Each step prints a line as it starts, and the last line is the
 result, with the run's ID. Then:
 
 - `azathoth run show <run ID>` shows every step: what Pipeworx answered,
@@ -113,8 +130,10 @@ result, with the run's ID. Then:
 
 ## An Example Run
 
-Run `a9008910-6be9-425f-bcbc-406effaba0e8`, for `"AAPL"`, on December 9,
-2026, on Azathoth 1.7.3, took 35 seconds. All eleven steps ran once. The
+This run is of miskatonic 1.0.0, which took a ticker alone and asked
+Pipeworx four things, before it answered questions or read consumer
+prices. Run `a9008910-6be9-425f-bcbc-406effaba0e8`, for `"AAPL"`, on
+December 9, 2026, on Azathoth 1.7.3, took 35 seconds. All eleven steps ran once. The
 drafter made 8 claims citing 27 segments, Azathoth verified all 27
 citations, and the judge said all 8 claims were supported, so all 8 were
 published and none rejected. This is the brief it published; the run's
@@ -185,10 +204,11 @@ $0.106148 for the judge (23,202 and 667). Nothing was only estimated.
 `azathoth run show` labels each step's cost "Estimated Cost" even when it
 was billed, so read billed cost from `azathoth spend`.
 
-The four Pipeworx calls are charged by Pipeworx, against your Pipeworx
-credits, and are not in Azathoth's figures. A company with longer answers
+Pipeworx calls are charged by Pipeworx, against your Pipeworx credits,
+and are not in Azathoth's figures; the example run made four, and a run of
+1.1.0 makes five. A company with longer answers
 than Apple's costs more; no step loops, maps or retries, so a run makes
-four Pipeworx calls and two model calls, never more.
+five Pipeworx calls and two model calls, never more.
 
 ## Testing It
 
