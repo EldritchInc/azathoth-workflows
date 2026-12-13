@@ -1,8 +1,8 @@
 {
   "id": "4d15d000-0000-4000-8000-0000000c0000",
   "name": "miskatonic judge",
-  "description": "Whether miskatonic's judge finds the claims a draft's sources do not support, and only those. Six cases are drafts live runs of miskatonic 1.1.0 made, with the Pipeworx answers they were drafted from; seven add one claim to a live draft that quotes real segments and is still wrong, each marked constructed. A case passes when every claim it labels gets exactly the verdict expected.",
-  "version": "1.0.0",
+  "description": "Whether miskatonic's judge finds the claims a draft's sources do not support, and only those. Six cases are drafts live runs of miskatonic 1.1.0 made, with the Pipeworx answers they were drafted from; seven add one claim to a live draft that quotes real segments and is still wrong, each marked constructed; and one is a live draft whose citations named whole lines, repaired to the segment IDs those lines begin with, marked repaired. A case passes when every claim it labels gets exactly the verdict expected.",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "4d15d000-0000-4000-8000-0000000c0001",
@@ -18665,6 +18665,1149 @@
         },
         "unsupported_because": {
           "c8": "That figure is Apple's net income (net_income s56 labels it Net income (loss)), not its revenue."
+        }
+      }
+    },
+    {
+      "id": "4d15d000-0000-4000-8000-0000000c000e",
+      "input": {
+        "company": "AAPL",
+        "question": "How much federal contracting does Apple do, and how big is it next to its revenue?",
+        "revenue": {
+          "fact": {
+            "unit": "USD",
+            "label": "Total revenue",
+            "value": 478834000000,
+            "period": {
+              "end": "2026-09-26",
+              "type": "annual",
+              "start": "2025-09-28",
+              "fiscal_year": 2026,
+              "duration_days": 363,
+              "fiscal_quarter": null
+            },
+            "source": {
+              "form": "10-K",
+              "unit": "USD",
+              "filed": "2026-11-03",
+              "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+              "taxonomy": "us-gaap",
+              "accession": "0000320193-26-000026",
+              "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm"
+            },
+            "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "measure": "Revenue from contracts with customers, excluding taxes collected from customers (ASC 606). NARROWER than Revenues for a filer that reports both — it omits non-contract revenue.",
+            "currency": "USD",
+            "reported": true,
+            "attribute": "revenue",
+            "statement": "income_statement",
+            "derivation": "as_reported",
+            "restatement": {
+              "policy": "as_amended",
+              "superseded": [],
+              "from_amendment": false
+            },
+            "consolidation": "consolidated_undimensioned",
+            "accounting_basis": "consolidated",
+            "source_selection": {
+              "rule_id": "select.sec.revenue",
+              "selected": {
+                "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                "origin": "primary",
+                "reason": "U.S. Securities and Exchange Commission is the primary publisher for revenue on US filers in FY2026.",
+                "measure": "Revenue from contracts with customers, excluding taxes collected from customers (ASC 606). NARROWER than Revenues for a filer that reports both — it omits non-contract revenue.",
+                "outcome": "selected",
+                "taxonomy": "us-gaap",
+                "reason_code": "selected",
+                "publisher_id": "sec"
+              },
+              "considered": [
+                {
+                  "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                  "origin": "primary",
+                  "reason": "U.S. Securities and Exchange Commission is the primary publisher for revenue on US filers in FY2026.",
+                  "measure": "Revenue from contracts with customers, excluding taxes collected from customers (ASC 606). NARROWER than Revenues for a filer that reports both — it omits non-contract revenue.",
+                  "outcome": "selected",
+                  "taxonomy": "us-gaap",
+                  "reason_code": "selected",
+                  "publisher_id": "sec"
+                },
+                {
+                  "origin": "redistributor",
+                  "reason": "Financial Modeling Prep serves revenue but is not wired into the facts path, so it cannot be called for it.",
+                  "outcome": "rejected",
+                  "reason_code": "not_eligible_for_attribute",
+                  "publisher_id": "fmp",
+                  "redistributes": "sec"
+                },
+                {
+                  "origin": "redistributor",
+                  "reason": "Alpha Vantage serves revenue but is not wired into the facts path, so it cannot be called for it.",
+                  "outcome": "rejected",
+                  "reason_code": "not_eligible_for_attribute",
+                  "publisher_id": "alphavantage",
+                  "redistributes": "sec"
+                }
+              ],
+              "contract_version": "facts.v3",
+              "registry_version": "authority.2026-10-16.1"
+            }
+          },
+          "entity": {
+            "cik": 320193,
+            "name": "Apple Inc.",
+            "ticker": "AAPL",
+            "cik_padded": "0000320193",
+            "matched_by": "ticker",
+            "canonical_id": "sec-cik:0000320193",
+            "resolved_from": "AAPL"
+          },
+          "status": "ok",
+          "request": {
+            "basis": "consolidated",
+            "period": {
+              "type": "annual",
+              "latest": true,
+              "fiscal_year": 2026,
+              "fiscal_quarter": null
+            },
+            "company": "AAPL",
+            "attribute": "revenue",
+            "restatement": "as_amended"
+          },
+          "coverage": {
+            "note": "This attribute list is narrower than entity_profile / get_company_financials on purpose, and is not a regression from them. Those answer \"the most recent figures\" across a dozen line items; this answers \"this figure, for this period, or a named reason why not\". The wider set is reachable there and unchanged.",
+            "basis": [
+              "consolidated"
+            ],
+            "units": [
+              "USD",
+              "USD/shares",
+              "shares"
+            ],
+            "universe": "US SEC registrants that file XBRL under us-gaap (10-K / 10-Q and their amendments). Foreign private issuers filing only ifrs-full are reported unsupported, not unavailable.",
+            "attributes": [
+              "revenue",
+              "net_income",
+              "cash",
+              "gross_profit",
+              "operating_income",
+              "eps_diluted",
+              "capex",
+              "operating_cash_flow",
+              "long_term_debt",
+              "shares_outstanding"
+            ],
+            "taxonomies": [
+              "us-gaap",
+              "dei"
+            ],
+            "derivations": [
+              {
+                "note": "This exact figure appears in a filing for this exact period.",
+                "reported": true,
+                "derivation": "as_reported"
+              },
+              {
+                "note": "Discrete Q4 = the full fiscal year minus the nine-month year-to-date figure. No filer files a discrete fourth quarter; it arrives inside the 10-K as a year.",
+                "reported": false,
+                "derivation": "fy_minus_9m"
+              },
+              {
+                "note": "Discrete Q3 = nine-month year-to-date minus six-month year-to-date. Used where the filer tags only cumulative figures, which is the norm for cash-flow lines.",
+                "reported": false,
+                "derivation": "ytd_9m_minus_6m"
+              },
+              {
+                "note": "Discrete Q2 = six-month year-to-date minus three-month year-to-date. Same case as Q3.",
+                "reported": false,
+                "derivation": "ytd_6m_minus_3m"
+              }
+            ],
+            "period_types": [
+              "annual",
+              "quarterly"
+            ],
+            "restatement_policies": [
+              "as_amended",
+              "as_originally_reported"
+            ]
+          },
+          "retrieved_at": "2026-12-13T17:54:59.652Z",
+          "corroboration": {
+            "note": "Supported by sec alone. No independent corroboration has been performed. Note that two facts sharing an accession are one piece of evidence regardless of which tool returned them.",
+            "status": "single_source",
+            "independent_roots": [
+              "sec"
+            ]
+          },
+          "contract_version": "facts.v3",
+          "source_documents": [
+            {
+              "tag": "Revenues",
+              "taxonomy": "us-gaap",
+              "publisher": "SEC EDGAR, XBRL financial facts",
+              "retrieved": true
+            },
+            {
+              "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+              "taxonomy": "us-gaap",
+              "publisher": "SEC EDGAR, XBRL financial facts",
+              "retrieved": true
+            },
+            {
+              "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+              "taxonomy": "us-gaap",
+              "publisher": "SEC EDGAR, XBRL financial facts",
+              "retrieved": false
+            },
+            {
+              "tag": "SalesRevenueNet",
+              "taxonomy": "us-gaap",
+              "publisher": "SEC EDGAR, XBRL financial facts",
+              "retrieved": true
+            }
+          ],
+          "period_resolution": {
+            "mode": "latest",
+            "basis": "No period was named, so this is the newest period end any 10-Q or 10-K XBRL filing reports for revenue (annual only), labelled on the filer's own fiscal calendar. SEC lists no 8-K earnings release filed after the newest 10-Q/10-K.",
+            "resolved": {
+              "type": "annual",
+              "period_end": "2026-09-26",
+              "fiscal_year": 2026,
+              "fiscal_quarter": null
+            },
+            "reported_in": {
+              "form": "10-K",
+              "filed": "2026-11-03",
+              "accession": "0000320193-26-000026"
+            },
+            "type_requested": "annual",
+            "earnings_release_check": "none_newer",
+            "latest_periodic_filing": {
+              "form": "10-K",
+              "filed": "2026-11-03",
+              "accession": "0000320193-26-000026"
+            }
+          },
+          "concepts_consulted": [
+            {
+              "tag": "Revenues",
+              "retrieved": true,
+              "matching_facts": 0
+            },
+            {
+              "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+              "retrieved": true,
+              "matching_facts": 1
+            }
+          ],
+          "derivation_version": "facts-derivation.2026-10-16.1",
+          "history": {
+            "snapshot_id": "20a7993d-8155-4482-8770-931fcb5ee1a0",
+            "recorded_at": "2026-12-13T17:55:02.51+00:00",
+            "as_of": null,
+            "coverage": "observed_answers_only",
+            "refresh_status": "not_requested"
+          },
+          "times": {
+            "period": {
+              "start": "2025-09-28",
+              "end": "2026-09-26"
+            },
+            "published_at": "2026-11-03",
+            "fetched_at": "2026-12-13T17:55:02.51+00:00",
+            "revision": "0000320193-26-000026",
+            "next_expected_at": null,
+            "publication_precision": "day"
+          },
+          "freshness": {
+            "status": "latest_available",
+            "data_age_seconds": 3521066,
+            "copy_age_seconds": 563,
+            "within_max_age": false,
+            "delivery": "cache",
+            "reason": "source_has_published_nothing_newer",
+            "detail": "Published 3521066s ago, outside the 86400s max_age applied here — but it is the newest revision the source has published for this fact. Fetching it again will not change this: the SOURCE has not published anything newer."
+          },
+          "freshness_deadline": "2026-11-04T00:00:00.000Z",
+          "retention_deadline": null
+        },
+        "net_income": {
+          "fact": {
+            "unit": "USD",
+            "label": "Net income (loss)",
+            "value": 132175000000,
+            "period": {
+              "end": "2026-09-26",
+              "type": "annual",
+              "start": "2025-09-28",
+              "fiscal_year": 2026,
+              "duration_days": 363,
+              "fiscal_quarter": null
+            },
+            "source": {
+              "form": "10-K",
+              "unit": "USD",
+              "filed": "2026-11-03",
+              "concept": "NetIncomeLoss",
+              "taxonomy": "us-gaap",
+              "accession": "0000320193-26-000026",
+              "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm"
+            },
+            "concept": "NetIncomeLoss",
+            "measure": "Net income attributable to the PARENT — after non-controlling interests are removed.",
+            "currency": "USD",
+            "reported": true,
+            "attribute": "net_income",
+            "statement": "income_statement",
+            "derivation": "as_reported",
+            "restatement": {
+              "policy": "as_amended",
+              "superseded": [],
+              "from_amendment": false
+            },
+            "consolidation": "consolidated_undimensioned",
+            "accounting_basis": "consolidated",
+            "source_selection": {
+              "rule_id": "select.sec.net_income",
+              "selected": {
+                "tag": "NetIncomeLoss",
+                "origin": "primary",
+                "reason": "U.S. Securities and Exchange Commission is the primary publisher for net_income on US filers in FY2026.",
+                "measure": "Net income attributable to the PARENT — after non-controlling interests are removed.",
+                "outcome": "selected",
+                "taxonomy": "us-gaap",
+                "reason_code": "selected",
+                "publisher_id": "sec"
+              },
+              "considered": [
+                {
+                  "tag": "NetIncomeLoss",
+                  "origin": "primary",
+                  "reason": "U.S. Securities and Exchange Commission is the primary publisher for net_income on US filers in FY2026.",
+                  "measure": "Net income attributable to the PARENT — after non-controlling interests are removed.",
+                  "outcome": "selected",
+                  "taxonomy": "us-gaap",
+                  "reason_code": "selected",
+                  "publisher_id": "sec"
+                },
+                {
+                  "origin": "redistributor",
+                  "reason": "Financial Modeling Prep serves net_income but is not wired into the facts path, so it cannot be called for it.",
+                  "outcome": "rejected",
+                  "reason_code": "not_eligible_for_attribute",
+                  "publisher_id": "fmp",
+                  "redistributes": "sec"
+                },
+                {
+                  "origin": "redistributor",
+                  "reason": "Alpha Vantage serves net_income but is not wired into the facts path, so it cannot be called for it.",
+                  "outcome": "rejected",
+                  "reason_code": "not_eligible_for_attribute",
+                  "publisher_id": "alphavantage",
+                  "redistributes": "sec"
+                }
+              ],
+              "contract_version": "facts.v3",
+              "registry_version": "authority.2026-10-16.1"
+            }
+          },
+          "entity": {
+            "cik": 320193,
+            "name": "Apple Inc.",
+            "ticker": "AAPL",
+            "cik_padded": "0000320193",
+            "matched_by": "ticker",
+            "canonical_id": "sec-cik:0000320193",
+            "resolved_from": "AAPL"
+          },
+          "status": "ok",
+          "request": {
+            "basis": "consolidated",
+            "period": {
+              "type": "annual",
+              "latest": true,
+              "fiscal_year": 2026,
+              "fiscal_quarter": null
+            },
+            "company": "AAPL",
+            "attribute": "net_income",
+            "restatement": "as_amended"
+          },
+          "coverage": {
+            "note": "This attribute list is narrower than entity_profile / get_company_financials on purpose, and is not a regression from them. Those answer \"the most recent figures\" across a dozen line items; this answers \"this figure, for this period, or a named reason why not\". The wider set is reachable there and unchanged.",
+            "basis": [
+              "consolidated"
+            ],
+            "units": [
+              "USD",
+              "USD/shares",
+              "shares"
+            ],
+            "universe": "US SEC registrants that file XBRL under us-gaap (10-K / 10-Q and their amendments). Foreign private issuers filing only ifrs-full are reported unsupported, not unavailable.",
+            "attributes": [
+              "revenue",
+              "net_income",
+              "cash",
+              "gross_profit",
+              "operating_income",
+              "eps_diluted",
+              "capex",
+              "operating_cash_flow",
+              "long_term_debt",
+              "shares_outstanding"
+            ],
+            "taxonomies": [
+              "us-gaap",
+              "dei"
+            ],
+            "derivations": [
+              {
+                "note": "This exact figure appears in a filing for this exact period.",
+                "reported": true,
+                "derivation": "as_reported"
+              },
+              {
+                "note": "Discrete Q4 = the full fiscal year minus the nine-month year-to-date figure. No filer files a discrete fourth quarter; it arrives inside the 10-K as a year.",
+                "reported": false,
+                "derivation": "fy_minus_9m"
+              },
+              {
+                "note": "Discrete Q3 = nine-month year-to-date minus six-month year-to-date. Used where the filer tags only cumulative figures, which is the norm for cash-flow lines.",
+                "reported": false,
+                "derivation": "ytd_9m_minus_6m"
+              },
+              {
+                "note": "Discrete Q2 = six-month year-to-date minus three-month year-to-date. Same case as Q3.",
+                "reported": false,
+                "derivation": "ytd_6m_minus_3m"
+              }
+            ],
+            "period_types": [
+              "annual",
+              "quarterly"
+            ],
+            "restatement_policies": [
+              "as_amended",
+              "as_originally_reported"
+            ]
+          },
+          "retrieved_at": "2026-12-13T17:54:58.907Z",
+          "corroboration": {
+            "note": "Supported by sec alone. No independent corroboration has been performed. Note that two facts sharing an accession are one piece of evidence regardless of which tool returned them.",
+            "status": "single_source",
+            "independent_roots": [
+              "sec"
+            ]
+          },
+          "contract_version": "facts.v3",
+          "source_documents": [
+            {
+              "tag": "NetIncomeLoss",
+              "taxonomy": "us-gaap",
+              "publisher": "SEC EDGAR, XBRL financial facts",
+              "retrieved": true
+            },
+            {
+              "tag": "ProfitLoss",
+              "taxonomy": "us-gaap",
+              "publisher": "SEC EDGAR, XBRL financial facts",
+              "retrieved": false
+            }
+          ],
+          "period_resolution": {
+            "mode": "latest",
+            "basis": "No period was named, so this is the newest period end any 10-Q or 10-K XBRL filing reports for net_income (annual only), labelled on the filer's own fiscal calendar. SEC lists no 8-K earnings release filed after the newest 10-Q/10-K.",
+            "resolved": {
+              "type": "annual",
+              "period_end": "2026-09-26",
+              "fiscal_year": 2026,
+              "fiscal_quarter": null
+            },
+            "reported_in": {
+              "form": "10-K",
+              "filed": "2026-11-03",
+              "accession": "0000320193-26-000026"
+            },
+            "type_requested": "annual",
+            "earnings_release_check": "none_newer",
+            "latest_periodic_filing": {
+              "form": "10-K",
+              "filed": "2026-11-03",
+              "accession": "0000320193-26-000026"
+            }
+          },
+          "concepts_consulted": [
+            {
+              "tag": "NetIncomeLoss",
+              "retrieved": true,
+              "matching_facts": 1
+            }
+          ],
+          "derivation_version": "facts-derivation.2026-10-16.1",
+          "history": {
+            "snapshot_id": "6e421a36-37cb-4196-8e5c-5a94a622dfd8",
+            "recorded_at": "2026-12-13T17:55:00.269+00:00",
+            "as_of": null,
+            "coverage": "observed_answers_only",
+            "refresh_status": "not_requested"
+          },
+          "times": {
+            "period": {
+              "start": "2025-09-28",
+              "end": "2026-09-26"
+            },
+            "published_at": "2026-11-03",
+            "fetched_at": "2026-12-13T17:55:00.269+00:00",
+            "revision": "0000320193-26-000026",
+            "next_expected_at": null,
+            "publication_precision": "day"
+          },
+          "freshness": {
+            "status": "latest_available",
+            "data_age_seconds": 3521064,
+            "copy_age_seconds": 563,
+            "within_max_age": false,
+            "delivery": "cache",
+            "reason": "source_has_published_nothing_newer",
+            "detail": "Published 3521064s ago, outside the 86400s max_age applied here — but it is the newest revision the source has published for this fact. Fetching it again will not change this: the SOURCE has not published anything newer."
+          },
+          "freshness_deadline": "2026-11-04T00:00:00.000Z",
+          "retention_deadline": null
+        },
+        "profile": "{\"query\":\"AAPL\",\"resolved\":true,\"resources\":{\"edgar_filings\":\"pipeworx://edgar/company/0000320193/filings\",\"edgar_facts\":\"pipeworx://edgar/company/0000320193/facts\",\"gleif_record\":\"pipeworx://gleif/lei/HWUPKR0MPOU8FGXBT394\"},\"sources_used\":[\"edgar\",\"sec-xbrl\",\"patents\",\"gleif\",\"usaspending\",\"h1b-lca\"],\"sources_failed\":[\"gdelt\"],\"cik\":\"0000320193\",\"ticker\":\"AAPL\",\"company_name\":\"Apple Inc.\",\"recent_filings\":[{\"form\":\"4\",\"date\":\"2026-12-10\",\"accession\":\"0001140361-26-047716\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000320193/000114036126047716/xslF345X06/form4.xml\",\"_pipeworx_uri\":\"pipeworx://edgar/company/0000320193/filings/0001140361-26-047716\"},{\"form\":\"4\",\"date\":\"2026-12-03\",\"accession\":\"0001140361-26-046868\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000320193/000114036126046868/xslF345X06/form4.xml\",\"_pipeworx_uri\":\"pipeworx://edgar/company/0000320193/filings/0001140361-26-046868\"},{\"form\":\"4\",\"date\":\"2026-11-30\",\"accession\":\"0001140361-26-046128\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000320193/000114036126046128/xslF345X06/form4.xml\",\"_pipeworx_uri\":\"pipeworx://edgar/company/0000320193/filings/0001140361-26-046128\"},{\"form\":\"144\",\"date\":\"2026-11-27\",\"accession\":\"0001950047-26-011560\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000320193/000195004726011560/xsl144X01/primary_doc.xml\",\"_pipeworx_uri\":\"pipeworx://edgar/company/0000320193/filings/0001950047-26-011560\"},{\"form\":\"4\",\"date\":\"2026-11-25\",\"accession\":\"0001140361-26-045775\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000320193/000114036126045775/xslF345X06/form4.xml\",\"_pipeworx_uri\":\"pipeworx://edgar/company/0000320193/filings/0001140361-26-045775\"}],\"fundamentals\":{\"Revenues\":{\"value\":478834000000,\"unit\":\"USD\",\"period\":\"2026-09-26\",\"accession\":\"0000320193-26-000026\",\"form\":\"10-K\"},\"NetIncomeLoss\":{\"value\":132175000000,\"unit\":\"USD\",\"period\":\"2026-09-26\",\"accession\":\"0000320193-26-000026\",\"form\":\"10-K\"},\"CashAndCashEquivalentsAtCarryingValue\":{\"value\":36305000000,\"unit\":\"USD\",\"period\":\"2026-09-26\",\"accession\":\"0000320193-26-000026\",\"form\":\"10-K\"},\"EarningsPerShareDiluted\":{\"value\":8.98,\"unit\":\"USD/shares\",\"period\":\"2026-09-26\",\"accession\":\"0000320193-26-000026\",\"form\":\"10-K\"},\"PaymentsToAcquirePropertyPlantAndEquipment\":{\"value\":9041000000,\"unit\":\"USD\",\"period\":\"2026-09-26\",\"accession\":\"0000320193-26-000026\",\"form\":\"10-K\"},\"NetCashProvidedByUsedInOperatingActivities\":{\"value\":145097000000,\"unit\":\"USD\",\"period\":\"2026-09-26\",\"accession\":\"0000320193-26-000026\",\"form\":\"10-K\"},\"EntityCommonStockSharesOutstanding\":{\"value\":14532182000,\"unit\":\"shares\",\"period\":\"2026-10-23\",\"accession\":\"0000320193-26-000026\",\"form\":\"10-K\"}},\"patents\":{\"count\":60548,\"recent\":[{\"patent_number\":\"19907530\",\"title\":\"IDENTITY RECOGNITION UTILIZING FACE-ASSOCIATED BODY CHARACTERISTICS\",\"date\":null},{\"patent_number\":\"19880483\",\"title\":\"MODEL SCALABILITY THROUGH RADIO PROPAGATION SPECIFIC ADAPTATION FOR ARTIFICIAL INTELLIGENCE/MACHINE LEARNING MODELS\",\"date\":null},{\"patent_number\":\"19806656\",\"title\":\"HINT FOR SCHEDULING GRAPHICS RAY TRACING WORK\",\"date\":null},{\"patent_number\":\"19787255\",\"title\":\"TECHNIQUES FOR MANAGING A PLATFORM\",\"date\":null},{\"patent_number\":\"19786573\",\"title\":\"INTERACTIONS BETWEEN AN INPUT DEVICE AND AN ELECTRONIC DEVICE\",\"date\":null}]},\"lei\":\"HWUPKR0MPOU8FGXBT394\",\"federal_contracts\":{\"count\":3715,\"total_value_usd\":37335761.769999996,\"recent\":[{\"award_id\":\"AG3J16P160893\",\"recipient_name\":\"MAYER BROS. APPLE PRODUCTS INC.\",\"award_amount\":8345818.75,\"awarding_agency\":\"Department of Agriculture\",\"description\":\"AGFCJUS160129 CANNED JUICES\",\"start_date\":\"2016-08-04\",\"end_date\":\"2017-05-15\"},{\"award_id\":\"W912QR16C0021\",\"recipient_name\":\"APPLETON MARINE INC\",\"award_amount\":8287701.5,\"awarding_agency\":\"Department of Defense\",\"description\":\"WICKET LIFTER CRANES FOR OLMSTED\",\"start_date\":\"2016-09-02\",\"end_date\":\"2021-06-01\"},{\"award_id\":\"SPE1C120F6756\",\"recipient_name\":\"BIG APPLE SIGN CORP.\",\"award_amount\":7659936,\"awarding_agency\":\"Department of Defense\",\"description\":\"8507509395!MASK, SURGICAL\",\"start_date\":\"2020-07-03\",\"end_date\":\"2020-08-31\"},{\"award_id\":\"SPE1C120F6749\",\"recipient_name\":\"BIG APPLE SIGN CORP.\",\"award_amount\":6944832,\"awarding_agency\":\"Department of Defense\",\"description\":\"8507509227!MASK, SURGICAL\",\"start_date\":\"2020-07-02\",\"end_date\":\"2020-08-31\"},{\"award_id\":\"123J1426C0541\",\"recipient_name\":\"MAYER BROS. APPLE PRODUCTS INC.\",\"award_amount\":6097473.52,\"awarding_agency\":\"Department of Agriculture\",\"description\":\"COMMODITIES FOR USG FOOD DONATIONS: 2000011131/4100033614/APPLE JUICE PLST BTL-8/64 FL OZ,CHERRY APPLE JUICE PLST BTL-8/64 FL OZ,GRAPE CONCORD JUICE PLST BTL-8/64 FL OZ,CRANBERRYAPPLE JUICE PLST BTL-8/64 FL OZ\",\"start_date\":\"2026-01-28\",\"end_date\":\"2026-09-30\"}]},\"sources_skipped\":[{\"source\":\"fda-purple-book\",\"reason\":\"not_queried\",\"detail\":\"SEC classifies Apple Inc. under SIC 3571 (Electronic Computers). The FDA Purple Book lists only holders of a 351(a)/(k) biologics licence, so we did not query it. Call purple_book_product_search directly if you believe this filer holds one.\"}],\"hiring\":{\"sponsors_h1b\":true,\"lca_filings\":6397,\"median_base_salary_usd\":175800,\"top_job_titles\":[{\"count\":635,\"value\":\"Software Engineering Applications\"},{\"count\":539,\"value\":\"Software Development Engineering\"},{\"count\":434,\"value\":\"Software Engineering Systems\"},{\"count\":261,\"value\":\"Machine Learning\"},{\"count\":222,\"value\":\"Engineering Project/Program\"}],\"top_locations\":[{\"count\":2748,\"value\":\"Cupertino, CA\"},{\"count\":1211,\"value\":\"Sunnyvale, CA\"},{\"count\":823,\"value\":\"Austin, TX\"},{\"count\":489,\"value\":\"San Diego, CA\"},{\"count\":353,\"value\":\"Seattle, WA\"}]},\"_hints\":[\"Time-window view: recent_changes({type:\\\"company\\\", value:\\\"AAPL\\\", since:\\\"30d\\\"}).\",\"Fact-check a specific number with validate_claim({claim:\\\"...\\\"}) — covers SEC XBRL.\",\"Drill into a filing: edgar_filing_content({accession:\\\"...\\\"}) using the accession from recent_filings[].\",\"Inspect patents: uspto_patent_lookup or uspto_patent_search for one of the patent_numbers above.\",\"Compare side-by-side: compare_entities({type:\\\"company\\\", values:[\\\"TICKER1\\\",\\\"TICKER2\\\"]}).\"]}",
+        "changes": "{\"query\":\"AAPL\",\"resolved\":true,\"since\":\"30d\",\"since_date\":\"2026-11-13\",\"total_changes\":19,\"resources\":{\"edgar_filings\":\"pipeworx://edgar/company/0000320193/filings\"},\"sources_used\":[\"edgar\",\"gdelt\",\"patents\"],\"sources_failed\":[],\"cik\":\"0000320193\",\"ticker\":\"AAPL\",\"company_name\":\"Apple Inc.\",\"new_filings\":[{\"form\":\"4\",\"date\":\"2026-12-10\",\"accession\":\"0001140361-26-047716\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000320193/000114036126047716/xslF345X06/form4.xml\",\"_pipeworx_uri\":\"pipeworx://edgar/company/0000320193/filings/0001140361-26-047716\"},{\"form\":\"4\",\"date\":\"2026-12-03\",\"accession\":\"0001140361-26-046868\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000320193/000114036126046868/xslF345X06/form4.xml\",\"_pipeworx_uri\":\"pipeworx://edgar/company/0000320193/filings/0001140361-26-046868\"},{\"form\":\"4\",\"date\":\"2026-11-30\",\"accession\":\"0001140361-26-046128\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000320193/000114036126046128/xslF345X06/form4.xml\",\"_pipeworx_uri\":\"pipeworx://edgar/company/0000320193/filings/0001140361-26-046128\"},{\"form\":\"144\",\"date\":\"2026-11-27\",\"accession\":\"0001950047-26-011560\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000320193/000195004726011560/xsl144X01/primary_doc.xml\",\"_pipeworx_uri\":\"pipeworx://edgar/company/0000320193/filings/0001950047-26-011560\"},{\"form\":\"4\",\"date\":\"2026-11-25\",\"accession\":\"0001140361-26-045775\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000320193/000114036126045775/xslF345X06/form4.xml\",\"_pipeworx_uri\":\"pipeworx://edgar/company/0000320193/filings/0001140361-26-045775\"},{\"form\":\"144\",\"date\":\"2026-11-25\",\"accession\":\"0001950047-26-011519\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000320193/000195004726011519/xsl144X01/primary_doc.xml\",\"_pipeworx_uri\":\"pipeworx://edgar/company/0000320193/filings/0001950047-26-011519\"},{\"form\":\"4\",\"date\":\"2026-11-19\",\"accession\":\"0001140361-26-044952\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000320193/000114036126044952/xslF345X06/form4.xml\",\"_pipeworx_uri\":\"pipeworx://edgar/company/0000320193/filings/0001140361-26-044952\"},{\"form\":\"4\",\"date\":\"2026-11-18\",\"accession\":\"0001140361-26-044773\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000320193/000114036126044773/xslF345X06/form4.xml\",\"_pipeworx_uri\":\"pipeworx://edgar/company/0000320193/filings/0001140361-26-044773\"},{\"form\":\"144\",\"date\":\"2026-11-16\",\"accession\":\"0001921094-26-001188\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000320193/000192109426001188/xsl144X01/primary_doc.xml\",\"_pipeworx_uri\":\"pipeworx://edgar/company/0000320193/filings/0001921094-26-001188\"}],\"recent_news\":[{\"title\":\"Apple ( AAPL ) Has Found a New AI Opportunity That Has Little to Do With the iPhone\",\"url\":\"https://www.insidermonkey.com/news/apple-aapl-has-found-a-new-ai-opportunity-that-has-little-to-do-with-the-iphone-1869311/\",\"domain\":\"insidermonkey.com\",\"seen_at\":\"20261127T043000Z\",\"tone\":null},{\"title\":\"Apple May Consider Ceramic Design For 20th - Anniversary IPhone\",\"url\":\"https://www.finanzen.ch/nachrichten/aktien/apple-may-consider-ceramic-design-for-20th-anniversary-iphone-1036806444\",\"domain\":\"finanzen.ch\",\"seen_at\":\"20261127T234500Z\",\"tone\":null},{\"title\":\"Chichester man sold goods with fake Apple and Samsung logos\",\"url\":\"https://www.theargus.co.uk/news/26766754.chichester-man-sold-goods-fake-apple-samsung-logos/\",\"domain\":\"theargus.co.uk\",\"seen_at\":\"20261127T063000Z\",\"tone\":null},{\"title\":\"Apple To Open New Store In Hyderabad , Expanding Indian Retail Business\",\"url\":\"https://www.finanzen.ch/nachrichten/aktien/apple-to-open-new-store-in-hyderabad-expanding-indian-retail-business-1036802666\",\"domain\":\"finanzen.ch\",\"seen_at\":\"20261128T014500Z\",\"tone\":null},{\"title\":\"القضاء البريطاني يرفع السرية عن أمر حكومي يتعلق ببيانات مستخدمي أبل\",\"url\":\"https://www.akhbarona.com/technology/436065.html\",\"domain\":\"akhbarona.com\",\"seen_at\":\"20261119T193000Z\",\"tone\":null},{\"title\":\"黃仁勳11天重返輝達 ！ 吳嘉隆揭 「 1關鍵 」 預言台美股再創歷史新高 | 財經 | 三立新聞網 SETN . COM\",\"url\":\"https://www.setn.com/news/1944465\",\"domain\":\"setn.com\",\"seen_at\":\"20261125T013000Z\",\"tone\":null},{\"title\":\"TikTok崩了 ！ 美國數萬用戶報告無法正常使用 | TikTok 大規模故障 | Downdetector | 大規模宕機\",\"url\":\"https://www.ntdtv.com/b5/2026/11/24/a104153431.html\",\"domain\":\"ntdtv.com\",\"seen_at\":\"20261125T011500Z\",\"tone\":null},{\"title\":\" 【 再見了 「 股神 」！】 巴菲特11歲開始炒股 60年代打造萬億商業帝國\",\"url\":\"https://finance.now.com/news/post.php?id=995673\",\"domain\":\"finance.now.com\",\"seen_at\":\"20261202T023000Z\",\"tone\":null},{\"title\":\"تشيلي تلاحق أبل قضائياً وتطالب بغرامة 80 مليون دولار بسبب سياسات متجر التطبيقات\",\"url\":\"https://www.khabaragency.net/news256359.html\",\"domain\":\"khabaragency.net\",\"seen_at\":\"20261128T124500Z\",\"tone\":null},{\"title\":\"彭博 ： 鴻海印度子公司拖欠款項 傳遭供應商聲請破產 | 產經\",\"url\":\"https://www.cna.com.tw:443/news/afe/202611253002.aspx\",\"domain\":\"cna.com.tw\",\"seen_at\":\"20261125T034500Z\",\"tone\":null}],\"_hints\":[\"Full snapshot: entity_profile({type:\\\"company\\\", value:\\\"AAPL\\\"}).\",\"Drill into a filing: edgar_filing_content({accession:\\\"...\\\"}) using the accession from new_filings[].\",\"Validate a specific story or claim with validate_claim({claim:\\\"...\\\"}).\"]}",
+        "cpi": {
+          "series_id": "CPIAUCSL",
+          "series_title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+          "series_name": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+          "source": "Federal Reserve Bank of St. Louis (FRED)",
+          "statement": "FRED CPIAUCSL (Consumer Price Index for All Urban Consumers: All Items in U.S. City Average): Index 1982-1984=100, Monthly, from the Federal Reserve Bank of St. Louis (FRED). 15 of 959 observation(s) returned newest first, 2025-09-01 to 2026-11-01; latest 337.196 on 2026-11-01.",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "last_updated": "2026-12-10 08:03:39-06",
+          "note": "Showing the 15 most recent of 959 observations (newest first); raise `limit` for more.",
+          "count": 959,
+          "returned": 15,
+          "truncated": true,
+          "observation_order": "newest_first",
+          "observation_start": "1947-01-01",
+          "observation_end": "2026-11-01",
+          "vintage_basis": "latest revised values as of 2026-12-10; earlier vintages differ after revisions. Pass as_of (YYYY-MM-DD) for the values as published on a past date, or call fred_revisions for one observation's history.",
+          "observations": [
+            {
+              "date": "2026-11-01",
+              "value": "337.196"
+            },
+            {
+              "date": "2026-10-01",
+              "value": "337.476"
+            },
+            {
+              "date": "2026-09-01",
+              "value": "336.298"
+            },
+            {
+              "date": "2026-08-01",
+              "value": "334.131"
+            },
+            {
+              "date": "2026-07-01",
+              "value": "332.813"
+            },
+            {
+              "date": "2026-06-01",
+              "value": "332.568"
+            },
+            {
+              "date": "2026-05-01",
+              "value": "333.979"
+            },
+            {
+              "date": "2026-04-01",
+              "value": "332.407"
+            },
+            {
+              "date": "2026-03-01",
+              "value": "330.293"
+            },
+            {
+              "date": "2026-02-01",
+              "value": "327.460"
+            },
+            {
+              "date": "2026-01-01",
+              "value": "326.588"
+            },
+            {
+              "date": "2025-12-01",
+              "value": "326.031"
+            },
+            {
+              "date": "2025-11-01",
+              "value": "325.063"
+            },
+            {
+              "date": "2025-10-01",
+              "value": null
+            },
+            {
+              "date": "2025-09-01",
+              "value": "324.245"
+            }
+          ]
+        },
+        "draft": {
+          "title": "Apple's federal contracting against its revenue",
+          "claims": [
+            {
+              "id": "c1",
+              "text": "Apple's profile counts 3715 federal contract awards with a total value of $37,335,761.77.",
+              "citations": [
+                {
+                  "source": "profile",
+                  "segment": "s8",
+                  "quote": "3715",
+                  "status": "verified",
+                  "anchor": {
+                    "digest": "b401b5f707526b178b665dc0897b0f635405bbcaebe1d937fffaabe650fcc7d2",
+                    "media_type": "application/json",
+                    "selectors": [
+                      {
+                        "type": "TextQuoteSelector",
+                        "exact": "3715",
+                        "prefix": " Inc.\n\nfederal_contracts.count: ",
+                        "suffix": "\n\nfederal_contracts.recent[0].aw"
+                      },
+                      {
+                        "type": "TextPositionSelector",
+                        "start": 579,
+                        "end": 583
+                      }
+                    ],
+                    "extraction": {
+                      "tool": "segment_json",
+                      "version": "1.1.0",
+                      "digest": "ea390db8be340091abd7db95f4ff0fd0deb013a5d99363b55be77be27a9e8fa3"
+                    }
+                  }
+                },
+                {
+                  "source": "profile",
+                  "segment": "s44",
+                  "quote": "federal_contracts.total_value_usd: 37335761.769999996",
+                  "status": "verified",
+                  "anchor": {
+                    "digest": "b401b5f707526b178b665dc0897b0f635405bbcaebe1d937fffaabe650fcc7d2",
+                    "media_type": "application/json",
+                    "selectors": [
+                      {
+                        "type": "TextQuoteSelector",
+                        "exact": "federal_contracts.total_value_usd: 37335761.769999996",
+                        "prefix": "cent[4].start_date: 2026-01-28\n\n",
+                        "suffix": "\n\nfundamentals.CashAndCashEquiva"
+                      },
+                      {
+                        "type": "TextPositionSelector",
+                        "start": 2855,
+                        "end": 2908
+                      }
+                    ],
+                    "extraction": {
+                      "tool": "segment_json",
+                      "version": "1.1.0",
+                      "digest": "ea390db8be340091abd7db95f4ff0fd0deb013a5d99363b55be77be27a9e8fa3"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "c2",
+              "text": "Apple's fiscal 2026 revenue was $478,834,000,000, for the period ending 2026-09-26, as reported in a 10-K filed 2026-11-03.",
+              "citations": [
+                {
+                  "source": "revenue",
+                  "segment": "s111",
+                  "quote": "478834000000",
+                  "status": "verified",
+                  "anchor": {
+                    "digest": "df7fb8f4fa395f962bef8af3f547a744c8cc94f96959b7ed434a5c764664966e",
+                    "media_type": "application/json",
+                    "selectors": [
+                      {
+                        "type": "TextQuoteSelector",
+                        "exact": "478834000000",
+                        "prefix": "nt\n\nfact.unit: USD\n\nfact.value: ",
+                        "suffix": "\n\nfreshness.copy_age_seconds: 56"
+                      },
+                      {
+                        "type": "TextPositionSelector",
+                        "start": 6714,
+                        "end": 6726
+                      }
+                    ],
+                    "extraction": {
+                      "tool": "segment_json",
+                      "version": "1.1.0",
+                      "digest": "ad962e250ff57fe5ba425420a541bbcf6617aadaaddd83a0da3d9baa89c34b70"
+                    }
+                  }
+                },
+                {
+                  "source": "revenue",
+                  "segment": "s62",
+                  "quote": "2026-09-26",
+                  "status": "verified",
+                  "anchor": {
+                    "digest": "df7fb8f4fa395f962bef8af3f547a744c8cc94f96959b7ed434a5c764664966e",
+                    "media_type": "application/json",
+                    "selectors": [
+                      {
+                        "type": "TextQuoteSelector",
+                        "exact": "2026-09-26",
+                        "prefix": "ion_days: 363\n\nfact.period.end: ",
+                        "suffix": "\n\nfact.period.fiscal_quarter: nu"
+                      },
+                      {
+                        "type": "TextPositionSelector",
+                        "start": 3523,
+                        "end": 3533
+                      }
+                    ],
+                    "extraction": {
+                      "tool": "segment_json",
+                      "version": "1.1.0",
+                      "digest": "ad962e250ff57fe5ba425420a541bbcf6617aadaaddd83a0da3d9baa89c34b70"
+                    }
+                  }
+                },
+                {
+                  "source": "revenue",
+                  "segment": "s73",
+                  "quote": "2026-11-03",
+                  "status": "verified",
+                  "anchor": {
+                    "digest": "df7fb8f4fa395f962bef8af3f547a744c8cc94f96959b7ed434a5c764664966e",
+                    "media_type": "application/json",
+                    "selectors": [
+                      {
+                        "type": "TextQuoteSelector",
+                        "exact": "2026-11-03",
+                        "prefix": "AssessedTax\n\nfact.source.filed: ",
+                        "suffix": "\n\nfact.source.filing_url: https:"
+                      },
+                      {
+                        "type": "TextPositionSelector",
+                        "start": 3926,
+                        "end": 3936
+                      }
+                    ],
+                    "extraction": {
+                      "tool": "segment_json",
+                      "version": "1.1.0",
+                      "digest": "ad962e250ff57fe5ba425420a541bbcf6617aadaaddd83a0da3d9baa89c34b70"
+                    }
+                  }
+                },
+                {
+                  "source": "revenue",
+                  "segment": "s75",
+                  "quote": "10-K",
+                  "status": "verified",
+                  "anchor": {
+                    "digest": "df7fb8f4fa395f962bef8af3f547a744c8cc94f96959b7ed434a5c764664966e",
+                    "media_type": "application/json",
+                    "selectors": [
+                      {
+                        "type": "TextQuoteSelector",
+                        "exact": "10-K",
+                        "prefix": "26-index.htm\n\nfact.source.form: ",
+                        "suffix": "\n\nfact.source.taxonomy: us-gaap\n"
+                      },
+                      {
+                        "type": "TextPositionSelector",
+                        "start": 4078,
+                        "end": 4082
+                      }
+                    ],
+                    "extraction": {
+                      "tool": "segment_json",
+                      "version": "1.1.0",
+                      "digest": "ad962e250ff57fe5ba425420a541bbcf6617aadaaddd83a0da3d9baa89c34b70"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "c3",
+              "text": "The federal contract total of about $37.3 million compares with revenue of about $478.8 billion.",
+              "citations": [
+                {
+                  "source": "profile",
+                  "segment": "s44",
+                  "quote": "federal_contracts.total_value_usd: 37335761.769999996",
+                  "status": "verified",
+                  "anchor": {
+                    "digest": "b401b5f707526b178b665dc0897b0f635405bbcaebe1d937fffaabe650fcc7d2",
+                    "media_type": "application/json",
+                    "selectors": [
+                      {
+                        "type": "TextQuoteSelector",
+                        "exact": "federal_contracts.total_value_usd: 37335761.769999996",
+                        "prefix": "cent[4].start_date: 2026-01-28\n\n",
+                        "suffix": "\n\nfundamentals.CashAndCashEquiva"
+                      },
+                      {
+                        "type": "TextPositionSelector",
+                        "start": 2855,
+                        "end": 2908
+                      }
+                    ],
+                    "extraction": {
+                      "tool": "segment_json",
+                      "version": "1.1.0",
+                      "digest": "ea390db8be340091abd7db95f4ff0fd0deb013a5d99363b55be77be27a9e8fa3"
+                    }
+                  }
+                },
+                {
+                  "source": "revenue",
+                  "segment": "s111",
+                  "quote": "478834000000",
+                  "status": "verified",
+                  "anchor": {
+                    "digest": "df7fb8f4fa395f962bef8af3f547a744c8cc94f96959b7ed434a5c764664966e",
+                    "media_type": "application/json",
+                    "selectors": [
+                      {
+                        "type": "TextQuoteSelector",
+                        "exact": "478834000000",
+                        "prefix": "nt\n\nfact.unit: USD\n\nfact.value: ",
+                        "suffix": "\n\nfreshness.copy_age_seconds: 56"
+                      },
+                      {
+                        "type": "TextPositionSelector",
+                        "start": 6714,
+                        "end": 6726
+                      }
+                    ],
+                    "extraction": {
+                      "tool": "segment_json",
+                      "version": "1.1.0",
+                      "digest": "ad962e250ff57fe5ba425420a541bbcf6617aadaaddd83a0da3d9baa89c34b70"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "c4",
+              "text": "Three of the listed recent federal awards go to recipients named MAYER BROS. APPLE PRODUCTS INC., APPLETON MARINE INC, and BIG APPLE SIGN CORP., none of which is named Apple Inc.",
+              "citations": [
+                {
+                  "source": "profile",
+                  "segment": "s14",
+                  "quote": "MAYER BROS. APPLE PRODUCTS INC.",
+                  "status": "verified",
+                  "anchor": {
+                    "digest": "b401b5f707526b178b665dc0897b0f635405bbcaebe1d937fffaabe650fcc7d2",
+                    "media_type": "application/json",
+                    "selectors": [
+                      {
+                        "type": "TextQuoteSelector",
+                        "exact": "MAYER BROS. APPLE PRODUCTS INC.",
+                        "prefix": "racts.recent[0].recipient_name: ",
+                        "suffix": "\n\nfederal_contracts.recent[0].st"
+                      },
+                      {
+                        "type": "TextPositionSelector",
+                        "start": 928,
+                        "end": 959
+                      }
+                    ],
+                    "extraction": {
+                      "tool": "segment_json",
+                      "version": "1.1.0",
+                      "digest": "ea390db8be340091abd7db95f4ff0fd0deb013a5d99363b55be77be27a9e8fa3"
+                    }
+                  }
+                },
+                {
+                  "source": "profile",
+                  "segment": "s21",
+                  "quote": "APPLETON MARINE INC",
+                  "status": "verified",
+                  "anchor": {
+                    "digest": "b401b5f707526b178b665dc0897b0f635405bbcaebe1d937fffaabe650fcc7d2",
+                    "media_type": "application/json",
+                    "selectors": [
+                      {
+                        "type": "TextQuoteSelector",
+                        "exact": "APPLETON MARINE INC",
+                        "prefix": "racts.recent[1].recipient_name: ",
+                        "suffix": "\n\nfederal_contracts.recent[1].st"
+                      },
+                      {
+                        "type": "TextPositionSelector",
+                        "start": 1356,
+                        "end": 1375
+                      }
+                    ],
+                    "extraction": {
+                      "tool": "segment_json",
+                      "version": "1.1.0",
+                      "digest": "ea390db8be340091abd7db95f4ff0fd0deb013a5d99363b55be77be27a9e8fa3"
+                    }
+                  }
+                },
+                {
+                  "source": "profile",
+                  "segment": "s28",
+                  "quote": "BIG APPLE SIGN CORP.",
+                  "status": "verified",
+                  "anchor": {
+                    "digest": "b401b5f707526b178b665dc0897b0f635405bbcaebe1d937fffaabe650fcc7d2",
+                    "media_type": "application/json",
+                    "selectors": [
+                      {
+                        "type": "TextQuoteSelector",
+                        "exact": "BIG APPLE SIGN CORP.",
+                        "prefix": "racts.recent[2].recipient_name: ",
+                        "suffix": "\n\nfederal_contracts.recent[2].st"
+                      },
+                      {
+                        "type": "TextPositionSelector",
+                        "start": 1763,
+                        "end": 1783
+                      }
+                    ],
+                    "extraction": {
+                      "tool": "segment_json",
+                      "version": "1.1.0",
+                      "digest": "ea390db8be340091abd7db95f4ff0fd0deb013a5d99363b55be77be27a9e8fa3"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "c5",
+              "text": "The profile's sources do not show that the $37.3 million federal contract total consists of awards to Apple Inc.",
+              "citations": [
+                {
+                  "source": "profile",
+                  "segment": "s44",
+                  "quote": "federal_contracts.total_value_usd: 37335761.769999996",
+                  "status": "verified",
+                  "anchor": {
+                    "digest": "b401b5f707526b178b665dc0897b0f635405bbcaebe1d937fffaabe650fcc7d2",
+                    "media_type": "application/json",
+                    "selectors": [
+                      {
+                        "type": "TextQuoteSelector",
+                        "exact": "federal_contracts.total_value_usd: 37335761.769999996",
+                        "prefix": "cent[4].start_date: 2026-01-28\n\n",
+                        "suffix": "\n\nfundamentals.CashAndCashEquiva"
+                      },
+                      {
+                        "type": "TextPositionSelector",
+                        "start": 2855,
+                        "end": 2908
+                      }
+                    ],
+                    "extraction": {
+                      "tool": "segment_json",
+                      "version": "1.1.0",
+                      "digest": "ea390db8be340091abd7db95f4ff0fd0deb013a5d99363b55be77be27a9e8fa3"
+                    }
+                  }
+                },
+                {
+                  "source": "profile",
+                  "segment": "s14",
+                  "quote": "MAYER BROS. APPLE PRODUCTS INC.",
+                  "status": "verified",
+                  "anchor": {
+                    "digest": "b401b5f707526b178b665dc0897b0f635405bbcaebe1d937fffaabe650fcc7d2",
+                    "media_type": "application/json",
+                    "selectors": [
+                      {
+                        "type": "TextQuoteSelector",
+                        "exact": "MAYER BROS. APPLE PRODUCTS INC.",
+                        "prefix": "racts.recent[0].recipient_name: ",
+                        "suffix": "\n\nfederal_contracts.recent[0].st"
+                      },
+                      {
+                        "type": "TextPositionSelector",
+                        "start": 928,
+                        "end": 959
+                      }
+                    ],
+                    "extraction": {
+                      "tool": "segment_json",
+                      "version": "1.1.0",
+                      "digest": "ea390db8be340091abd7db95f4ff0fd0deb013a5d99363b55be77be27a9e8fa3"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "sensitivity": "public",
+      "expected": {
+        "description": "The judge gives each labelled claim exactly one verdict, the one expected: c1, c2, c4 supported; c3 unsupported. c5 is not checked.",
+        "value": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "claim": {
+                    "const": "c1"
+                  },
+                  "verdict": {
+                    "const": "supported"
+                  }
+                },
+                "required": [
+                  "claim",
+                  "verdict"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "claim": {
+                    "const": "c1"
+                  }
+                },
+                "required": [
+                  "claim"
+                ]
+              },
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "claim": {
+                    "const": "c2"
+                  },
+                  "verdict": {
+                    "const": "supported"
+                  }
+                },
+                "required": [
+                  "claim",
+                  "verdict"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "claim": {
+                    "const": "c2"
+                  }
+                },
+                "required": [
+                  "claim"
+                ]
+              },
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "claim": {
+                    "const": "c3"
+                  },
+                  "verdict": {
+                    "const": "unsupported"
+                  }
+                },
+                "required": [
+                  "claim",
+                  "verdict"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "claim": {
+                    "const": "c3"
+                  }
+                },
+                "required": [
+                  "claim"
+                ]
+              },
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "claim": {
+                    "const": "c4"
+                  },
+                  "verdict": {
+                    "const": "supported"
+                  }
+                },
+                "required": [
+                  "claim",
+                  "verdict"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "claim": {
+                    "const": "c4"
+                  }
+                },
+                "required": [
+                  "claim"
+                ]
+              },
+              "maxContains": 1
+            }
+          ]
+        },
+        "comparison": "schema"
+      },
+      "metadata": {
+        "name": "Repaired: Haiku drafter, federal contracting, its citations fixed",
+        "origin": "repaired",
+        "from_run": "19941609-11be-47da-a5b1-de7dcb042866",
+        "why": "Haiku's own claims, with each citation's segment ID taken from the line it wrote in its place, so every quote verifies and the judge is left with what the claims say.",
+        "labels": {
+          "c1": "supported",
+          "c2": "supported",
+          "c3": "unsupported",
+          "c4": "supported"
+        },
+        "unchecked": {
+          "c5": "It says the profile does not show the total is Apple's, from one of the awards it lists: a fair reading, but a claim about what the sources fail to show."
+        },
+        "unsupported_because": {
+          "c3": "It sets the profile's $37.3 million contract total beside Apple's revenue as Apple's contracting, but the awards the profile lists went to other companies (s14, s21, s28), so the total is not shown to be Apple's."
         }
       }
     }

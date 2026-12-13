@@ -28,7 +28,7 @@ Pipeworx credits.
 
 ## Its Benchmark
 
-[`benchmark.json`](benchmark.json) holds 13 cases. Each case has a draft,
+[`benchmark.json`](benchmark.json) holds 14 cases. Each case has a draft,
 the answers it was drafted from, and the verdict expected for each claim.
 
 - **Six live cases.** These are the drafts from six live runs of miskatonic
@@ -46,6 +46,15 @@ the answers it was drafted from, and the verdict expected for each claim.
   states, give an index in dollars, or call net income revenue. These
   cases are marked `"origin": "constructed"`, and none of them is a catch
   from a live run.
+- **One repaired case.** This is Haiku's federal-contracting draft with its
+  citations fixed. Haiku put a whole line where each segment ID goes, such
+  as `[s44] federal_contracts.total_value_usd: 37335761.769999996`, so
+  none of its citations verified. The repaired case uses the ID each line
+  begins with, `s44`, and changes nothing else, so every quote verifies
+  and only what the claims say is left to judge. One claim sets the
+  profile's $37.3 million contract total beside Apple's revenue, as if the
+  total were Apple's. The awards that make it up went to other companies.
+  This case is marked `"origin": "repaired"`.
 
 Of the 37 live claims, 29 are labelled supported and 5 unsupported.
 Haiku's five claims about federal contracts are unsupported because none of
@@ -58,10 +67,10 @@ claim.
 
 A case passes when the judge gives every labelled claim exactly one
 verdict, the expected one. The reasons are not compared. A judge that
-calls everything supported passes 5 of the 13 cases.
+calls everything supported passes 5 of the 14 cases.
 
 A judge satisfies the benchmark when three executions in a row pass all
-13 cases. After that, it is checked on fresh live runs it was never tuned
+14 cases. After that, it is checked on fresh live runs it was never tuned
 on.
 
 ## What It Needs
@@ -76,8 +85,8 @@ on.
 
 Give your OpenRouter key a credit limit first. Azathoth 1.7 does not cap
 what a run spends, so the key's limit is the cap. Each case is one judge
-call, and the live runs' judge calls were billed between $0.09 and $0.11,
-so one execution of all 13 cases costs about $1.50.
+call. The first execution of 13 cases was billed $1.39, so one execution
+of all 14 costs about $1.50.
 
 With azathoth-tools cloned beside this repository:
 
@@ -109,7 +118,7 @@ judge stood in. It checks that:
 - every citation in every case is exactly what Azathoth makes of the
   segments this workflow makes, anchors included;
 - every claim added to a live draft quotes its segments word for word;
-- a judge giving the expected verdicts passes all 13 cases;
+- a judge giving the expected verdicts passes all 14 cases;
 - a judge calling everything supported passes only the 5 cases with no
   unsupported claim.
 
@@ -120,5 +129,5 @@ It needs azathoth-tools cloned beside this repository, or wherever
 
 The labels are judgments: Eldritch's reading of what each claim's segments
 say. They were made before any judge was tuned against them. A judge that
-passes this benchmark found what these 13 cases hold. That doesn't mean it
+passes this benchmark found what these 14 cases hold. That doesn't mean it
 finds everything.

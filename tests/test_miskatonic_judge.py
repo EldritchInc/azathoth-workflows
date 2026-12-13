@@ -4,8 +4,10 @@ miskatonic-judge runs miskatonic's judge alone: on a draft miskatonic made, as
 Azathoth checked it, and on the Pipeworx answers it was drafted from, which it
 divides into segments again, as miskatonic did. Its benchmark,
 `workflows/miskatonic-judge/benchmark.json`, holds one case for each draft a
-live run of miskatonic 1.1.0 made, and cases that add one claim the judge
-should find unsupported to a live draft, each marked as made that way.
+live run of miskatonic 1.1.0 made, cases that add one claim the judge should
+find unsupported to a live draft, and one live draft whose citations named
+whole lines, repaired to the segment IDs those lines begin with, each marked
+as made that way.
 
 The tests read both as Azathoth reads them, and run the workflow offline, as
 Azathoth runs a benchmark, with only the judge stood in. They check that the
@@ -181,12 +183,26 @@ def unchecked(
     return found
 
 
-def is_constructed(
+def origin(
+    case: BenchmarkCase,
+) -> str:
+    """Return where a case came from: live, constructed or repaired."""
+
+    return str(case.metadata["origin"])
+
+
+def is_live(
     case: BenchmarkCase,
 ) -> bool:
-    """Return whether a case adds a claim to a live draft, rather than being one."""
+    """Return whether a case is a draft a live run made, as it made it."""
 
-    return case.metadata["origin"] == "constructed"
+    return origin(case) == "live"
+
+
+def live_cases() -> dict[str, BenchmarkCase]:
+    """Return the live cases, by the run each came from."""
+
+    return {str(case.metadata["run"]): case for case in benchmark().cases if is_live(case)}
 
 
 def violations(
@@ -498,12 +514,12 @@ def test_it_takes_a_case_and_nothing_else() -> None:
 # What its benchmark holds
 
 
-def test_the_benchmark_has_six_live_cases_and_seven_constructed_ones() -> None:
+def test_the_benchmark_has_six_live_cases_seven_constructed_and_one_repaired() -> None:
     cases = benchmark().cases
 
-    assert len(cases) == 13
-    assert sum(not is_constructed(case) for case in cases) == 6
-    assert sum(is_constructed(case) for case in cases) == 7
+    assert len(cases) == 14
+    assert [origin(case) for case in cases] == ["live"] * 6 + ["constructed"] * 7 + ["repaired"]
+    assert benchmark().version == "1.1.0"
 
 
 def test_every_case_is_compared_by_schema_and_is_public() -> None:
@@ -522,10 +538,9 @@ def test_every_case_input_is_one_miskatonic_judge_takes() -> None:
 
 def test_every_live_case_names_the_run_it_came_from_and_its_drafter() -> None:
     for case in benchmark().cases:
-        if is_constructed(case):
+        if not is_live(case):
             continue
 
-        assert case.metadata["origin"] == "live"
         assert isinstance(case.metadata["run"], str)
         assert case.metadata["drafter"] in (
             "openrouter/anthropic/claude-sonnet-5.5",
@@ -534,13 +549,13 @@ def test_every_live_case_names_the_run_it_came_from_and_its_drafter() -> None:
 
 
 def test_every_constructed_case_is_a_live_draft_with_one_claim_added() -> None:
-    live = {case.metadata["run"]: case for case in benchmark().cases if not is_constructed(case)}
+    live = live_cases()
 
     for case in benchmark().cases:
-        if not is_constructed(case):
+        if origin(case) != "constructed":
             continue
 
-        base = live[case.metadata["from_run"]]
+        base = live[str(case.metadata["from_run"])]
         added = str(case.metadata["added"])
 
         assert claims(case)[:-1] == claims(base), case.id
@@ -553,6 +568,35 @@ def test_every_constructed_case_is_a_live_draft_with_one_claim_added() -> None:
         assert labels(case) == expected
         assert unchecked(case) == unchecked(base)
         assert isinstance(case.metadata["why"], str)
+
+
+def test_the_repaired_case_is_a_live_draft_with_each_segment_id_taken_from_its_line() -> None:
+    live = live_cases()
+    (case,) = [case for case in benchmark().cases if origin(case) == "repaired"]
+    base = live[str(case.metadata["from_run"])]
+
+    assert {key: value for key, value in case_input(case).items() if key != "draft"} == {
+        key: value for key, value in case_input(base).items() if key != "draft"
+    }
+    assert case_input(case)["draft"]["title"] == case_input(base)["draft"]["title"]
+    assert [(claim["id"], claim["text"]) for claim in claims(case)] == [
+        (claim["id"], claim["text"]) for claim in claims(base)
+    ]
+
+    for repaired, written in zip(claims(case), claims(base), strict=True):
+        for fixed, line in zip(repaired["citations"], written["citations"], strict=True):
+            assert line["status"] == "unknown_segment"
+            assert line["segment"].startswith(f"[{fixed['segment']}] ")
+            assert (fixed["source"], fixed["quote"]) == (line["source"], line["quote"])
+            assert fixed["status"] in VERIFIED
+
+    assert labels(case) == {
+        "c1": "supported",
+        "c2": "supported",
+        "c3": "unsupported",
+        "c4": "supported",
+    }
+    assert sorted(unchecked(case)) == ["c5"]
 
 
 def test_every_claim_is_labelled_or_said_to_be_unchecked_and_never_both() -> None:
@@ -603,7 +647,7 @@ def test_every_case_expects_exactly_one_verdict_for_each_claim_it_labels() -> No
 
 def test_the_live_cases_hold_what_the_judge_found_when_they_ran() -> None:
     for case in benchmark().cases:
-        if is_constructed(case):
+        if not is_live(case):
             continue
 
         found = case.metadata["live_verdicts"]
@@ -614,7 +658,7 @@ def test_the_live_cases_hold_what_the_judge_found_when_they_ran() -> None:
 
 def test_the_live_judge_missed_every_unsupported_claim_it_was_shown() -> None:
     for case in benchmark().cases:
-        if is_constructed(case):
+        if not is_live(case):
             continue
 
         found = case.metadata["live_verdicts"]
@@ -676,7 +720,7 @@ def test_every_citation_is_checked_as_azathoth_checks_it_against_the_segments_ma
 
 def test_every_claim_added_to_a_live_draft_quotes_its_segments_and_is_still_wrong() -> None:
     for case in benchmark().cases:
-        if not is_constructed(case):
+        if origin(case) != "constructed":
             continue
 
         added = claims(case)[-1]
@@ -690,8 +734,8 @@ def test_every_claim_added_to_a_live_draft_quotes_its_segments_and_is_still_wron
 def test_a_judge_giving_every_expected_verdict_passes_every_case(
     labelled: Benchmarked,
 ) -> None:
-    assert labelled.result.cases_run == 13
-    assert labelled.result.cases_passed == 13
+    assert labelled.result.cases_run == 14
+    assert labelled.result.cases_passed == 14
 
 
 def test_a_judge_calling_everything_supported_fails_every_case_with_an_unsupported_claim(
@@ -727,7 +771,7 @@ def test_the_readme_says_how_to_import_and_run_the_benchmark() -> None:
 
 def test_the_readme_counts_what_the_benchmark_holds() -> None:
     readme = " ".join((FOLDER / "README.md").read_text(encoding="utf-8").split())
-    live = [case for case in benchmark().cases if not is_constructed(case)]
+    live = [case for case in benchmark().cases if is_live(case)]
     verdicts = [verdict for case in live for verdict in labels(case).values()]
 
     assert f"every one of the {sum(len(claims(case)) for case in live)} claims" in readme
@@ -735,4 +779,4 @@ def test_the_readme_counts_what_the_benchmark_holds() -> None:
     assert f"{verdicts.count('unsupported')} unsupported" in readme
     assert "Three claims aren't checked" in readme
     assert sum(len(unchecked(case)) for case in live) == 3
-    assert "passes 5 of the 13 cases" in readme
+    assert "passes 5 of the 14 cases" in readme
