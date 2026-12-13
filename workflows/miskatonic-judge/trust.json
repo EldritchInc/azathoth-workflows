@@ -1,6 +1,6 @@
 {
   "tier": "official",
-  "digest": "sha256:bd93fffa4f274fe51c19ed7b9ec8d9b9d093c52ff1c023bb71a479b9ffb0dd8c",
+  "digest": "sha256:39d5e540801d8c3ecefc038c497e65d5cd9c2d379a31a9c17ce7135fc6d63721",
   "tools": [
     {
       "name": "json_select",

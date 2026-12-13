@@ -270,6 +270,35 @@ def test_the_judge_lines_up_sources_a_claim_joins_and_takes_null_as_missing() ->
     assert "a figure worked out from its sources rather than stated in them" in text
 
 
+def test_the_judge_finds_unsupported_any_claim_with_a_citation_that_did_not_verify() -> None:
+    _, judge = prompt("judge")
+    text = " ".join(judge.template.text.split())
+
+    assert (
+        "A claim with any citation that did not verify is unsupported, whatever the segments "
+        "say: name that citation in your reason." in text
+    )
+
+
+def test_the_judge_asks_whose_figure_a_claim_sets_beside_the_companys() -> None:
+    _, judge = prompt("judge")
+    text = " ".join(judge.template.text.split())
+
+    assert (
+        "A claim that sets a figure beside the company's own figures, compares the two, or "
+        "calls the figure the company's, says the figure is the company's." in text
+    )
+    assert "shows, by name, that the company is its subject, its filer or its recipient" in text
+    assert "A record whose own entries name other companies does not show that" in text
+    assert "A claim that only reports what a source says, and names the source" in text
+    assert "Read the whole draft before you give any verdict" in text
+
+
+def test_the_judge_is_version_1_1_1_and_the_drafter_1_1_0() -> None:
+    assert prompt("judge")[1].metadata.version == "1.1.1"
+    assert prompt("draft")[1].metadata.version == "1.1.0"
+
+
 def test_the_drafter_answers_the_question_and_leaves_out_what_it_cannot_cite() -> None:
     _, drafter = prompt("draft")
     text = " ".join(drafter.template.text.split())

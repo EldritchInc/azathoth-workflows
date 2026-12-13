@@ -497,6 +497,10 @@ def test_it_calls_no_pipeworx_tool_and_pins_the_segment_json_miskatonic_pins() -
     assert trust()["data_labels"] == ["public"]
 
 
+def test_it_is_versioned_as_the_judge_it_runs() -> None:
+    assert judge_workflow().metadata.version == judge_of(judge_workflow()).metadata.version
+
+
 def test_its_steps_never_retry_and_any_failure_ends_the_run() -> None:
     for step in raw_judge_workflow()["steps"]:
         assert step["retry_policy"]["max_attempts"] == 1, step["id"]
