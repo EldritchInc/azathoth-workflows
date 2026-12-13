@@ -7,6 +7,7 @@ checker over them, as `make check` and CI run it over this one.
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -30,6 +31,7 @@ def workflow(
     trust: object,
     *,
     files: tuple[str, ...] = ("workflow.json", "README.md", "trust.json"),
+    definition: bytes = DEFINITION,
 ) -> None:
     """Lay out one workflow's folder, with the files named, and its trust as given."""
 
@@ -37,7 +39,7 @@ def workflow(
     folder.mkdir(parents=True)
 
     if "workflow.json" in files:
-        (folder / "workflow.json").write_bytes(DEFINITION)
+        (folder / "workflow.json").write_bytes(definition)
     if "README.md" in files:
         (folder / "README.md").write_text(f"# {name}\n", encoding="utf-8")
     if "trust.json" in files:
@@ -47,12 +49,19 @@ def workflow(
 def published(
     tools: Path,
     name: str,
+    inputs: tuple[str, ...] | None = None,
     **trust: object,
 ) -> None:
-    """Lay out one tool's trust in a throwaway azathoth-tools."""
+    """Lay out one tool's trust in a throwaway azathoth-tools, and its inputs if any are given."""
 
     folder = tools / "tools" / name
     folder.mkdir(parents=True)
+
+    if inputs is not None:
+        schema = {"type": "object", "properties": {each: {} for each in inputs}}
+        document = {"definition": {"name": name, "input_schema": {"json_schema": schema}}}
+        (folder / "tool.json").write_text(json.dumps(document), encoding="utf-8")
+
     declared = {
         "tier": "reviewed",
         "digest": TOOL_DIGEST,
@@ -302,6 +311,155 @@ def test_the_rules_a_tool_keeps_hold_for_a_workflow_too(
     ]
 
 
+def stepping(
+    *steps: tuple[str, str, tuple[str, ...]],
+) -> bytes:
+    """Return a workflow document whose steps each call a tool, by ID, tool and input names."""
+
+    document = {
+        "metadata": {"name": "triage"},
+        "steps": [
+            {
+                "id": step_id,
+                "specification": {"requirement": {"name": tool, "version": "1.0.0"}},
+                "inputs": [{"name": each, "source": {"value": 1}} for each in inputs],
+            }
+            for step_id, tool, inputs in steps
+        ],
+    }
+
+    return json.dumps(document).encode("utf-8")
+
+
+def digested(
+    definition: bytes,
+) -> str:
+    """Return the digest a workflow's trust names for its document."""
+
+    return f"sha256:{hashlib.sha256(definition).hexdigest()}"
+
+
+@pytest.fixture
+def defined(
+    tmp_path_factory: pytest.TempPathFactory,
+) -> Path:
+    """Return an azathoth-tools holding a reviewed sql_query, whose definition names its inputs."""
+
+    root = tmp_path_factory.mktemp("azathoth-tools")
+    published(root, "sql_query", ("query", "limit"))
+
+    return root
+
+
+def test_a_step_passing_only_inputs_its_tool_names_passes(
+    repository: Path,
+    defined: Path,
+) -> None:
+    definition = stepping(("s1", "sql_query", ("query", "limit")))
+    workflow(
+        repository,
+        "triage",
+        trusted(digest=digested(definition), tools=[calling()]),
+        definition=definition,
+    )
+
+    assert check(repository, defined).returncode == 0
+
+
+def test_a_step_passing_an_input_its_tool_does_not_name_fails(
+    repository: Path,
+    defined: Path,
+) -> None:
+    definition = stepping(
+        ("s1", "sql_query", ("query", "_apiKey")), ("s2", "sql_query", ("qeury",))
+    )
+    workflow(
+        repository,
+        "triage",
+        trusted(digest=digested(definition), tools=[calling()]),
+        definition=definition,
+    )
+
+    assert problems(repository, defined) == [
+        "workflows/triage: step s1 passes _apiKey to sql_query, whose definition names no such "
+        "input.",
+        "workflows/triage: step s2 passes qeury to sql_query, whose definition names no such "
+        "input.",
+    ]
+
+
+def test_a_step_calling_a_tool_azathoth_tools_has_no_definition_for_fails(
+    repository: Path,
+    tools: Path,
+) -> None:
+    definition = stepping(("s1", "sql_query", ("query",)))
+    workflow(
+        repository,
+        "triage",
+        trusted(digest=digested(definition), tools=[calling()]),
+        definition=definition,
+    )
+
+    assert problems(repository, tools) == [
+        "workflows/triage: tool sql_query has no tool.json in azathoth-tools.",
+    ]
+
+
+def test_a_standard_tools_inputs_are_the_ones_azathoth_defines(
+    repository: Path,
+    defined: Path,
+) -> None:
+    definition = stepping(
+        ("s1", "json_select", ("value", "path")), ("s2", "json_select", ("value", "query"))
+    )
+    workflow(
+        repository,
+        "triage",
+        trusted(digest=digested(definition), tools=[{"name": "json_select", "source": "standard"}]),
+        definition=definition,
+    )
+
+    assert problems(repository, defined) == [
+        "workflows/triage: step s2 passes query to json_select, whose definition names no such "
+        "input.",
+    ]
+
+
+def test_inputs_are_not_checked_without_azathoth_tools(
+    repository: Path,
+) -> None:
+    definition = stepping(("s1", "sql_query", ("_apiKey",)))
+    workflow(
+        repository,
+        "triage",
+        trusted(digest=digested(definition), tools=[calling()]),
+        definition=definition,
+    )
+
+    assert check(repository).returncode == 0
+
+
+def azathoth_tools() -> Path:
+    """Return azathoth-tools, where CI checks it out or a contributor clones it."""
+
+    named = os.environ.get("AZATHOTH_TOOLS")
+    candidates = (
+        [Path(named)] if named else [ROOT / "azathoth-tools", ROOT.parent / "azathoth-tools"]
+    )
+
+    for candidate in candidates:
+        if (candidate / "tools").is_dir():
+            return candidate
+
+    pytest.fail("Checking inputs needs a checkout of azathoth-tools; see CONTRIBUTING.md.")
+
+
+def test_this_repositorys_workflows_pass_their_tools_only_inputs_they_name() -> None:
+    checked = check(ROOT, azathoth_tools())
+
+    assert checked.returncode == 0, checked.stderr
+
+
 def test_trust_md_names_every_rule() -> None:
     policy = " ".join((ROOT / "TRUST.md").read_text(encoding="utf-8").split())
 
@@ -323,6 +481,7 @@ def test_trust_md_names_every_rule() -> None:
         "no further than its least-trusted tool",
         "## Changing Tier",
         "## A Workflow That Says Less Than It Does",
+        "## The Inputs It Passes",
         "](https://github.com/EldritchInc/azathoth-tools/blob/main/TRUST.md)",
     ):
         assert name in policy, name

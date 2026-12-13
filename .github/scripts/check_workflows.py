@@ -10,8 +10,12 @@ no further than its least-trusted tool.
 
 Given a checkout of azathoth-tools, each tool a workflow lists from it is
 checked against that tool's own `trust.json`: its tier and digest, the side
-effects the workflow must declare too, and the labels it accepts. Each
-workflow that breaks a rule is named, and the check fails.
+effects the workflow must declare too, and the labels it accepts. And each
+step that calls a tool passes it only inputs its definition names, read from
+azathoth-tools or, for a standard tool, from the Azathoth installed here:
+Azathoth 1.7 does not check a step's inputs against its tool's schema when
+it runs, so an input a tool does not name, such as a key, would be sent as
+given. Each workflow that breaks a rule is named, and the check fails.
 """
 
 import argparse
@@ -19,6 +23,7 @@ import hashlib
 import json
 import sys
 from collections.abc import Mapping, Sequence
+from importlib import resources
 from pathlib import Path
 from typing import Final
 
@@ -163,6 +168,86 @@ def tool_problems(
     return found
 
 
+def standard_inputs() -> dict[str, set[str]]:
+    """Return the inputs each standard tool's definition names, from the Azathoth installed here."""
+
+    found: dict[str, set[str]] = {}
+
+    for document in resources.files("azathoth.standard").joinpath("tools").iterdir():
+        if document.name.endswith(".json"):
+            definition = json.loads(document.read_text(encoding="utf-8"))["definition"]
+            schema = definition["input_schema"]["json_schema"]
+            found[definition["name"]] = set(schema.get("properties", {}))
+
+    return found
+
+
+def named_inputs(
+    name: str,
+    source: object,
+    tools: Path,
+    standard: Mapping[str, set[str]],
+) -> set[str] | str:
+    """Return the inputs a tool's definition names, or why they cannot be read."""
+
+    if source == "standard":
+        return standard.get(name, f"tool {name} is not in Azathoth's standard library.")
+
+    document = tools / "tools" / name / "tool.json"
+
+    if not document.is_file():
+        return f"tool {name} has no tool.json in azathoth-tools."
+
+    definition = json.loads(document.read_text(encoding="utf-8"))["definition"]
+
+    return set(definition["input_schema"]["json_schema"].get("properties", {}))
+
+
+def input_problems(
+    folder: Path,
+    called: Sequence[object],
+    tools: Path,
+) -> list[str]:
+    """Return each input a step passes a tool whose definition does not name it."""
+
+    sources = {
+        entry["name"]: entry.get("source")
+        for entry in called
+        if isinstance(entry, dict) and isinstance(entry.get("name"), str)
+    }
+
+    try:
+        document = json.loads((folder / "workflow.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+
+    steps = document.get("steps", []) if isinstance(document, dict) else []
+    standard = standard_inputs() if "standard" in sources.values() else {}
+    found: list[str] = []
+
+    for step in steps if isinstance(steps, list) else []:
+        requirement = step.get("specification", {}).get("requirement")
+
+        if not isinstance(requirement, dict) or requirement.get("name") not in sources:
+            continue
+
+        name = requirement["name"]
+        named = named_inputs(name, sources[name], tools, standard)
+
+        if isinstance(named, str):
+            found.append(named)
+            continue
+
+        found += [
+            f"step {step.get('id')} passes {binding.get('name')} to {name}, whose definition "
+            "names no such input."
+            for binding in step.get("inputs", [])
+            if binding.get("name") not in named
+        ]
+
+    return list(dict.fromkeys(found))
+
+
 def problems(
     folder: Path,
     tools: Path | None,
@@ -220,6 +305,9 @@ def problems(
 
     for entry in called:
         found += tool_problems(entry, tier, side_effects, data_labels, tools)
+
+    if tools is not None:
+        found += input_problems(folder, called, tools)
 
     return found
 
