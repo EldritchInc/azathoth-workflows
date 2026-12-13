@@ -1,0 +1,23 @@
+{
+  "tier": "official",
+  "digest": "sha256:bd93fffa4f274fe51c19ed7b9ec8d9b9d093c52ff1c023bb71a479b9ffb0dd8c",
+  "tools": [
+    {
+      "name": "json_select",
+      "source": "standard"
+    },
+    {
+      "name": "segment_json",
+      "source": "azathoth-tools",
+      "tier": "official",
+      "digest": "sha256:180b409081b3358b3c697b09b2b3c50209900181446b8ec5df7756d112998166"
+    }
+  ],
+  "side_effects": [
+    "spend"
+  ],
+  "data_labels": [
+    "public"
+  ],
+  "reviewed_by": "OMontano"
+}
