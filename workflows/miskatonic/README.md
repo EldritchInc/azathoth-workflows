@@ -34,8 +34,10 @@ runs fifteen steps:
    there to catch what a cheap draft gets wrong.
 5. A judge, `openrouter/google/gemini-4-argon`, a model of another family,
    reads each claim against what it cites and says whether it is
-   supported, and why: a claim joining two sources must line up their
-   periods and units, and a missing value is never a number. It writes
+   supported, and why. A claim joining two sources must line up their
+   periods and units, and a missing value is never a number. A claim with
+   a citation that did not verify is unsupported. A figure set beside the
+   company's own must come from a record that names the company. It writes
    nothing of the brief.
 6. `publish_brief` keeps a claim only when every citation it makes
    verified and the judge said it is supported. No model decides this
@@ -67,7 +69,7 @@ sources and the digests of what they quote, and every rejected claim.
 
 - Azathoth 1.7.3 or later, with its MCP extra:
   `pip install "azathoth-ai[mcp]>=1.7.3"`, and its standard library, for
-  `json_select`.
+  `json_select`. The runs below used 1.7.5.
 - Six tools from
   [azathoth-tools](https://github.com/EldritchInc/azathoth-tools), all
   official: `pipeworx_company_facts`, `pipeworx_entity_profile`,
@@ -130,85 +132,150 @@ result, with the run's ID. Then:
 
 ## An Example Run
 
-This run is of miskatonic 1.0.0, which took a ticker alone and asked
-Pipeworx four things, before it answered questions or read consumer
-prices. Run `a9008910-6be9-425f-bcbc-406effaba0e8`, for `"AAPL"`, on
-December 9, 2026, on Azathoth 1.7.3, took 35 seconds. All eleven steps ran once. The
-drafter made 8 claims citing 27 segments, Azathoth verified all 27
-citations, and the judge said all 8 claims were supported, so all 8 were
-published and none rejected. This is the brief it published; the run's
-whole result is in [`examples/aapl.json`](examples/aapl.json).
+Run `f2728378-0a13-41fc-890b-71c38cef9d64`, on December 14, 2026, on
+Azathoth 1.7.5, asked about Microsoft:
+
+```bash
+azathoth workflow run 4d150000-0000-4000-8000-000000000001 --input '{"company": "MSFT", "question": "How much federal contracting does Microsoft do, and how big is it next to its revenue?"}' --sensitivity public
+```
+
+It took 43 seconds, and all fifteen steps ran once. The drafter made 6
+claims citing 16 segments, and Azathoth verified all 16 citations. The
+judge found one claim unsupported, so 5 were published and 1 was rejected.
+This is the brief it published; the run's whole result is in
+[`examples/msft-contracts.json`](examples/msft-contracts.json).
 
 ```markdown
-# Apple Inc. (AAPL): fiscal 2026 annual figures and recent filing activity
+# Microsoft's federal contract awards compared with its revenue
 
-- Apple Inc. reported annual revenue of 478,834,000,000 USD for the fiscal year 2026 period ending 2026-09-26. [1][2][3][4][5][6]
-- Apple's net income for the same annual period ending 2026-09-26 was 132,175,000,000 USD, measured as net income attributable to the parent. [7][8][9][10][11]
-- The revenue figure comes from a 10-K filed on 2026-11-03 under accession 0000320193-26-000026. [12][13][14]
-- The revenue figure is supported by the SEC alone, and no independent corroboration has been performed. [15]
-- Apple's diluted earnings per share for the period ending 2026-09-26 were 8.98 USD per share. [16][17][18]
-- Apple's net cash provided by operating activities for the period ending 2026-09-26 was 145,097,000,000 USD. [19][20][21]
-- Apple's cash and cash equivalents at carrying value were 36,305,000,000 USD for the period ending 2026-09-26. [22][23][24]
-- The changes source records 19 total changes for Apple over a 30-day window starting 2026-11-10. [25][26][27]
+- The profile lists 5 recent federal contract awards to Microsoft, with a combined total of $843,145,232.17. [1][2]
+- All five of the listed federal contract awards are from the Department of Defense. [3][4][5][6][7]
+- Microsoft's reported total revenue for the fiscal year ending June 30, 2026 was $331,839,000,000, as shown in its 10-K. [8][9][10]
+- The $331,839,000,000 revenue figure is the revenue measure from contracts with customers under ASC 606, which the source describes as narrower than Revenues for a filer that reports both. [11]
+- The listed awards have start dates from 2017 to 2024 and end dates from 2022 to 2027, so their amounts do not cover a single fiscal year that matches the revenue period. [12][13][14]
 
 ## Sources
 
-1. `revenue` s50: "Apple Inc.", sha256:abfb9ed81adb
-2. `revenue` s111: "478834000000", sha256:abfb9ed81adb
-3. `revenue` s57: "USD", sha256:abfb9ed81adb
-4. `revenue` s62: "2026-09-26", sha256:abfb9ed81adb
-5. `revenue` s66: "annual", sha256:abfb9ed81adb
-6. `revenue` s64: "2026", sha256:abfb9ed81adb
-7. `net_income` s108: "132175000000", sha256:b9ab7a204095
-8. `net_income` s54: "USD", sha256:b9ab7a204095
-9. `net_income` s59: "2026-09-26", sha256:b9ab7a204095
-10. `net_income` s63: "annual", sha256:b9ab7a204095
-11. `net_income` s57: "Net income attributable to the PARENT — after non-controlling interests are removed.", sha256:b9ab7a204095
-12. `revenue` s75: "10-K", sha256:abfb9ed81adb
-13. `revenue` s73: "2026-11-03", sha256:abfb9ed81adb
-14. `revenue` s71: "0000320193-26-000026", sha256:abfb9ed81adb
-15. `revenue` s9: "Supported by sec alone. No independent corroboration has been performed.", sha256:abfb9ed81adb
-16. `profile` s54: "8.98", sha256:60140f5dd50d
-17. `profile` s53: "USD/shares", sha256:60140f5dd50d
-18. `profile` s52: "2026-09-26", sha256:60140f5dd50d
-19. `profile` s64: "145097000000", sha256:60140f5dd50d
-20. `profile` s63: "USD", sha256:60140f5dd50d
-21. `profile` s62: "2026-09-26", sha256:60140f5dd50d
-22. `profile` s49: "36305000000", sha256:60140f5dd50d
-23. `profile` s48: "USD", sha256:60140f5dd50d
-24. `profile` s47: "2026-09-26", sha256:60140f5dd50d
-25. `changes` s122: "19", sha256:6732d43d569f
-26. `changes` s115: "30d", sha256:6732d43d569f
-27. `changes` s116: "2026-11-10", sha256:6732d43d569f
+1. `profile` s8: "federal_contracts.count: 5", sha256:750e45296414
+2. `profile` s44: "843145232.1699998", sha256:750e45296414
+3. `profile` s11: "Department of Defense", sha256:750e45296414
+4. `profile` s18: "Department of Defense", sha256:750e45296414
+5. `profile` s25: "Department of Defense", sha256:750e45296414
+6. `profile` s32: "Department of Defense", sha256:750e45296414
+7. `profile` s39: "Department of Defense", sha256:750e45296414
+8. `revenue` s111: "fact.value: 331839000000", sha256:c24a8463afaf
+9. `revenue` s62: "fact.period.end: 2026-06-30", sha256:c24a8463afaf
+10. `revenue` s75: "fact.source.form: 10-K", sha256:c24a8463afaf
+11. `revenue` s60: "NARROWER than Revenues for a filer that reports both", sha256:c24a8463afaf
+12. `profile` s29: "2017-09-29", sha256:750e45296414
+13. `profile` s43: "2024-06-01", sha256:750e45296414
+14. `profile` s41: "2027-05-31", sha256:750e45296414
 ```
 
 Each source ends with the first 12 characters of the SHA-256 of the
 answer it quotes, the bytes Azathoth kept: every quote from one answer
 shares one.
 
-Nothing was rejected because this drafter wrote nothing its sources did
-not hold. The tests in
-[`tests/test_miskatonic_run.py`](../../tests/test_miskatonic_run.py) run the
-workflow offline on recorded answers with a draft that does: a claim that
-Apple holds 3,715 federal contracts, quoted exactly from Pipeworx's
-profile, is rejected by the judge, because the contracts went to other
-companies; and a revenue figure the filing does not hold is rejected by
-its citation.
+This is the claim the judge rejected:
+
+> The $843 million in listed federal contract awards is about 0.25% of
+> Microsoft's $331.8 billion in revenue for the fiscal year ending June 30,
+> 2026.
+
+Both of its quotes verified, and the arithmetic is right. The judge's
+reason:
+
+> The 0.25% figure is worked out from the sources rather than stated in
+> profile s44 or revenue s111, and compares multi-year contract awards
+> spanning 2017 to 2027 (profile s29–s43) against single-year FY2026
+> revenue (revenue s62).
+
+The awards started between 2017 and 2024, and end between 2022 and 2027.
+Setting about ten years of contracts against one year's revenue is the
+kind of mismatch the judge is there for, and the draft's own last claim
+says the awards don't line up with the revenue year. Nobody planted this
+claim, and the run was not repeated to get it. The question was picked to
+check that the judge does not reject contracts that really are the
+company's; every award in the profile names `MICROSOFT CORPORATION`, and
+the judge called the claims about them supported.
+
+## How Far the Judge Has Been Tested
+
+The judge was tuned against a benchmark, and then tried on runs it was
+never tuned on.
+
+**Six live runs, December 13, judge 1.1.0.** Three questions about Apple,
+each drafted once by `anthropic/claude-sonnet-5.5` and once by
+`anthropic/claude-haiku-5.5`. The judge called all 37 claims supported.
+Haiku's federal-contracting draft wrote whole lines where segment IDs go,
+so none of its citations verified and `publish_brief` rejected all five of
+its claims. One of them also set a $37.3 million contract total beside
+Apple's revenue, though the awards behind it went to other companies, and
+the judge had passed it.
+
+**The benchmark.** [miskatonic-judge](../miskatonic-judge/README.md) runs
+the judge alone on 14 cases: the six live drafts, seven that each add one
+wrong claim to a live draft, and Haiku's contracts draft with its
+citations repaired. The constructed and repaired cases are marked as
+such. A judge passes when three executions in a row pass all 14.
+
+| Judge | Cases | Passed | Execution | Billed |
+| --- | --- | --- | --- | --- |
+| 1.1.0 | 13 | 12 | `05138743` | $1.391204 |
+| 1.1.0 | 14 | 12 | `392e61d7` | $1.380928 |
+| 1.1.1 | 14 | 14 | `06fbbab5` | $1.496221 |
+| 1.1.1 | 14 | 14 | `ca37d8c9` | $0.995066 |
+| 1.1.1 | 14 | 14 | `33accbd3` | $0.635192 |
+
+Judge 1.1.0 caught all seven constructed claims, and missed two things:
+it passed claims whose citations had not verified, and, with those
+citations repaired, it still passed the $37.3 million contract total. Judge
+1.1.1 adds two rules for those. The second, that a figure set beside the
+company's own must come from a record naming the company, was written
+knowing the benchmark held that case. The cost fell across the last three
+executions, most likely because OpenRouter cached the long prompts they
+repeat.
+
+**Four held-out runs, December 14, judge 1.1.1, Haiku drafting.** Lockheed
+Martin's and Target's federal contracting, and Microsoft's latest year
+against consumer prices, then Microsoft's federal contracting. Of their
+23 verdicts, 22 matched how Eldritch first read the claims. Only the last
+run was labelled before its verdicts were seen: the first three printed
+their briefs, which show what the judge decided. The one difference was in
+the last run: Eldritch first labelled the claim rejected above supported,
+and on review the judge's reason held. Pipeworx's USAspending lookup failed for Lockheed and
+Target, so neither run had a contract total to judge.
+
+## When Pipeworx Changes a Tool
+
+On December 14, 2026, Pipeworx added `value_numeric` to each observation
+`fred_get_series` returns. Azathoth lists a tool before calling it, saw
+that its schemas no longer matched the digest
+`pipeworx_fred_get_series` 1.0.0 pinned, and refused the call:
+
+```text
+MCP tool 'fred_get_series' on https://gateway.pipeworx.io/fred/mcp no longer matches its pinned schemas: pinned eee4253227c9caf9f2b7b10552d66f3f88caba9ce8d0870c19e1bbd49b032861, served 1e499cd572588098dee56f35bd817d226badf99afa6bd6628faef557b210b927.
+```
+
+Three runs stopped at that step, before any model was called. The change
+was reviewed: one optional output field, nothing else. miskatonic now asks
+for prices with `pipeworx_fred_get_series` 1.0.1, pinned to the new
+schemas. The first 1.0.1 reused 1.0.0's implementation ID, which Azathoth
+refused to import; azathoth-tools now tests every MCP tool's IDs against
+the ones `azathoth tool from-mcp` makes.
 
 ## What a Run Costs
 
-The example run's two model calls were billed $0.163116 by OpenRouter:
-$0.056968 for the drafter (18,134 prompt and 2,070 completion tokens) and
-$0.106148 for the judge (23,202 and 667). Nothing was only estimated.
-`azathoth spend` keeps billed and estimated cost apart. In Azathoth 1.7.3,
-`azathoth run show` labels each step's cost "Estimated Cost" even when it
-was billed, so read billed cost from `azathoth spend`.
+The example run's two model calls were billed $0.127795 by OpenRouter:
+$0.003603 for the drafter (21,453 prompt and 2,916 completion tokens) and
+$0.124192 for the judge (24,778 and 1,254). Nothing was only estimated.
+`azathoth spend` keeps billed and estimated cost apart, and from 1.7.4
+`azathoth run show` labels each step's cost billed or estimated too.
 
 Pipeworx calls are charged by Pipeworx, against your Pipeworx credits,
-and are not in Azathoth's figures; the example run made four, and a run of
-1.1.0 makes five. A company with longer answers
-than Apple's costs more; no step loops, maps or retries, so a run makes
-five Pipeworx calls and two model calls, never more.
+and are not in Azathoth's figures. A company with longer answers costs
+more; no step loops, maps or retries, so a run makes five Pipeworx calls
+and two model calls, never more.
 
 ## Testing It
 
@@ -216,7 +283,11 @@ five Pipeworx calls and two model calls, never more.
 cost: the document itself, on the tools at the digests
 [`trust.json`](trust.json) pins, with Pipeworx replayed from recorded
 answers and the two models stood in. It needs azathoth-tools cloned beside
-this repository, or wherever `AZATHOTH_TOOLS` names.
+this repository, or wherever `AZATHOTH_TOOLS` names. The tests give it a
+draft the checks must catch: a claim that Apple holds 3,715 federal
+contracts, quoted exactly from Pipeworx's profile, is rejected by the
+judge, because the contracts went to other companies; and a revenue figure
+the filing does not hold is rejected by its citation.
 
 ## What It Does Not Claim
 

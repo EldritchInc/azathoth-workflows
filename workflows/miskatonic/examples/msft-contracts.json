@@ -1,0 +1,166 @@
+{
+  "run_id": "f2728378-0a13-41fc-890b-71c38cef9d64",
+  "value": {
+    "brief": "# Microsoft's federal contract awards compared with its revenue\n\n- The profile lists 5 recent federal contract awards to Microsoft, with a combined total of $843,145,232.17. [1][2]\n- All five of the listed federal contract awards are from the Department of Defense. [3][4][5][6][7]\n- Microsoft's reported total revenue for the fiscal year ending June 30, 2026 was $331,839,000,000, as shown in its 10-K. [8][9][10]\n- The $331,839,000,000 revenue figure is the revenue measure from contracts with customers under ASC 606, which the source describes as narrower than Revenues for a filer that reports both. [11]\n- The listed awards have start dates from 2017 to 2024 and end dates from 2022 to 2027, so their amounts do not cover a single fiscal year that matches the revenue period. [12][13][14]\n\n## Sources\n\n1. `profile` s8: \"federal_contracts.count: 5\", sha256:750e45296414\n2. `profile` s44: \"843145232.1699998\", sha256:750e45296414\n3. `profile` s11: \"Department of Defense\", sha256:750e45296414\n4. `profile` s18: \"Department of Defense\", sha256:750e45296414\n5. `profile` s25: \"Department of Defense\", sha256:750e45296414\n6. `profile` s32: \"Department of Defense\", sha256:750e45296414\n7. `profile` s39: \"Department of Defense\", sha256:750e45296414\n8. `revenue` s111: \"fact.value: 331839000000\", sha256:c24a8463afaf\n9. `revenue` s62: \"fact.period.end: 2026-06-30\", sha256:c24a8463afaf\n10. `revenue` s75: \"fact.source.form: 10-K\", sha256:c24a8463afaf\n11. `revenue` s60: \"NARROWER than Revenues for a filer that reports both\", sha256:c24a8463afaf\n12. `profile` s29: \"2017-09-29\", sha256:750e45296414\n13. `profile` s43: \"2024-06-01\", sha256:750e45296414\n14. `profile` s41: \"2027-05-31\", sha256:750e45296414\n",
+    "published": [
+      {
+        "id": "c1",
+        "text": "The profile lists 5 recent federal contract awards to Microsoft, with a combined total of $843,145,232.17.",
+        "sources": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "c2",
+        "text": "All five of the listed federal contract awards are from the Department of Defense.",
+        "sources": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "id": "c3",
+        "text": "Microsoft's reported total revenue for the fiscal year ending June 30, 2026 was $331,839,000,000, as shown in its 10-K.",
+        "sources": [
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "id": "c4",
+        "text": "The $331,839,000,000 revenue figure is the revenue measure from contracts with customers under ASC 606, which the source describes as narrower than Revenues for a filer that reports both.",
+        "sources": [
+          11
+        ]
+      },
+      {
+        "id": "c6",
+        "text": "The listed awards have start dates from 2017 to 2024 and end dates from 2022 to 2027, so their amounts do not cover a single fiscal year that matches the revenue period.",
+        "sources": [
+          12,
+          13,
+          14
+        ]
+      }
+    ],
+    "rejected": [
+      {
+        "id": "c5",
+        "text": "The $843 million in listed federal contract awards is about 0.25% of Microsoft's $331.8 billion in revenue for the fiscal year ending June 30, 2026.",
+        "by": "judge",
+        "reason": "unsupported: The 0.25% figure is worked out from the sources rather than stated in profile s44 or revenue s111, and compares multi-year contract awards spanning 2017 to 2027 (profile s29–s43) against single-year FY2026 revenue (revenue s62)."
+      }
+    ],
+    "sources": [
+      {
+        "number": 1,
+        "source": "profile",
+        "segment": "s8",
+        "quote": "federal_contracts.count: 5",
+        "digest": "750e45296414bbbe5d1ce054433742625338ea51b4180dfcc28018c69417ee44"
+      },
+      {
+        "number": 2,
+        "source": "profile",
+        "segment": "s44",
+        "quote": "843145232.1699998",
+        "digest": "750e45296414bbbe5d1ce054433742625338ea51b4180dfcc28018c69417ee44"
+      },
+      {
+        "number": 3,
+        "source": "profile",
+        "segment": "s11",
+        "quote": "Department of Defense",
+        "digest": "750e45296414bbbe5d1ce054433742625338ea51b4180dfcc28018c69417ee44"
+      },
+      {
+        "number": 4,
+        "source": "profile",
+        "segment": "s18",
+        "quote": "Department of Defense",
+        "digest": "750e45296414bbbe5d1ce054433742625338ea51b4180dfcc28018c69417ee44"
+      },
+      {
+        "number": 5,
+        "source": "profile",
+        "segment": "s25",
+        "quote": "Department of Defense",
+        "digest": "750e45296414bbbe5d1ce054433742625338ea51b4180dfcc28018c69417ee44"
+      },
+      {
+        "number": 6,
+        "source": "profile",
+        "segment": "s32",
+        "quote": "Department of Defense",
+        "digest": "750e45296414bbbe5d1ce054433742625338ea51b4180dfcc28018c69417ee44"
+      },
+      {
+        "number": 7,
+        "source": "profile",
+        "segment": "s39",
+        "quote": "Department of Defense",
+        "digest": "750e45296414bbbe5d1ce054433742625338ea51b4180dfcc28018c69417ee44"
+      },
+      {
+        "number": 8,
+        "source": "revenue",
+        "segment": "s111",
+        "quote": "fact.value: 331839000000",
+        "digest": "c24a8463afaf6fcb49b5aa5ef96a8e119a462896a13ccac898ed80361fdd6dc4"
+      },
+      {
+        "number": 9,
+        "source": "revenue",
+        "segment": "s62",
+        "quote": "fact.period.end: 2026-06-30",
+        "digest": "c24a8463afaf6fcb49b5aa5ef96a8e119a462896a13ccac898ed80361fdd6dc4"
+      },
+      {
+        "number": 10,
+        "source": "revenue",
+        "segment": "s75",
+        "quote": "fact.source.form: 10-K",
+        "digest": "c24a8463afaf6fcb49b5aa5ef96a8e119a462896a13ccac898ed80361fdd6dc4"
+      },
+      {
+        "number": 11,
+        "source": "revenue",
+        "segment": "s60",
+        "quote": "NARROWER than Revenues for a filer that reports both",
+        "digest": "c24a8463afaf6fcb49b5aa5ef96a8e119a462896a13ccac898ed80361fdd6dc4"
+      },
+      {
+        "number": 12,
+        "source": "profile",
+        "segment": "s29",
+        "quote": "2017-09-29",
+        "digest": "750e45296414bbbe5d1ce054433742625338ea51b4180dfcc28018c69417ee44"
+      },
+      {
+        "number": 13,
+        "source": "profile",
+        "segment": "s43",
+        "quote": "2024-06-01",
+        "digest": "750e45296414bbbe5d1ce054433742625338ea51b4180dfcc28018c69417ee44"
+      },
+      {
+        "number": 14,
+        "source": "profile",
+        "segment": "s41",
+        "quote": "2027-05-31",
+        "digest": "750e45296414bbbe5d1ce054433742625338ea51b4180dfcc28018c69417ee44"
+      }
+    ],
+    "counts": {
+      "claims": 6,
+      "published": 5,
+      "rejected": 1,
+      "unmatched_verdicts": 0
+    }
+  }
+}

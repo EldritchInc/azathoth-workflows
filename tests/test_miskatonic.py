@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any, Final
 
 from azathoth.prompting import CitationPolicy, ContextPromptStrategySpec, FixedModelSelection
+from azathoth.tools import mcp_schema_digest
 from azathoth.workflows import (
     ToolStepSpecification,
     WorkflowConstantValue,
@@ -26,6 +27,8 @@ from azathoth.workflows import (
 ROOT: Final = Path(__file__).parents[1]
 
 FOLDER: Final = ROOT / "workflows" / "miskatonic"
+
+FIXTURES: Final = ROOT / "tests" / "fixtures" / "miskatonic"
 
 SOURCES: Final = ("revenue", "net_income", "profile", "changes", "cpi")
 
@@ -414,7 +417,7 @@ def example() -> dict[str, Any]:
     """Return the result of the run its README shows."""
 
     found: dict[str, Any] = json.loads(
-        (FOLDER / "examples" / "aapl.json").read_text(encoding="utf-8")
+        (FOLDER / "examples" / "msft-contracts.json").read_text(encoding="utf-8")
     )
 
     return found
@@ -463,6 +466,32 @@ def test_its_example_published_and_rejected_what_it_counts() -> None:
     assert counts["published"] == len(value["published"])
     assert counts["rejected"] == len(value["rejected"])
     assert counts["claims"] == counts["published"] + counts["rejected"]
+
+
+def test_its_readme_shows_the_claim_its_example_run_rejected_and_why() -> None:
+    (rejected,) = example()["value"]["rejected"]
+    quoted = " ".join(
+        line.removeprefix("> ") for line in readme().splitlines() if line.startswith("> ")
+    )
+
+    assert rejected["by"] == "judge"
+    assert rejected["text"] in quoted
+    assert rejected["reason"].removeprefix("unsupported: ") in quoted
+
+
+def test_its_readme_shows_the_digests_of_the_fred_change_it_refused() -> None:
+    listed = json.loads((FIXTURES / "cpi.listed.json").read_text(encoding="utf-8"))
+    served = mcp_schema_digest(listed["input_schema"], listed["output_schema"])
+    said = " ".join(readme().split())
+
+    pinned = "eee4253227c9caf9f2b7b10552d66f3f88caba9ce8d0870c19e1bbd49b032861"
+
+    assert f"pinned {pinned}, served {served}." in said
+
+
+def test_its_readme_points_to_the_judges_benchmark() -> None:
+    assert "[miskatonic-judge](../miskatonic-judge/README.md)" in readme()
+    assert "three executions in a row pass all 14" in " ".join(readme().split())
 
 
 def test_its_readme_says_receipts_and_claims_nothing_more() -> None:
