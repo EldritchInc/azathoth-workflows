@@ -28,7 +28,7 @@
       "name": "pipeworx_fred_get_series",
       "source": "azathoth-tools",
       "tier": "official",
-      "digest": "sha256:a88096f0e1bd96645dfa5174cb14175380681fa142936dfab77854e44bad478e"
+      "digest": "sha256:eecd3f8bddf02fc2b528b89ae7c0f798fdfa3a58921f977e42d5f87c24b7aaf5"
     },
     {
       "name": "segment_json",
