@@ -158,6 +158,13 @@
                 "null"
               ],
               "description": "Numeric value or null if missing"
+            },
+            "value_numeric": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Numeric twin of value. null when value is null (FRED missing, \".\")."
             }
           },
           "required": [

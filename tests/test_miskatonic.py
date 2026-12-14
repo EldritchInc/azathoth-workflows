@@ -189,6 +189,16 @@ def test_it_asks_pipeworx_four_things_about_the_company_and_one_about_prices() -
     }
 
 
+def test_it_asks_for_prices_with_the_fred_tool_pinned_since_pipeworx_changed_it() -> None:
+    (fred,) = [
+        specification
+        for _, specification in tool_steps()
+        if specification.requirement.name == "pipeworx_fred_get_series"
+    ]
+
+    assert fred.requirement.version == "1.0.1"
+
+
 def test_every_pipeworx_answer_is_divided_by_segment_json_for_citing() -> None:
     drafter, _ = prompt("draft")
 

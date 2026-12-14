@@ -1,6 +1,6 @@
 {
   "tier": "official",
-  "digest": "sha256:dfbad88c864b5413755efa1f553775ec8af15b2752527af3cfe2744ffe88dfcd",
+  "digest": "sha256:d50d0ed3ad4b772c07ba9741bc3aaebc151b4f82f8bd7269adbf97c2bfb5ff88",
   "tools": [
     {
       "name": "json_select",
@@ -28,7 +28,7 @@
       "name": "pipeworx_fred_get_series",
       "source": "azathoth-tools",
       "tier": "official",
-      "digest": "sha256:c9e143d290c443801196b003e55bb0dd4ae8e30f62f50c50ee195f61f83ead51"
+      "digest": "sha256:a88096f0e1bd96645dfa5174cb14175380681fa142936dfab77854e44bad478e"
     },
     {
       "name": "segment_json",

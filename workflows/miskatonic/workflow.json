@@ -301,7 +301,7 @@
       "specification": {
         "requirement": {
           "name": "pipeworx_fred_get_series",
-          "version": "1.0.0",
+          "version": "1.0.1",
           "runtime": "mcp"
         }
       },
