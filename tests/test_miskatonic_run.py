@@ -2,13 +2,14 @@
 
 The workflow document is the one in `workflows/miskatonic/`, made executable
 by Azathoth's own candidate generation, from the tools azathoth-tools serves
-at the digests its trust pins. Two things are stood in, and nothing else:
+at the digests its trust pins and the standard tools of the Azathoth installed
+here. Two things are stood in, and nothing else:
 
-- Pipeworx. A replay server lists its three tools under the schemas their
-  definitions pin, and answers each call with what Pipeworx answered when it
-  was called live (`tests/fixtures/miskatonic/`), and only when it is called
-  with the same arguments. Azathoth's own MCP executor calls it, with a test
-  key.
+- Pipeworx. A replay server for each of its packs, the catalog and FRED,
+  lists its tools under the schemas Pipeworx lists them under, and answers
+  each call with what Pipeworx answered when it was called live
+  (`tests/fixtures/miskatonic/`), and only when it is called with the same
+  arguments. Azathoth's own MCP executor calls them, with a test key.
 - The two models. The drafter answers with a fixed draft, citing segments it
   finds in the prompt Azathoth rendered for it; the judge answers with fixed
   verdicts. Each is registered under the model the workflow pins.
@@ -42,6 +43,7 @@ from azathoth.providers import (
     ModelResponse,
     Prompt,
 )
+from azathoth.standard import standard_tool_documents
 from azathoth.tools import (
     ProcessToolExecutor,
     RuntimeToolExecutor,
@@ -78,18 +80,28 @@ FOLDER: Final = ROOT / "workflows" / "miskatonic"
 
 FIXTURES: Final = Path(__file__).parent / "fixtures" / "miskatonic"
 
-SOURCES: Final = ("revenue", "net_income", "profile", "changes")
+SOURCES: Final = ("revenue", "net_income", "profile", "changes", "cpi")
 """What the workflow asks Pipeworx, by the name each answer is cited under."""
 
-URL: Final = "https://gateway.pipeworx.io/pipeworx-catalog/mcp"
+CATALOG: Final = "https://gateway.pipeworx.io/pipeworx-catalog/mcp"
+
+FRED: Final = "https://gateway.pipeworx.io/fred/mcp"
+
+PACKS: Final = {"cpi": FRED}
+"""The pack each source is asked of, where it is not the catalog."""
 
 KEY: Final = "PIPEWORX_API_KEY"
 
-DRAFTER: Final = "openrouter/anthropic/claude-sonnet-5.5"
+DRAFTER: Final = "openrouter/anthropic/claude-haiku-5.5"
 
 JUDGE: Final = "openrouter/google/gemini-4-argon"
 
 TICKER: Final = "AAPL"
+
+QUESTION: Final = (
+    "How did Apple do in fiscal 2026, how much federal contracting does it do, and how did "
+    "US consumer prices move over its fiscal year?"
+)
 
 STEP_PREFIX: Final = "4d150000-0000-4000-8000-0000000000"
 """What every step ID of the workflow begins with; its last two digits name it."""
@@ -124,13 +136,19 @@ def pinned_tools() -> dict[str, ToolDocument]:
     """Return each tool the workflow calls, read from azathoth-tools at the digest it pins.
 
     A tool whose definition is not the one the workflow's trust pins is
-    refused, so the run is of the tools the workflow was reviewed with.
+    refused, so the run is of the tools the workflow was reviewed with. A
+    standard tool is the one the Azathoth installed here ships.
     """
 
     trust = json.loads((FOLDER / "trust.json").read_text(encoding="utf-8"))
+    standard = {each.definition.name: each for each in standard_tool_documents()}
     found: dict[str, ToolDocument] = {}
 
     for entry in trust["tools"]:
+        if entry["source"] == "standard":
+            found[entry["name"]] = standard[entry["name"]]
+            continue
+
         path = tools_checkout() / "tools" / entry["name"] / "tool.json"
         digest = f"sha256:{hashlib.sha256(path.read_bytes()).hexdigest()}"
 
@@ -160,7 +178,7 @@ def recorded(
 def listed_schemas(
     document: ToolDocument,
 ) -> tuple[dict[str, Any], dict[str, Any] | None]:
-    """Return a Pipeworx tool's schemas as Pipeworx lists them: with no output schema."""
+    """Return a catalog tool's schemas as Pipeworx lists them: with no output schema."""
 
     definition = document.definition
     carried = dict(definition.output_schema.json_schema)
@@ -171,11 +189,32 @@ def listed_schemas(
     )
 
 
-def replay_server(
+def catalog_listing(
     tools: Mapping[str, ToolDocument],
+) -> dict[str, tuple[dict[str, Any], dict[str, Any] | None]]:
+    """Return what Pipeworx's catalog pack lists, of the tools the workflow calls there."""
+
+    return {
+        document.implementations[0].mcp.tool: listed_schemas(document)
+        for document in tools.values()
+        if document.implementations[0].mcp is not None
+        and document.implementations[0].mcp.server.url == CATALOG
+    }
+
+
+def fred_listing() -> dict[str, tuple[dict[str, Any], dict[str, Any] | None]]:
+    """Return what Pipeworx's FRED pack lists for fred_get_series, its FRED key and all."""
+
+    found = json.loads((FIXTURES / "cpi.listed.json").read_text(encoding="utf-8"))
+
+    return {"fred_get_series": (found["input_schema"], found["output_schema"])}
+
+
+def replay_server(
+    listed: Mapping[str, tuple[dict[str, Any], dict[str, Any] | None]],
     calls: list[tuple[str, dict[str, Any]]],
 ) -> Server[Any]:
-    """Return a server serving Pipeworx's three tools, answering each recorded call as it did.
+    """Return a server listing tools as one Pipeworx pack does, answering each recorded call.
 
     Every call is noted. A call with other arguments than one recorded is
     answered with an error, so the run fails rather than being answered for
@@ -183,11 +222,6 @@ def replay_server(
     """
 
     answers = [recorded(source) for source in SOURCES]
-    listed = {
-        name.removeprefix("pipeworx_"): listed_schemas(document)
-        for name, document in tools.items()
-        if name.startswith("pipeworx_")
-    }
 
     async def list_tools(
         context: ServerRequestContext[Any],
@@ -270,6 +304,32 @@ def fact_value(
     return value
 
 
+def cpi_on(
+    date: str,
+) -> tuple[int, str | None]:
+    """Return where FRED's answer holds the value for one month, and the value, or None."""
+
+    observations = recorded("cpi")["result"]["structured_content"]["observations"]
+    (found,) = [
+        (index, each["value"]) for index, each in enumerate(observations) if each["date"] == date
+    ]
+
+    return found
+
+
+def cpi_cited(
+    date: str,
+) -> tuple[tuple[str, str, str], tuple[str, str, str]]:
+    """Return citations of one month's consumer price index: its date and its value."""
+
+    index, value = cpi_on(date)
+
+    return (
+        ("cpi", f"observations[{index}].date: {date}", date),
+        ("cpi", f"observations[{index}].value: {value}", str(value)),
+    )
+
+
 DRAFT: Final = (
     (
         "c1",
@@ -321,13 +381,37 @@ DRAFT: Final = (
             ("changes", "new_filings[0].date: 2026-12-03", "2026-12-03"),
         ),
     ),
+    (
+        "c7",
+        f"Its fiscal year ended in September 2026, when the US consumer price index stood at "
+        f"{cpi_on('2026-09-01')[1]}, against {cpi_on('2025-09-01')[1]} in September 2025, on "
+        "an index of 1982-1984=100.",
+        (
+            ("revenue", "fact.period.end: 2026-09-26", "2026-09-26"),
+            *cpi_cited("2026-09-01"),
+            *cpi_cited("2025-09-01"),
+            ("cpi", "units: Index 1982-1984=100", "Index 1982-1984=100"),
+        ),
+    ),
+    (
+        "c8",
+        "The US consumer price index stood at 324.8 in October 2025.",
+        (
+            ("cpi", f"observations[{cpi_on('2025-10-01')[0]}].date: 2025-10-01", "2025-10-01"),
+            ("cpi", f"observations[{cpi_on('2025-10-01')[0]}].value: null", "324.8"),
+        ),
+    ),
 )
 """What the drafter claims: each claim's ID, its text, and what it cites, as a
 source, the line of the segment, and the quote. c4 quotes its source exactly,
 but the contracts are other companies'; c5 quotes a figure its source does not
-hold."""
+hold; c7 joins the filing and FRED's index, each cited; c8 quotes a value for
+a month FRED has none for."""
 
-PUBLISHED: Final = ("c1", "c2", "c3", "c6")
+PUBLISHED: Final = ("c1", "c2", "c3", "c6", "c7")
+
+UNVERIFIED: Final = {"c5": [False], "c8": [True, False]}
+"""Which citations of each claim Azathoth cannot verify, where it cannot verify one."""
 
 CONTRACTS_REASON: Final = (
     "federal_contracts.recent names MAYER BROS. APPLE PRODUCTS INC., APPLETON MARINE INC "
@@ -342,6 +426,12 @@ VERDICTS: Final = {
         {"claim": "c4", "verdict": "unsupported", "reason": CONTRACTS_REASON},
         {"claim": "c5", "verdict": "unsupported", "reason": "fact.value is not 500000000000."},
         {"claim": "c6", "verdict": "supported", "reason": "new_filings[0] is a Form 4."},
+        {
+            "claim": "c7",
+            "verdict": "supported",
+            "reason": "fact.period.end is in September 2026, and cpi gives that month's index.",
+        },
+        {"claim": "c8", "verdict": "unsupported", "reason": "cpi has no value for 2025-10-01."},
     ]
 }
 
@@ -491,19 +581,22 @@ def candidate(
 
 @pytest.fixture(scope="module")
 def miskatonic() -> Run:
-    """Run miskatonic once for AAPL, against Pipeworx replayed and the models stood in."""
+    """Run miskatonic once for AAPL and a question, with Pipeworx replayed and models stood in."""
 
     tools = pinned_tools()
     calls: list[tuple[str, dict[str, Any]]] = []
     connections: list[McpConnection] = []
-    server = replay_server(tools, calls)
+    servers = {
+        CATALOG: replay_server(catalog_listing(tools), calls),
+        FRED: replay_server(fred_listing(), calls),
+    }
 
     def connect(
         connection: McpConnection,
     ) -> Server[Any]:
         connections.append(connection)
 
-        return server
+        return servers[str(connection.binding.server.url)]
 
     drafter = StandIn(DRAFTER, draft)
     judge = StandIn(JUDGE, lambda prompt: VERDICTS)
@@ -525,7 +618,10 @@ def miskatonic() -> Run:
     )
     context = Context(
         events=create_workflow_input_events(
-            ResolvedInput(value=TICKER, media_type=JSON_MEDIA_TYPE), producer="test"
+            ResolvedInput(
+                value={"company": TICKER, "question": QUESTION}, media_type=JSON_MEDIA_TYPE
+            ),
+            producer="test",
         )
     )
     run = asyncio.run(
@@ -583,18 +679,26 @@ def test_every_step_runs_once_and_the_run_succeeds(
         assert len(step.attempts) == 1, step.step_id
 
 
-def test_it_calls_pipeworx_four_times_as_recorded_with_its_key(
+def test_it_calls_pipeworx_five_times_as_recorded_with_its_key(
     miskatonic: Run,
 ) -> None:
     assert sorted(miskatonic.calls, key=json.dumps) == sorted(
         [(recorded(source)["tool"], recorded(source)["arguments"]) for source in SOURCES],
         key=json.dumps,
     )
-    assert len(miskatonic.connections) == 4
+    assert sorted(str(each.binding.server.url) for each in miskatonic.connections) == sorted(
+        PACKS.get(source, CATALOG) for source in SOURCES
+    )
 
     for connection in miskatonic.connections:
-        assert connection.binding.server.url == URL
         assert connection.headers.get("Authorization") == "Bearer test-key"
+
+
+def test_it_never_gives_pipeworx_a_fred_key(
+    miskatonic: Run,
+) -> None:
+    for _, arguments in miskatonic.calls:
+        assert "_apiKey" not in arguments
 
 
 def test_each_model_is_called_once_on_the_model_its_step_pins(
@@ -617,6 +721,15 @@ def test_the_drafter_and_the_judge_are_shown_every_source(
             assert f'<source name="{source}">' in prompt, source
 
         assert "entity.name: Apple Inc." in prompt
+        assert "observations[2].value: 336.298" in prompt
+
+
+def test_the_drafter_and_the_judge_are_given_the_company_and_the_question(
+    miskatonic: Run,
+) -> None:
+    for prompt in (miskatonic.drafter.prompts[0], miskatonic.judge.prompts[0]):
+        assert f"The company: {TICKER}" in prompt
+        assert QUESTION in prompt
 
 
 # What Azathoth checks
@@ -632,7 +745,10 @@ def test_azathoth_checks_every_citation_the_draft_makes(
     }
 
     assert statuses == {
-        claim: ["quote_not_found"] if claim == "c5" else ["verified"] * len(cited)
+        claim: [
+            "verified" if verified else "quote_not_found"
+            for verified in UNVERIFIED.get(claim, [True] * len(cited))
+        ]
         for claim, _, cited in DRAFT
     }
 
@@ -656,11 +772,13 @@ def test_azathoth_keeps_its_checks_of_the_draft(
     ]
     cited = sum(len(each) for _, _, each in DRAFT)
 
+    unverified = sum(each.count(False) for each in UNVERIFIED.values())
+
     assert kept.attributes == {
         "citations": cited,
-        "verified": cited - 1,
+        "verified": cited - unverified,
         "verified_normalized": 0,
-        "quote_not_found": 1,
+        "quote_not_found": unverified,
         "unknown_segment": 0,
     }
     assert miskatonic.store.contains(kept.identifier)
@@ -676,11 +794,21 @@ def test_only_claims_both_the_citations_and_the_judge_support_are_published(
 
     assert [claim["id"] for claim in published["published"]] == list(PUBLISHED)
     assert published["counts"] == {
-        "claims": 6,
-        "published": 4,
-        "rejected": 2,
+        "claims": 8,
+        "published": 5,
+        "rejected": 3,
         "unmatched_verdicts": 0,
     }
+
+
+def test_a_claim_joining_the_filing_and_consumer_prices_is_published_citing_both(
+    miskatonic: Run,
+) -> None:
+    published = briefing(miskatonic)
+    (joined,) = [claim for claim in published["published"] if claim["id"] == "c7"]
+    cited = {published["sources"][number - 1]["source"] for number in joined["sources"]}
+
+    assert cited == {"revenue", "cpi"}
 
 
 def test_federal_contracts_that_went_to_other_companies_are_rejected_by_the_judge(
@@ -733,4 +861,13 @@ def test_no_recorded_answer_holds_a_key() -> None:
 
         assert KEY not in answer, source
         assert "Bearer" not in answer, source
-        assert recorded(source)["url"] == URL, source
+        assert recorded(source)["url"] == PACKS.get(source, CATALOG), source
+
+
+def test_a_value_for_a_month_fred_has_none_for_is_rejected_by_its_citation(
+    miskatonic: Run,
+) -> None:
+    (rejected,) = [claim for claim in briefing(miskatonic)["rejected"] if claim["id"] == "c8"]
+
+    assert rejected["by"] == "citation"
+    assert "quote_not_found" in rejected["reason"]

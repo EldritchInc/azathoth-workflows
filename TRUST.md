@@ -74,6 +74,18 @@ tools, and a community one any. A tool that falls back to community in
 azathoth-tools takes every workflow calling it down with it, until
 review finds it a replacement.
 
+## The Inputs It Passes
+
+Each step that calls a tool passes it only inputs the tool's definition
+names: the tool's `tool.json` in azathoth-tools, or, for a standard tool,
+its definition in Azathoth. Azathoth 1.7 does not check a step's inputs
+against its tool's schema when it runs, so an input a tool does not name
+would be sent as given. A key is never one: a tool's key is read from the
+environment when each call is made, never passed as an input, so it is
+never written into a workflow or into a run's records. Checked against
+azathoth-tools, as CI checks every workflow, a step passing an input its
+tool does not name fails.
+
 ## What a Workflow Declares
 
 `side_effects` lists everything the workflow does beyond returning its

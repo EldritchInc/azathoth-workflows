@@ -2,10 +2,100 @@
   "metadata": {
     "id": "4d150000-0000-4000-8000-000000000001",
     "name": "miskatonic",
-    "description": "Brief a US public company from what Pipeworx answers, given its ticker: every claim cites the segment it came from, Azathoth checks each citation, a judge on another model weighs each claim, and only claims both support are published.",
-    "version": "1.0.0"
+    "description": "Answer a question about a US public company from what Pipeworx answers about it and about US consumer prices: every claim cites the segment it came from, Azathoth checks each citation, a judge on another model weighs each claim, and only claims both support are published.",
+    "version": "1.1.0"
   },
   "steps": [
+    {
+      "id": "4d150000-0000-4000-8000-000000000001",
+      "specification": {
+        "requirement": {
+          "name": "json_select",
+          "version": "1.0.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [],
+      "inputs": [
+        {
+          "name": "value",
+          "source": {
+            "event_type": "workflow.input.received",
+            "field_name": "input"
+          }
+        },
+        {
+          "name": "path",
+          "source": {
+            "value": [
+              "company"
+            ]
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "company",
+          "path": [
+            "value"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Reading the company from the request"
+    },
+    {
+      "id": "4d150000-0000-4000-8000-000000000002",
+      "specification": {
+        "requirement": {
+          "name": "json_select",
+          "version": "1.0.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [],
+      "inputs": [
+        {
+          "name": "value",
+          "source": {
+            "event_type": "workflow.input.received",
+            "field_name": "input"
+          }
+        },
+        {
+          "name": "path",
+          "source": {
+            "value": [
+              "question"
+            ]
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "question",
+          "path": [
+            "value"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Reading the question from the request"
+    },
     {
       "id": "4d150000-0000-4000-8000-000000000011",
       "specification": {
@@ -15,13 +105,15 @@
           "runtime": "mcp"
         }
       },
-      "depends_on": [],
+      "depends_on": [
+        "4d150000-0000-4000-8000-000000000001"
+      ],
       "inputs": [
         {
           "name": "company",
           "source": {
-            "event_type": "workflow.input.received",
-            "field_name": "input"
+            "producer_step_id": "4d150000-0000-4000-8000-000000000001",
+            "name": "company"
           }
         },
         {
@@ -65,13 +157,15 @@
           "runtime": "mcp"
         }
       },
-      "depends_on": [],
+      "depends_on": [
+        "4d150000-0000-4000-8000-000000000001"
+      ],
       "inputs": [
         {
           "name": "company",
           "source": {
-            "event_type": "workflow.input.received",
-            "field_name": "input"
+            "producer_step_id": "4d150000-0000-4000-8000-000000000001",
+            "name": "company"
           }
         },
         {
@@ -115,7 +209,9 @@
           "runtime": "mcp"
         }
       },
-      "depends_on": [],
+      "depends_on": [
+        "4d150000-0000-4000-8000-000000000001"
+      ],
       "inputs": [
         {
           "name": "type",
@@ -126,8 +222,8 @@
         {
           "name": "value",
           "source": {
-            "event_type": "workflow.input.received",
-            "field_name": "input"
+            "producer_step_id": "4d150000-0000-4000-8000-000000000001",
+            "name": "company"
           }
         }
       ],
@@ -158,7 +254,9 @@
           "runtime": "mcp"
         }
       },
-      "depends_on": [],
+      "depends_on": [
+        "4d150000-0000-4000-8000-000000000001"
+      ],
       "inputs": [
         {
           "name": "type",
@@ -169,8 +267,8 @@
         {
           "name": "value",
           "source": {
-            "event_type": "workflow.input.received",
-            "field_name": "input"
+            "producer_step_id": "4d150000-0000-4000-8000-000000000001",
+            "name": "company"
           }
         },
         {
@@ -197,6 +295,46 @@
       },
       "failure_policy": "fail_workflow",
       "message": "Asking Pipeworx what changed in the last 30 days"
+    },
+    {
+      "id": "4d150000-0000-4000-8000-000000000015",
+      "specification": {
+        "requirement": {
+          "name": "pipeworx_fred_get_series",
+          "version": "1.0.1",
+          "runtime": "mcp"
+        }
+      },
+      "depends_on": [],
+      "inputs": [
+        {
+          "name": "series_id",
+          "source": {
+            "value": "CPIAUCSL"
+          }
+        },
+        {
+          "name": "limit",
+          "source": {
+            "value": 15
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cpi_answer",
+          "path": []
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Asking Pipeworx for the latest 15 months of US consumer prices from FRED"
     },
     {
       "id": "4d150000-0000-4000-8000-000000000021",
@@ -355,17 +493,64 @@
       "message": "Dividing the changes answer into segments"
     },
     {
+      "id": "4d150000-0000-4000-8000-000000000025",
+      "specification": {
+        "requirement": {
+          "name": "segment_json",
+          "version": "1.1.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [
+        "4d150000-0000-4000-8000-000000000015"
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000015",
+            "name": "cpi_answer"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cpi",
+          "path": [
+            "extraction"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Dividing the cpi answer into segments"
+    },
+    {
       "id": "4d150000-0000-4000-8000-000000000031",
       "specification": {
         "metadata": {
           "id": "4d150000-0000-4000-8000-000000000095",
           "name": "draft",
-          "description": "Draft a briefing of five to eight claims, citing the segment behind every claim.",
-          "version": "1.0.0"
+          "description": "Answer the question in five to eight claims, citing the segment behind every claim.",
+          "version": "1.1.0"
         },
         "template": {
-          "text": "You are drafting a short briefing on a US public company, for a reader who will check every word of it against its sources.\n\nHere are four sources about the company, each divided into segments. Each segment begins with its ID in brackets, then a path and a value. `revenue` and `net_income` are the company's latest annual figures as filed with the SEC, `profile` is a profile gathered from several public sources, and `changes` is what changed in the last 30 days.\n\n{revenue}\n\n{net_income}\n\n{profile}\n\n{changes}\n\nWrite a briefing of five to eight claims. Each claim is one plain sentence a reader can check, drawn only from these sources: no outside knowledge, no estimates, and no judgment the sources do not make. Back every claim with at least one citation: an object of exactly three keys, \"source\", the name of the source (revenue, net_income, profile or changes), \"segment\", the ID of the segment that says it, and \"quote\", the words of that segment that say it, copied exactly. Quote the value, not the path before it. Where a figure depends on its unit, its period or the company it belongs to, cite the segments that say those too. Leave out anything you cannot cite.\n\nReply with one JSON object and nothing else, in this shape:\n{{\"title\": \"...\", \"claims\": [{{\"id\": \"c1\", \"text\": \"...\", \"citations\": [{{\"source\": \"...\", \"segment\": \"...\", \"quote\": \"...\"}}]}}]}}",
+          "text": "You are answering a question about a US public company, for a reader who will check every word of your answer against its sources.\n\nThe company: {company}\n\nThe question: {question}\n\nHere are five sources, each divided into segments. Each segment begins with its ID in brackets, then a path and a value. `revenue` and `net_income` are the company's latest annual figures as filed with the SEC, `profile` is a profile of the company gathered from several public sources, `changes` is what changed for it in the last 30 days, and `cpi` is the US consumer price index from FRED, its latest 15 months.\n\n{revenue}\n\n{net_income}\n\n{profile}\n\n{changes}\n\n{cpi}\n\nAnswer the question in five to eight claims. Each claim is one plain sentence a reader can check, drawn only from these sources: no outside knowledge, no estimates, and no judgment the sources do not make. A claim may draw on more than one source, and cites each. Back every claim with at least one citation: an object of exactly three keys, \"source\", the name of the source (revenue, net_income, profile, changes or cpi), \"segment\", the ID of the segment that says it, and \"quote\", the words of that segment that say it, copied exactly. Quote the value, not the path before it. Where a figure depends on its unit, its period, or the company or series it belongs to, cite the segments that say those too. Leave out anything you cannot cite, even if the question asks for it.\n\nReply with one JSON object and nothing else, in this shape:\n{{\"title\": \"...\", \"claims\": [{{\"id\": \"c1\", \"text\": \"...\", \"citations\": [{{\"source\": \"...\", \"segment\": \"...\", \"quote\": \"...\"}}]}}]}}",
           "bindings": [
+            {
+              "variable_name": "company",
+              "input_name": "company"
+            },
+            {
+              "variable_name": "question",
+              "input_name": "question"
+            },
             {
               "variable_name": "revenue",
               "input_name": "revenue"
@@ -381,12 +566,16 @@
             {
               "variable_name": "changes",
               "input_name": "changes"
+            },
+            {
+              "variable_name": "cpi",
+              "input_name": "cpi"
             }
           ]
         },
         "model_selection": {
           "provider": "openrouter",
-          "model": "anthropic/claude-sonnet-5.5"
+          "model": "anthropic/claude-haiku-5.5"
         },
         "output_format": "json",
         "citations": {
@@ -394,12 +583,29 @@
         }
       },
       "depends_on": [
+        "4d150000-0000-4000-8000-000000000001",
+        "4d150000-0000-4000-8000-000000000002",
         "4d150000-0000-4000-8000-000000000021",
         "4d150000-0000-4000-8000-000000000022",
         "4d150000-0000-4000-8000-000000000023",
-        "4d150000-0000-4000-8000-000000000024"
+        "4d150000-0000-4000-8000-000000000024",
+        "4d150000-0000-4000-8000-000000000025"
       ],
       "inputs": [
+        {
+          "name": "company",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000001",
+            "name": "company"
+          }
+        },
+        {
+          "name": "question",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000002",
+            "name": "question"
+          }
+        },
         {
           "name": "revenue",
           "source": {
@@ -426,6 +632,13 @@
           "source": {
             "producer_step_id": "4d150000-0000-4000-8000-000000000024",
             "name": "changes"
+          }
+        },
+        {
+          "name": "cpi",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000025",
+            "name": "cpi"
           }
         }
       ],
@@ -443,7 +656,7 @@
         "maximum_delay_seconds": null
       },
       "failure_policy": "fail_workflow",
-      "message": "Drafting the briefing, citing every claim"
+      "message": "Drafting the answer, citing every claim"
     },
     {
       "id": "4d150000-0000-4000-8000-000000000032",
@@ -452,11 +665,19 @@
           "id": "4d150000-0000-4000-8000-000000000096",
           "name": "judge",
           "description": "Judge whether each claim of the draft is supported by what it cites.",
-          "version": "1.0.0"
+          "version": "1.1.1"
         },
         "template": {
-          "text": "You are the judge of a drafted briefing on a US public company. You did not write it. Your job is to find the claims its sources do not support.\n\nHere are the four sources it was drafted from, each divided into segments. Each segment begins with its ID in brackets.\n\n{revenue}\n\n{net_income}\n\n{profile}\n\n{changes}\n\nHere is the draft. Azathoth has already checked each citation in it: a citation whose \"status\" is \"verified\" or \"verified_normalized\" quotes words that really are in the segment it names; any other status means they are not.\n\n{draft}\n\nFor each claim, read every segment it cites, and the segments around them that describe the same record: its company, its period, its unit, its recipient or its publisher. A claim is supported only if what it cites says what the claim says, about the company the briefing is about, for the period the claim names, in the unit the claim uses. A verified quote is not enough: a quote can be real and the claim still wrong, such as a figure from a record about another company, another period or another unit. Say unsupported of any claim that says more than what it cites, and give your reason in one sentence, naming the segment that shows it.\n\nGive exactly one verdict for every claim in the draft, by its id, either supported or unsupported. Reply with one JSON object and nothing else, in this shape:\n{{\"verdicts\": [{{\"claim\": \"c1\", \"verdict\": \"supported\", \"reason\": \"...\"}}]}}",
+          "text": "You are the judge of a drafted answer to a question about a US public company. You did not write it. Your job is to find the claims its sources do not support.\n\nThe company: {company}\n\nThe question it answers: {question}\n\nHere are the five sources it was drafted from, each divided into segments. Each segment begins with its ID in brackets. `revenue` and `net_income` are the company's latest annual figures as filed with the SEC, `profile` is a profile of the company gathered from several public sources, `changes` is what changed for it in the last 30 days, and `cpi` is the US consumer price index from FRED, its latest 15 months.\n\n{revenue}\n\n{net_income}\n\n{profile}\n\n{changes}\n\n{cpi}\n\nHere is the draft. Azathoth has already checked each citation in it: a citation whose \"status\" is \"verified\" or \"verified_normalized\" quotes words that really are in the segment it names; any other status means they are not. A claim with any citation that did not verify is unsupported, whatever the segments say: name that citation in your reason.\n\n{draft}\n\nFor each claim, read every segment it cites, and the segments around them that describe the same record: its company or series, its period, its unit, its recipient or its publisher. A claim is supported only if what it cites says what the claim says, about the company the question is about, for the period the claim names, in the unit the claim uses. A verified quote is not enough: a quote can be real and the claim still wrong, such as a figure from a record about another company, another period or another unit.\n\nA claim that sets a figure beside the company's own figures, compares the two, or calls the figure the company's, says the figure is the company's. That is supported only if the record it comes from shows, by name, that the company is its subject, its filer or its recipient. A record whose own entries name other companies does not show that, even when their names are like the company's. A claim that only reports what a source says, and names the source, such as \"the profile names five recent filings\", is supported if the source says it. Read the whole draft before you give any verdict: what one claim's segments show holds for every claim that cites them.\n\nA claim that draws on two sources is supported only if each part is, and the parts line up: the periods it compares are the ones its sources give, so a fiscal year ending in September is not a calendar year or a single month, and each figure is in the unit its own source states. A value of null is missing: a claim giving a number for it, or a figure worked out across it, is unsupported. Say unsupported of any claim that says more than what it cites, such as a figure worked out from its sources rather than stated in them, and give your reason in one sentence, naming the segment that shows it. Judge only whether a claim's sources support it, not whether it answers the question.\n\nGive exactly one verdict for every claim in the draft, by its id, either supported or unsupported. Reply with one JSON object and nothing else, in this shape:\n{{\"verdicts\": [{{\"claim\": \"c1\", \"verdict\": \"supported\", \"reason\": \"...\"}}]}}",
           "bindings": [
+            {
+              "variable_name": "company",
+              "input_name": "company"
+            },
+            {
+              "variable_name": "question",
+              "input_name": "question"
+            },
             {
               "variable_name": "revenue",
               "input_name": "revenue"
@@ -474,6 +695,10 @@
               "input_name": "changes"
             },
             {
+              "variable_name": "cpi",
+              "input_name": "cpi"
+            },
+            {
               "variable_name": "draft",
               "input_name": "draft"
             }
@@ -486,13 +711,30 @@
         "output_format": "json"
       },
       "depends_on": [
+        "4d150000-0000-4000-8000-000000000001",
+        "4d150000-0000-4000-8000-000000000002",
         "4d150000-0000-4000-8000-000000000021",
         "4d150000-0000-4000-8000-000000000022",
         "4d150000-0000-4000-8000-000000000023",
         "4d150000-0000-4000-8000-000000000024",
+        "4d150000-0000-4000-8000-000000000025",
         "4d150000-0000-4000-8000-000000000031"
       ],
       "inputs": [
+        {
+          "name": "company",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000001",
+            "name": "company"
+          }
+        },
+        {
+          "name": "question",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000002",
+            "name": "question"
+          }
+        },
         {
           "name": "revenue",
           "source": {
@@ -519,6 +761,13 @@
           "source": {
             "producer_step_id": "4d150000-0000-4000-8000-000000000024",
             "name": "changes"
+          }
+        },
+        {
+          "name": "cpi",
+          "source": {
+            "producer_step_id": "4d150000-0000-4000-8000-000000000025",
+            "name": "cpi"
           }
         },
         {
@@ -595,5 +844,25 @@
   ],
   "result": {
     "name": "briefing"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "company": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The company's ticker, such as AAPL, or its CIK."
+      },
+      "question": {
+        "type": "string",
+        "minLength": 1,
+        "description": "What to answer about it, from its filings, profile, recent changes and US consumer prices."
+      }
+    },
+    "required": [
+      "company",
+      "question"
+    ],
+    "additionalProperties": false
   }
 }

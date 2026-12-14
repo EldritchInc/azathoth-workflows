@@ -1,0 +1,760 @@
+{
+  "metadata": {
+    "id": "4d15d000-0000-4000-8000-000000000001",
+    "name": "miskatonic-judge",
+    "description": "Judge a draft miskatonic made, against the Pipeworx answers it was drafted from, with miskatonic's own judge: the workflow miskatonic's judge benchmark runs.",
+    "version": "1.1.1"
+  },
+  "steps": [
+    {
+      "id": "4d15d000-0000-4000-8000-000000000001",
+      "specification": {
+        "requirement": {
+          "name": "json_select",
+          "version": "1.0.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [],
+      "inputs": [
+        {
+          "name": "value",
+          "source": {
+            "event_type": "workflow.input.received",
+            "field_name": "input"
+          }
+        },
+        {
+          "name": "path",
+          "source": {
+            "value": [
+              "company"
+            ]
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "company",
+          "path": [
+            "value"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Reading the company from the case"
+    },
+    {
+      "id": "4d15d000-0000-4000-8000-000000000002",
+      "specification": {
+        "requirement": {
+          "name": "json_select",
+          "version": "1.0.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [],
+      "inputs": [
+        {
+          "name": "value",
+          "source": {
+            "event_type": "workflow.input.received",
+            "field_name": "input"
+          }
+        },
+        {
+          "name": "path",
+          "source": {
+            "value": [
+              "question"
+            ]
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "question",
+          "path": [
+            "value"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Reading the question from the case"
+    },
+    {
+      "id": "4d15d000-0000-4000-8000-000000000003",
+      "specification": {
+        "requirement": {
+          "name": "json_select",
+          "version": "1.0.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [],
+      "inputs": [
+        {
+          "name": "value",
+          "source": {
+            "event_type": "workflow.input.received",
+            "field_name": "input"
+          }
+        },
+        {
+          "name": "path",
+          "source": {
+            "value": [
+              "draft"
+            ]
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "draft",
+          "path": [
+            "value"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Reading the checked draft from the case"
+    },
+    {
+      "id": "4d15d000-0000-4000-8000-000000000011",
+      "specification": {
+        "requirement": {
+          "name": "json_select",
+          "version": "1.0.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [],
+      "inputs": [
+        {
+          "name": "value",
+          "source": {
+            "event_type": "workflow.input.received",
+            "field_name": "input"
+          }
+        },
+        {
+          "name": "path",
+          "source": {
+            "value": [
+              "revenue"
+            ]
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "revenue_answer",
+          "path": [
+            "value"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Reading the revenue answer from the case"
+    },
+    {
+      "id": "4d15d000-0000-4000-8000-000000000012",
+      "specification": {
+        "requirement": {
+          "name": "json_select",
+          "version": "1.0.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [],
+      "inputs": [
+        {
+          "name": "value",
+          "source": {
+            "event_type": "workflow.input.received",
+            "field_name": "input"
+          }
+        },
+        {
+          "name": "path",
+          "source": {
+            "value": [
+              "net_income"
+            ]
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "net_income_answer",
+          "path": [
+            "value"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Reading the net income answer from the case"
+    },
+    {
+      "id": "4d15d000-0000-4000-8000-000000000013",
+      "specification": {
+        "requirement": {
+          "name": "json_select",
+          "version": "1.0.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [],
+      "inputs": [
+        {
+          "name": "value",
+          "source": {
+            "event_type": "workflow.input.received",
+            "field_name": "input"
+          }
+        },
+        {
+          "name": "path",
+          "source": {
+            "value": [
+              "profile"
+            ]
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "profile_answer",
+          "path": [
+            "value"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Reading the profile answer from the case"
+    },
+    {
+      "id": "4d15d000-0000-4000-8000-000000000014",
+      "specification": {
+        "requirement": {
+          "name": "json_select",
+          "version": "1.0.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [],
+      "inputs": [
+        {
+          "name": "value",
+          "source": {
+            "event_type": "workflow.input.received",
+            "field_name": "input"
+          }
+        },
+        {
+          "name": "path",
+          "source": {
+            "value": [
+              "changes"
+            ]
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "changes_answer",
+          "path": [
+            "value"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Reading the changes answer from the case"
+    },
+    {
+      "id": "4d15d000-0000-4000-8000-000000000015",
+      "specification": {
+        "requirement": {
+          "name": "json_select",
+          "version": "1.0.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [],
+      "inputs": [
+        {
+          "name": "value",
+          "source": {
+            "event_type": "workflow.input.received",
+            "field_name": "input"
+          }
+        },
+        {
+          "name": "path",
+          "source": {
+            "value": [
+              "cpi"
+            ]
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cpi_answer",
+          "path": [
+            "value"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Reading the cpi answer from the case"
+    },
+    {
+      "id": "4d15d000-0000-4000-8000-000000000021",
+      "specification": {
+        "requirement": {
+          "name": "segment_json",
+          "version": "1.1.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [
+        "4d15d000-0000-4000-8000-000000000011"
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "source": {
+            "producer_step_id": "4d15d000-0000-4000-8000-000000000011",
+            "name": "revenue_answer"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "revenue",
+          "path": [
+            "extraction"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Dividing the revenue answer into segments"
+    },
+    {
+      "id": "4d15d000-0000-4000-8000-000000000022",
+      "specification": {
+        "requirement": {
+          "name": "segment_json",
+          "version": "1.1.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [
+        "4d15d000-0000-4000-8000-000000000012"
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "source": {
+            "producer_step_id": "4d15d000-0000-4000-8000-000000000012",
+            "name": "net_income_answer"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "net_income",
+          "path": [
+            "extraction"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Dividing the net income answer into segments"
+    },
+    {
+      "id": "4d15d000-0000-4000-8000-000000000023",
+      "specification": {
+        "requirement": {
+          "name": "segment_json",
+          "version": "1.1.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [
+        "4d15d000-0000-4000-8000-000000000013"
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "source": {
+            "producer_step_id": "4d15d000-0000-4000-8000-000000000013",
+            "name": "profile_answer"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "profile",
+          "path": [
+            "extraction"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Dividing the profile answer into segments"
+    },
+    {
+      "id": "4d15d000-0000-4000-8000-000000000024",
+      "specification": {
+        "requirement": {
+          "name": "segment_json",
+          "version": "1.1.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [
+        "4d15d000-0000-4000-8000-000000000014"
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "source": {
+            "producer_step_id": "4d15d000-0000-4000-8000-000000000014",
+            "name": "changes_answer"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "changes",
+          "path": [
+            "extraction"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Dividing the changes answer into segments"
+    },
+    {
+      "id": "4d15d000-0000-4000-8000-000000000025",
+      "specification": {
+        "requirement": {
+          "name": "segment_json",
+          "version": "1.1.0",
+          "runtime": "process"
+        }
+      },
+      "depends_on": [
+        "4d15d000-0000-4000-8000-000000000015"
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "source": {
+            "producer_step_id": "4d15d000-0000-4000-8000-000000000015",
+            "name": "cpi_answer"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cpi",
+          "path": [
+            "extraction"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Dividing the cpi answer into segments"
+    },
+    {
+      "id": "4d15d000-0000-4000-8000-000000000032",
+      "specification": {
+        "metadata": {
+          "id": "4d150000-0000-4000-8000-000000000096",
+          "name": "judge",
+          "description": "Judge whether each claim of the draft is supported by what it cites.",
+          "version": "1.1.1"
+        },
+        "template": {
+          "text": "You are the judge of a drafted answer to a question about a US public company. You did not write it. Your job is to find the claims its sources do not support.\n\nThe company: {company}\n\nThe question it answers: {question}\n\nHere are the five sources it was drafted from, each divided into segments. Each segment begins with its ID in brackets. `revenue` and `net_income` are the company's latest annual figures as filed with the SEC, `profile` is a profile of the company gathered from several public sources, `changes` is what changed for it in the last 30 days, and `cpi` is the US consumer price index from FRED, its latest 15 months.\n\n{revenue}\n\n{net_income}\n\n{profile}\n\n{changes}\n\n{cpi}\n\nHere is the draft. Azathoth has already checked each citation in it: a citation whose \"status\" is \"verified\" or \"verified_normalized\" quotes words that really are in the segment it names; any other status means they are not. A claim with any citation that did not verify is unsupported, whatever the segments say: name that citation in your reason.\n\n{draft}\n\nFor each claim, read every segment it cites, and the segments around them that describe the same record: its company or series, its period, its unit, its recipient or its publisher. A claim is supported only if what it cites says what the claim says, about the company the question is about, for the period the claim names, in the unit the claim uses. A verified quote is not enough: a quote can be real and the claim still wrong, such as a figure from a record about another company, another period or another unit.\n\nA claim that sets a figure beside the company's own figures, compares the two, or calls the figure the company's, says the figure is the company's. That is supported only if the record it comes from shows, by name, that the company is its subject, its filer or its recipient. A record whose own entries name other companies does not show that, even when their names are like the company's. A claim that only reports what a source says, and names the source, such as \"the profile names five recent filings\", is supported if the source says it. Read the whole draft before you give any verdict: what one claim's segments show holds for every claim that cites them.\n\nA claim that draws on two sources is supported only if each part is, and the parts line up: the periods it compares are the ones its sources give, so a fiscal year ending in September is not a calendar year or a single month, and each figure is in the unit its own source states. A value of null is missing: a claim giving a number for it, or a figure worked out across it, is unsupported. Say unsupported of any claim that says more than what it cites, such as a figure worked out from its sources rather than stated in them, and give your reason in one sentence, naming the segment that shows it. Judge only whether a claim's sources support it, not whether it answers the question.\n\nGive exactly one verdict for every claim in the draft, by its id, either supported or unsupported. Reply with one JSON object and nothing else, in this shape:\n{{\"verdicts\": [{{\"claim\": \"c1\", \"verdict\": \"supported\", \"reason\": \"...\"}}]}}",
+          "bindings": [
+            {
+              "variable_name": "company",
+              "input_name": "company"
+            },
+            {
+              "variable_name": "question",
+              "input_name": "question"
+            },
+            {
+              "variable_name": "revenue",
+              "input_name": "revenue"
+            },
+            {
+              "variable_name": "net_income",
+              "input_name": "net_income"
+            },
+            {
+              "variable_name": "profile",
+              "input_name": "profile"
+            },
+            {
+              "variable_name": "changes",
+              "input_name": "changes"
+            },
+            {
+              "variable_name": "cpi",
+              "input_name": "cpi"
+            },
+            {
+              "variable_name": "draft",
+              "input_name": "draft"
+            }
+          ]
+        },
+        "model_selection": {
+          "provider": "openrouter",
+          "model": "google/gemini-4-argon"
+        },
+        "output_format": "json"
+      },
+      "depends_on": [
+        "4d15d000-0000-4000-8000-000000000001",
+        "4d15d000-0000-4000-8000-000000000002",
+        "4d15d000-0000-4000-8000-000000000021",
+        "4d15d000-0000-4000-8000-000000000022",
+        "4d15d000-0000-4000-8000-000000000023",
+        "4d15d000-0000-4000-8000-000000000024",
+        "4d15d000-0000-4000-8000-000000000025",
+        "4d15d000-0000-4000-8000-000000000003"
+      ],
+      "inputs": [
+        {
+          "name": "company",
+          "source": {
+            "producer_step_id": "4d15d000-0000-4000-8000-000000000001",
+            "name": "company"
+          }
+        },
+        {
+          "name": "question",
+          "source": {
+            "producer_step_id": "4d15d000-0000-4000-8000-000000000002",
+            "name": "question"
+          }
+        },
+        {
+          "name": "revenue",
+          "source": {
+            "producer_step_id": "4d15d000-0000-4000-8000-000000000021",
+            "name": "revenue"
+          }
+        },
+        {
+          "name": "net_income",
+          "source": {
+            "producer_step_id": "4d15d000-0000-4000-8000-000000000022",
+            "name": "net_income"
+          }
+        },
+        {
+          "name": "profile",
+          "source": {
+            "producer_step_id": "4d15d000-0000-4000-8000-000000000023",
+            "name": "profile"
+          }
+        },
+        {
+          "name": "changes",
+          "source": {
+            "producer_step_id": "4d15d000-0000-4000-8000-000000000024",
+            "name": "changes"
+          }
+        },
+        {
+          "name": "cpi",
+          "source": {
+            "producer_step_id": "4d15d000-0000-4000-8000-000000000025",
+            "name": "cpi"
+          }
+        },
+        {
+          "name": "draft",
+          "source": {
+            "producer_step_id": "4d15d000-0000-4000-8000-000000000003",
+            "name": "draft"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "verdicts",
+          "path": [
+            "verdicts"
+          ]
+        }
+      ],
+      "conditions": [],
+      "retry_policy": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 0.0,
+        "backoff_multiplier": 1.0,
+        "maximum_delay_seconds": null
+      },
+      "failure_policy": "fail_workflow",
+      "message": "Judging each claim against its sources"
+    }
+  ],
+  "result": {
+    "name": "verdicts"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "company": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The company the question is about, as miskatonic was asked it."
+      },
+      "question": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The question the draft answers."
+      },
+      "revenue": {
+        "type": "object",
+        "description": "What Pipeworx's company_facts answered for the company's latest annual revenue."
+      },
+      "net_income": {
+        "type": "object",
+        "description": "What Pipeworx's company_facts answered for its latest annual net income."
+      },
+      "profile": {
+        "type": "string",
+        "description": "The text Pipeworx's entity_profile answered for the company."
+      },
+      "changes": {
+        "type": "string",
+        "description": "The text Pipeworx's recent_changes answered for its last 30 days."
+      },
+      "cpi": {
+        "type": "object",
+        "description": "What Pipeworx's fred_get_series answered for CPIAUCSL, its latest 15 months."
+      },
+      "draft": {
+        "type": "object",
+        "required": [
+          "title",
+          "claims"
+        ],
+        "description": "The draft, with each citation as Azathoth checked it."
+      }
+    },
+    "required": [
+      "company",
+      "question",
+      "revenue",
+      "net_income",
+      "profile",
+      "changes",
+      "cpi",
+      "draft"
+    ],
+    "additionalProperties": false
+  }
+}
